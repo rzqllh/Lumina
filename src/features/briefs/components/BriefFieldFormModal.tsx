@@ -1,3 +1,4 @@
+import type { z } from 'zod';
 import React from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -27,7 +28,7 @@ export const BriefFieldFormModal: React.FC<BriefFieldFormModalProps> = ({
     handleSubmit,
     formState: { errors },
     reset,
-  } = useForm<BriefFieldFormValues>({
+  } = useForm<z.input<typeof briefFieldFormSchema>, unknown, BriefFieldFormValues>({
     resolver: zodResolver(briefFieldFormSchema),
     defaultValues: {
       field_type: fieldToEdit?.field_type || 'short_text',

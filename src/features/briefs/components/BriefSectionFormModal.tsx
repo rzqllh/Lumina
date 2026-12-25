@@ -1,3 +1,4 @@
+import type { z } from 'zod';
 import React from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -25,7 +26,7 @@ export const BriefSectionFormModal: React.FC<BriefSectionFormModalProps> = ({
     handleSubmit,
     formState: { errors },
     reset,
-  } = useForm<BriefSectionFormValues>({
+  } = useForm<z.input<typeof briefSectionFormSchema>, unknown, BriefSectionFormValues>({
     resolver: zodResolver(briefSectionFormSchema),
     defaultValues: {
       label: sectionToEdit?.label || '',

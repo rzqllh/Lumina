@@ -1,3 +1,4 @@
+import type { z } from 'zod';
 import React, { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -22,7 +23,7 @@ export const ForceCloseModal: React.FC<ForceCloseModalProps> = ({
     handleSubmit,
     reset,
     formState: { errors },
-  } = useForm<ForceCloseFormValues>({
+  } = useForm<z.input<typeof forceCloseFormSchema>, unknown, ForceCloseFormValues>({
     resolver: zodResolver(forceCloseFormSchema),
     defaultValues: {
       reason: '',

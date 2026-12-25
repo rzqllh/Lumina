@@ -1,3 +1,4 @@
+import type { z } from 'zod';
 import React from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -34,7 +35,7 @@ export const ProjectForm: React.FC<ProjectFormProps> = ({
     handleSubmit,
     setValue,
     formState: { errors },
-  } = useForm<ProjectFormValues>({
+  } = useForm<z.input<typeof projectFormSchema>, unknown, ProjectFormValues>({
     resolver: zodResolver(projectFormSchema),
     defaultValues: {
       title: initialValues?.title || '',

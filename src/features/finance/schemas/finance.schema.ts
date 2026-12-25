@@ -7,7 +7,7 @@ export const paymentFormSchema = z.object({
   type: paymentTypeEnum.default('installment'),
   label: z.string().max(100, 'Label is too long').optional().or(z.literal('')),
   amount: z.coerce
-    .number()
+    .number<number>()
     .int('Amount must be an integer')
     .positive('Amount must be greater than 0'),
   due_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Please select a valid date (YYYY-MM-DD)'),
@@ -26,7 +26,7 @@ export type PaymentFormValues = z.infer<typeof paymentFormSchema>;
 export const expenseFormSchema = z.object({
   label: z.string().min(2, 'Expense label must be at least 2 characters').max(150),
   amount: z.coerce
-    .number()
+    .number<number>()
     .int('Amount must be an integer')
     .nonnegative('Amount cannot be negative'),
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Please select a valid date (YYYY-MM-DD)'),
@@ -40,12 +40,12 @@ export const collaboratorEngagementFormSchema = z.object({
   collaborator_id: z.string().uuid('Please select a collaborator'),
   role_label: z.string().min(2, 'Role label must be at least 2 characters').max(100),
   agreed_fee: z.coerce
-    .number()
+    .number<number>()
     .int('Fee must be an integer')
     .nonnegative('Agreed fee cannot be negative'),
   payment_status: z.enum(['unpaid', 'partial', 'paid']).default('unpaid'),
   paid_amount: z.coerce
-    .number()
+    .number<number>()
     .int('Paid amount must be an integer')
     .nonnegative('Paid amount cannot be negative')
     .default(0),

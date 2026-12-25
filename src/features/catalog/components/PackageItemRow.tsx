@@ -2,14 +2,16 @@ import React from 'react';
 import type { UseFormRegister, UseFormWatch, UseFormSetValue } from 'react-hook-form';
 import { Trash2 } from 'lucide-react';
 import { formatIDR, parseMoneyInput } from '@/lib/money';
-import type { PackageFormValues } from '../schemas/catalog.schema';
+import type { z } from 'zod';
+import type { packageFormSchema } from '../schemas/catalog.schema';
+type PackageFormInput = z.input<typeof packageFormSchema>;
 import type { Service } from '../types/catalog-types';
 
 interface PackageItemRowProps {
   index: number;
-  register: UseFormRegister<PackageFormValues>;
-  watch: UseFormWatch<PackageFormValues>;
-  setValue: UseFormSetValue<PackageFormValues>;
+  register: UseFormRegister<PackageFormInput>;
+  watch: UseFormWatch<PackageFormInput>;
+  setValue: UseFormSetValue<PackageFormInput>;
   onRemove: (index: number) => void;
   services: Service[];
   canRemove: boolean;

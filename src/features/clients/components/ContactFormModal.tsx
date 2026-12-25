@@ -1,3 +1,4 @@
+import type { z } from 'zod';
 import React, { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -27,7 +28,7 @@ export const ContactFormModal: React.FC<ContactFormModalProps> = ({
     handleSubmit,
     reset,
     formState: { errors },
-  } = useForm<ContactFormValues>({
+  } = useForm<z.input<typeof contactFormSchema>, unknown, ContactFormValues>({
     resolver: zodResolver(contactFormSchema),
     defaultValues: {
       name: '',

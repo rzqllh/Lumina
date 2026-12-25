@@ -1,3 +1,4 @@
+import type { z } from 'zod';
 import React, { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -48,7 +49,7 @@ export const CollaboratorEngagementModal: React.FC<CollaboratorEngagementModalPr
     watch,
     setValue,
     formState: { errors },
-  } = useForm<CollaboratorEngagementFormValues>({
+  } = useForm<z.input<typeof collaboratorEngagementFormSchema>, unknown, CollaboratorEngagementFormValues>({
     resolver: zodResolver(collaboratorEngagementFormSchema),
     defaultValues: {
       collaborator_id: initialData?.collaborator_id || '',

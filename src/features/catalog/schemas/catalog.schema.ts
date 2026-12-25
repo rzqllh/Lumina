@@ -6,7 +6,7 @@ export const serviceFormSchema = z.object({
     .trim()
     .min(2, 'Service label must be at least 2 characters')
     .max(100, 'Service label cannot exceed 100 characters'),
-  default_unit_price: z.coerce.number().int().min(0, 'Price must be 0 or greater'),
+  default_unit_price: z.coerce.number<number>().int().min(0, 'Price must be 0 or greater'),
   description: z.string().trim().max(500, 'Description too long').optional().nullable(),
   is_active: z.boolean().default(true),
 });
@@ -17,8 +17,8 @@ export const packageItemFormSchema = z.object({
   id: z.string().optional(),
   service_id: z.string().nullable().optional(),
   label: z.string().trim().min(1, 'Item label is required').max(100, 'Label too long'),
-  quantity: z.coerce.number().int().min(1, 'Quantity must be at least 1'),
-  unit_price: z.coerce.number().int().min(0, 'Unit price must be 0 or greater'),
+  quantity: z.coerce.number<number>().int().min(1, 'Quantity must be at least 1'),
+  unit_price: z.coerce.number<number>().int().min(0, 'Unit price must be 0 or greater'),
   description: z.string().trim().max(300).optional().nullable(),
   position: z.number().int().default(0),
 });

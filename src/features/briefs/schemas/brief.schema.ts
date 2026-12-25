@@ -55,4 +55,4 @@ export type BriefTemplateFormValues = z.infer<typeof briefTemplateFormSchema>;
 // Share tokens are opaque. Server SQL validates expiry, ownership, field choices,
 // and mandatory answers; the browser must send only a nonempty token and a record.
 export const publicBriefTokenSchema = requestIdSchema;
-export const publicBriefAnswersSchema = z.record(jsonValueSchema);
+export const publicBriefAnswersSchema = z.record(z.string(), jsonValueSchema);

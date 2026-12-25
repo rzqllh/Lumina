@@ -1,3 +1,4 @@
+import type { z } from 'zod';
 import React, { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -29,7 +30,7 @@ export const ExpenseFormModal: React.FC<ExpenseFormModalProps> = ({
     handleSubmit,
     reset,
     formState: { errors },
-  } = useForm<ExpenseFormValues>({
+  } = useForm<z.input<typeof expenseFormSchema>, unknown, ExpenseFormValues>({
     resolver: zodResolver(expenseFormSchema),
     defaultValues: {
       label: initialData?.label || '',

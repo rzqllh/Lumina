@@ -1,3 +1,4 @@
+import type { z } from 'zod';
 import React, { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -27,7 +28,7 @@ export const RevisionModal: React.FC<RevisionModalProps> = ({
     handleSubmit,
     reset,
     formState: { errors },
-  } = useForm<RevisionFormValues>({
+  } = useForm<z.input<typeof revisionFormSchema>, unknown, RevisionFormValues>({
     resolver: zodResolver(revisionFormSchema),
     defaultValues: {
       feedback: '',

@@ -1,3 +1,4 @@
+import type { z } from 'zod';
 import React from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -35,7 +36,7 @@ export const WorkflowTemplateFormModal: React.FC<WorkflowTemplateFormModalProps>
     setValue,
     reset,
     formState: { errors },
-  } = useForm<WorkflowTemplateFormData>({
+  } = useForm<z.input<typeof workflowTemplateFormSchema>, unknown, WorkflowTemplateFormData>({
     resolver: zodResolver(workflowTemplateFormSchema),
     defaultValues: {
       name: initialData?.name || '',

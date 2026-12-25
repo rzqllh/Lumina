@@ -1,3 +1,4 @@
+import type { z } from 'zod';
 import React from 'react';
 import { useForm, useFieldArray } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -36,7 +37,7 @@ export const PackageForm: React.FC<PackageFormProps> = ({
     watch,
     setValue,
     formState: { errors },
-  } = useForm<PackageFormValues>({
+  } = useForm<z.input<typeof packageFormSchema>, unknown, PackageFormValues>({
     resolver: zodResolver(packageFormSchema),
     defaultValues: {
       name: initialValues?.name || '',

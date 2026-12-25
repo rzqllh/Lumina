@@ -8,7 +8,7 @@ export const clientFormSchema = z.object({
     .min(2, 'Display name must be at least 2 characters')
     .max(100, 'Display name cannot exceed 100 characters'),
   client_type: z.enum(['individual', 'couple', 'organization', 'custom'], {
-    errorMap: () => ({ message: 'Please select a valid client type' }),
+    error: 'Please select a valid client type',
   }),
   custom_type_label: z
     .string()
@@ -64,7 +64,7 @@ export const createClientInputSchema = clientFormSchema
   .extend({ workspace_id: entityIdSchema, client_type: clientFormSchema.shape.client_type.optional() })
   .strict();
 
-export const updateClientInputSchema = clientFormSchema.partial().strict();
+export const updateClientInputSchema = clientFormSchema.partial().extend({ is_archived: z.boolean().optional() }).strict();
 
 export const createContactInputSchema = contactFormSchema
   .extend({
@@ -74,4 +74,4 @@ export const createContactInputSchema = contactFormSchema
   })
   .strict();
 
-export const updateContactInputSchema = contactFormSchema.partial().strict();
+export const updateContactInputSchema = contactFormSchema.partial().extend({ is_primary: z.boolean().optional() }).strict();

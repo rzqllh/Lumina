@@ -1,3 +1,4 @@
+import type { z } from 'zod';
 import React, { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -29,7 +30,7 @@ export const SessionFormModal: React.FC<SessionFormModalProps> = ({
     setValue,
     reset,
     formState: { errors },
-  } = useForm<SessionFormValues>({
+  } = useForm<z.input<typeof sessionFormSchema>, unknown, SessionFormValues>({
     resolver: zodResolver(sessionFormSchema),
     defaultValues: {
       type: initialData?.type || 'shoot',
