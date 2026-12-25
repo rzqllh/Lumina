@@ -77,7 +77,7 @@ export const BriefSectionFormModal: React.FC<BriefSectionFormModalProps> = ({
 
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1.5">
+            <label className="block text-xs font-semibold text-text-muted mb-1.5">
               Section Title <span className="text-status-danger-text">*</span>
             </label>
             <input
@@ -93,7 +93,7 @@ export const BriefSectionFormModal: React.FC<BriefSectionFormModalProps> = ({
           </div>
 
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1.5">
+            <label className="block text-xs font-semibold text-text-muted mb-1.5">
               Section Instructions (Optional)
             </label>
             <textarea

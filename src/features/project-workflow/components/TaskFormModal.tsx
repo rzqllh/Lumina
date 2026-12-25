@@ -118,7 +118,7 @@ export const TaskFormModal: React.FC<TaskFormModalProps> = ({
           <div>
             <label
               htmlFor="task-title"
-              className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1"
+              className="block text-xs font-semibold text-text-muted mb-1"
             >
               Task Title <span className="text-status-danger-text">*</span>
             </label>
@@ -139,7 +139,7 @@ export const TaskFormModal: React.FC<TaskFormModalProps> = ({
             <div>
               <label
                 htmlFor="task-stage"
-                className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1"
+                className="block text-xs font-semibold text-text-muted mb-1"
               >
                 Workflow Stage
               </label>
@@ -161,7 +161,7 @@ export const TaskFormModal: React.FC<TaskFormModalProps> = ({
             <div>
               <label
                 htmlFor="task-due-date"
-                className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1"
+                className="block text-xs font-semibold text-text-muted mb-1"
               >
                 Due Date
               </label>
@@ -181,7 +181,7 @@ export const TaskFormModal: React.FC<TaskFormModalProps> = ({
           <div>
             <label
               htmlFor="task-notes"
-              className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1"
+              className="block text-xs font-semibold text-text-muted mb-1"
             >
               Notes / Instructions{' '}
               <span className="text-text-muted font-normal lowercase">(optional)</span>

@@ -64,28 +64,28 @@ export const BriefFieldRenderer: React.FC<BriefFieldRendererProps> = ({
     switch (field.visibility) {
       case 'internal_only':
         return (
-          <span className="inline-flex items-center gap-1 rounded-md bg-status-warning-subtle px-1.5 py-0.5 text-[10px] font-semibold text-status-warning-text border border-status-warning-border">
+          <span className="inline-flex items-center gap-1 rounded-md bg-status-warning-subtle px-1.5 py-0.5 text-xs font-semibold text-status-warning-text border border-status-warning-border">
             <Lock className="h-2.5 w-2.5" strokeWidth={1.75} />
             Internal Only
           </span>
         );
       case 'client_can_view':
         return (
-          <span className="inline-flex items-center gap-1 rounded-md bg-status-info-subtle px-1.5 py-0.5 text-[10px] font-semibold text-status-info-text border border-status-info-border">
+          <span className="inline-flex items-center gap-1 rounded-md bg-status-info-subtle px-1.5 py-0.5 text-xs font-semibold text-status-info-text border border-status-info-border">
             <Eye className="h-2.5 w-2.5" strokeWidth={1.75} />
             Client View
           </span>
         );
       case 'client_can_fill':
         return (
-          <span className="inline-flex items-center gap-1 rounded-md bg-status-success-subtle px-1.5 py-0.5 text-[10px] font-semibold text-status-success-text border border-status-success-border">
+          <span className="inline-flex items-center gap-1 rounded-md bg-status-success-subtle px-1.5 py-0.5 text-xs font-semibold text-status-success-text border border-status-success-border">
             <Edit3 className="h-2.5 w-2.5" strokeWidth={1.75} />
             Client Fill
           </span>
         );
       case 'client_must_fill':
         return (
-          <span className="inline-flex items-center gap-1 rounded-md bg-primary-subtle px-1.5 py-0.5 text-[10px] font-semibold text-primary-text border border-primary-border">
+          <span className="inline-flex items-center gap-1 rounded-md bg-primary-subtle px-1.5 py-0.5 text-xs font-semibold text-primary-text border border-primary-border">
             <Edit3 className="h-2.5 w-2.5" strokeWidth={1.75} />
             Client Must Fill *
           </span>

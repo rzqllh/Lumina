@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, Sparkles, Loader2, Workflow, Check } from 'lucide-react';
+import { X, ListChecks, Loader2, Workflow, Check } from 'lucide-react';
 import { useWorkflowTemplates } from '@/features/workflow-templates';
 import { ContextHelp } from '@/components/ui/context-help';
 
@@ -57,7 +57,7 @@ export const ApplyWorkflowTemplateModal: React.FC<ApplyWorkflowTemplateModalProp
         <div className="flex items-center justify-between px-6 py-4 border-b border-border shrink-0">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-lg bg-primary-subtle border border-primary-border flex items-center justify-center text-primary-text">
-              <Sparkles className="w-4 h-4" strokeWidth={1.75} />
+              <ListChecks className="w-4 h-4" strokeWidth={1.75} />
             </div>
             <div>
               <div className="flex items-center gap-1.5">
@@ -117,7 +117,7 @@ export const ApplyWorkflowTemplateModal: React.FC<ApplyWorkflowTemplateModalProp
             <>
               {/* Template Picker */}
               <div className="space-y-2">
-                <label className="block text-xs font-semibold uppercase tracking-wider text-text-muted">
+                <label className="block text-xs font-semibold text-text-muted">
                   Select Template:
                 </label>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -127,7 +127,7 @@ export const ApplyWorkflowTemplateModal: React.FC<ApplyWorkflowTemplateModalProp
                       <div
                         key={tmpl.id}
                         onClick={() => setSelectedTemplateId(tmpl.id)}
-                        className={`p-3 rounded-lg border text-left cursor-pointer transition-all ${
+                        className={`p-3 rounded-lg border text-left cursor-pointer transition-[background-color,color,border-color,opacity,transform] ${
                           isSelected
                             ? 'bg-primary-subtle border-primary-border ring-1 ring-primary/30'
                             : 'bg-surface border-border hover:border-border-interactive'
@@ -163,7 +163,7 @@ export const ApplyWorkflowTemplateModal: React.FC<ApplyWorkflowTemplateModalProp
                         key={s.id || idx}
                         className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs text-text-primary bg-surface border border-border rounded-md"
                       >
-                        <span className="w-4 h-4 rounded-full bg-surface-muted text-[10px] font-mono flex items-center justify-center text-text-secondary tabular-nums">
+                        <span className="w-4 h-4 rounded-full bg-surface-muted text-xs font-mono flex items-center justify-center text-text-secondary tabular-nums">
                           {idx + 1}
                         </span>
                         {s.label}
@@ -176,13 +176,13 @@ export const ApplyWorkflowTemplateModal: React.FC<ApplyWorkflowTemplateModalProp
               {/* Mode Selection (if project already has stages) */}
               {hasExistingStages && (
                 <div className="space-y-2 pt-2 border-t border-border-subtle">
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-text-muted">
+                  <label className="block text-xs font-semibold text-text-muted">
                     Application Mode:
                   </label>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <label
                       onClick={() => setMode('append')}
-                      className={`flex flex-col p-3 rounded-lg border cursor-pointer transition-all ${
+                      className={`flex flex-col p-3 rounded-lg border cursor-pointer transition-[background-color,color,border-color,opacity,transform] ${
                         mode === 'append'
                           ? 'bg-primary-subtle border-primary-border ring-1 ring-primary/30'
                           : 'bg-surface border-border hover:border-border-interactive'
@@ -198,7 +198,7 @@ export const ApplyWorkflowTemplateModal: React.FC<ApplyWorkflowTemplateModalProp
 
                     <label
                       onClick={() => setMode('replace')}
-                      className={`flex flex-col p-3 rounded-lg border cursor-pointer transition-all ${
+                      className={`flex flex-col p-3 rounded-lg border cursor-pointer transition-[background-color,color,border-color,opacity,transform] ${
                         mode === 'replace'
                           ? 'bg-primary-subtle border-primary-border ring-1 ring-primary/30'
                           : 'bg-surface border-border hover:border-border-interactive'

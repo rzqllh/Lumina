@@ -25,7 +25,7 @@ import type {
   BriefFieldFormValues,
   BriefTemplateFormValues,
 } from '../schemas/brief.schema';
-import { FileText, Plus, Layers, BookmarkPlus, Share2, Inbox, Sparkles } from 'lucide-react';
+import { FileText, Plus, Layers, BookmarkPlus, Share2, Inbox, ClipboardList } from 'lucide-react';
 
 interface ProjectBriefSectionProps {
   workspaceId: string;
@@ -243,7 +243,7 @@ export const ProjectBriefSection: React.FC<ProjectBriefSectionProps> = ({
       {/* Sections List */}
       {sections.length === 0 ? (
         <EmptyState
-          icon={Sparkles}
+          icon={ClipboardList}
           title="Creative Brief is Empty"
           description="Organize moodboard references, run of show timelines, and client questionnaires into structured sections."
           action={

@@ -50,7 +50,7 @@ export function GuideRoute() {
         data-testid="guide-mental-model-banner"
         className="rounded-2xl border border-primary-border bg-primary-subtle/50 p-4 sm:p-6 shadow-2xs space-y-3"
       >
-        <div className="flex items-center gap-2 text-primary-text font-bold text-xs uppercase tracking-wider">
+        <div className="flex items-center gap-2 text-primary-text font-bold text-xs ">
           <BookOpen className="h-4 w-4 text-primary-text" strokeWidth={1.75} />
           <span>Core Operational Flow</span>
         </div>

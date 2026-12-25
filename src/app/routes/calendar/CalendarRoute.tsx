@@ -161,7 +161,7 @@ export function CalendarRoute() {
           <button
             type="button"
             onClick={() => refetch()}
-            className="flex items-center gap-1 text-[11px] font-bold underline cursor-pointer"
+            className="flex items-center gap-1 text-xs font-semibold underline cursor-pointer"
           >
             <RefreshCw className="h-3 w-3" strokeWidth={2} />
             Retry

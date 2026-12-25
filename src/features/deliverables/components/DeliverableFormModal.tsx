@@ -126,7 +126,7 @@ export const DeliverableFormModal: React.FC<DeliverableFormModalProps> = ({
           <div>
             <label
               htmlFor="deliverable-label"
-              className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1.5"
+              className="block text-xs font-semibold text-text-muted mb-1.5"
             >
               Deliverable Title <span className="text-status-danger-text">*</span>
             </label>
@@ -147,7 +147,7 @@ export const DeliverableFormModal: React.FC<DeliverableFormModalProps> = ({
             <div>
               <label
                 htmlFor="deliverable-quantity"
-                className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1.5"
+                className="block text-xs font-semibold text-text-muted mb-1.5"
               >
                 Quantity (Units/Files)
               </label>
@@ -167,7 +167,7 @@ export const DeliverableFormModal: React.FC<DeliverableFormModalProps> = ({
             <div>
               <label
                 htmlFor="deliverable-type"
-                className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1.5"
+                className="block text-xs font-semibold text-text-muted mb-1.5"
               >
                 Category / Format
               </label>
@@ -186,7 +186,7 @@ export const DeliverableFormModal: React.FC<DeliverableFormModalProps> = ({
             <div>
               <label
                 htmlFor="deliverable-deadline"
-                className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1.5"
+                className="block text-xs font-semibold text-text-muted mb-1.5"
               >
                 Target Delivery Deadline
               </label>
@@ -201,7 +201,7 @@ export const DeliverableFormModal: React.FC<DeliverableFormModalProps> = ({
             <div>
               <label
                 htmlFor="deliverable-status"
-                className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1.5"
+                className="block text-xs font-semibold text-text-muted mb-1.5"
               >
                 Status
               </label>
@@ -224,7 +224,7 @@ export const DeliverableFormModal: React.FC<DeliverableFormModalProps> = ({
           <div>
             <label
               htmlFor="deliverable-notes"
-              className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1.5"
+              className="block text-xs font-semibold text-text-muted mb-1.5"
             >
               Notes & Technical Specs
             </label>

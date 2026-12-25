@@ -122,7 +122,7 @@ export const DayDetailModal: React.FC<DayDetailModalProps> = ({
                       navigate(`/projects/${event.projectId}`);
                     }
                   }}
-                  className="group flex flex-col justify-between rounded-xl border border-border bg-surface p-3.5 shadow-2xs hover:border-primary-border hover:bg-surface-muted/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-all cursor-pointer space-y-2"
+                  className="group flex flex-col justify-between rounded-xl border border-border bg-surface p-3.5 shadow-2xs hover:border-primary-border hover:bg-surface-muted/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-[background-color,color,border-color,opacity,transform] cursor-pointer space-y-2"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <span

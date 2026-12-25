@@ -1,5 +1,5 @@
 import React from 'react';
-import { CheckCircle2, Circle, Play, FastForward, RotateCcw, Sparkles } from 'lucide-react';
+import { CheckCircle2, Circle, Play, FastForward, RotateCcw, ClipboardCheck } from 'lucide-react';
 import type { ProjectWorkflowStage, StageStatus } from '../types';
 
 interface StageCardProps {
@@ -73,7 +73,7 @@ export const StageCard: React.FC<StageCardProps> = ({
     <div
       data-testid={`stage-card-${stage.id}`}
       onClick={onSelectStage}
-      className={`relative flex flex-col justify-between p-4 rounded-xl border transition-all duration-200 cursor-pointer ${
+      className={`relative flex flex-col justify-between p-4 rounded-xl border transition-[background-color,color,border-color,opacity,transform] duration-200 cursor-pointer ${
         style.container
       } ${isSelected ? 'ring-2 ring-ring' : ''}`}
     >
@@ -99,14 +99,14 @@ export const StageCard: React.FC<StageCardProps> = ({
               title="Applied from template"
               className="text-xs text-text-muted flex items-center gap-1"
             >
-              <Sparkles className="w-3 h-3" strokeWidth={1.75} />
+              <ClipboardCheck className="w-3 h-3" strokeWidth={1.75} />
             </span>
           )}
         </div>
 
         {/* Stage Label */}
         <h4
-          className={`text-sm font-semibold tracking-tight mb-3 line-clamp-2 ${
+          className={`text-sm font-semibold mb-3 line-clamp-2 ${
             stage.status === 'skipped' ? 'line-through text-text-muted' : 'text-text-primary'
           }`}
         >

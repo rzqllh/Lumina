@@ -1,5 +1,4 @@
 import React from 'react';
-import { Briefcase, ArrowDownToLine, TrendingUp, Camera } from 'lucide-react';
 import { formatMoney } from '@/lib/money';
 import { MetricTile } from '@/components/ui/metric-tile';
 import type { WorkspaceSummaryMetrics } from '../types';
@@ -25,11 +24,11 @@ export const WorkspaceMetricsGrid: React.FC<WorkspaceMetricsGridProps> = ({
 }) => {
   if (isLoading) {
     return (
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+      <div className="grid grid-cols-2 xl:grid-cols-4 gap-px rounded-xl overflow-hidden bg-border-subtle border border-border-subtle">
         {[1, 2, 3, 4].map((i) => (
           <div
             key={i}
-            className="h-20 animate-pulse rounded-xl border border-border bg-surface-muted/60"
+            className="h-24 bg-surface-muted animate-pulse"
           />
         ))}
       </div>
@@ -45,45 +44,41 @@ export const WorkspaceMetricsGrid: React.FC<WorkspaceMetricsGridProps> = ({
 
   const tiles = [
     {
-      label: 'Active Projects',
+      label: 'Active projects',
       value: String(activeProjectsCount),
-      icon: Briefcase,
-      accent: 'primary' as const,
+      attention: false,
       testId: 'metric-active-projects',
     },
     {
       label: 'Receivables',
       value: formatMoney(unpaidReceivablesTotal, currency),
-      icon: ArrowDownToLine,
-      accent: 'warning' as const,
+      attention: unpaidReceivablesTotal > 0,
       testId: 'metric-unpaid-receivables',
     },
     {
       label: 'Revenue',
       value: formatMoney(receivedRevenueTotal, currency),
-      icon: TrendingUp,
-      accent: 'success' as const,
+      attention: false,
       testId: 'metric-received-revenue',
     },
     {
-      label: 'Shoots This Month',
+      label: 'Shoots this month',
       value: String(sessionsScheduledThisMonth),
-      icon: Camera,
-      accent: 'info' as const,
+      attention: false,
       testId: 'metric-monthly-shoots',
     },
   ];
 
   return (
-    <div data-testid="workspace-metrics-grid" className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+    <div data-testid="workspace-metrics-grid" className="grid grid-cols-2 xl:grid-cols-4 gap-px rounded-xl overflow-hidden bg-border-subtle border border-border-subtle">
       {tiles.map((tile) => (
         <MetricTile
           key={tile.testId}
           label={tile.label}
           value={tile.value}
-          icon={tile.icon}
-          accent={tile.accent}
+          attention={tile.attention}
           testId={tile.testId}
+          className="bg-surface"
         />
       ))}
     </div>

@@ -2,10 +2,16 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ProjectClosureControl } from '@/features/finance/components/ProjectClosureControl';
-import { supabase } from '@/lib/supabase';
+import { supabase } from '@test/legacy-db-fixture';
 import type { Project } from '@/features/projects';
 
-vi.mock('@/lib/supabase', () => ({
+vi.mock('@/lib/domain-client', async () => {
+  const { buildLegacyDomainMock } = await import('@test/legacy-domain-mock');
+  const { supabase } = await import('@test/legacy-db-fixture');
+  return buildLegacyDomainMock(supabase);
+});
+
+vi.mock('@test/legacy-db-fixture', () => ({
   supabase: {
     from: vi.fn(),
     rpc: vi.fn(),
@@ -71,13 +77,19 @@ describe('ProjectClosureControl (FIN-REQ-006 / FIN-REQ-007 / FIN-REQ-008)', () =
     vi.mocked(supabase.from).mockReturnValue(createMockQueryBuilder([]) as never);
   });
 
-  function renderControl(project: Project) {
+  function renderControl(project: Project, workspaceRole = "owner") {
     return render(
       <QueryClientProvider client={queryClient}>
-        <ProjectClosureControl project={project} />
+        <ProjectClosureControl project={project} workspaceRole={workspaceRole} />
       </QueryClientProvider>
     );
   }
+
+  it('hides force-close override for non-owner roles', async () => {
+    renderControl(mockActiveProject, 'member');
+    expect(await screen.findByTestId('normal-close-btn')).toBeInTheDocument();
+    expect(screen.queryByTestId('open-force-close-modal-btn')).not.toBeInTheDocument();
+  });
 
   it('renders closure controls for active project and opens force-close modal', async () => {
     renderControl(mockActiveProject);

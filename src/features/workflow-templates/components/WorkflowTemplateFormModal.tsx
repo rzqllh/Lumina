@@ -137,7 +137,7 @@ export const WorkflowTemplateFormModal: React.FC<WorkflowTemplateFormModalProps>
             <div>
               <label
                 htmlFor="template-name"
-                className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1"
+                className="block text-xs font-semibold text-text-muted mb-1"
               >
                 Template Name <span className="text-status-danger-text">*</span>
               </label>
@@ -156,7 +156,7 @@ export const WorkflowTemplateFormModal: React.FC<WorkflowTemplateFormModalProps>
             <div>
               <label
                 htmlFor="template-description"
-                className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1"
+                className="block text-xs font-semibold text-text-muted mb-1"
               >
                 Description <span className="text-xs font-normal text-text-muted">(optional)</span>
               </label>

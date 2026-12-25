@@ -175,7 +175,7 @@ export function ClientDetailRoute() {
 
       {/* Identity & Metadata Card */}
       <div className="rounded-xl border border-border bg-surface p-6 shadow-subtle">
-        <h2 className="text-xs font-semibold uppercase tracking-wider text-text-muted mb-4">
+        <h2 className="text-xs font-semibold text-text-muted mb-4">
           Client Information
         </h2>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">

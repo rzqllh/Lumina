@@ -91,7 +91,7 @@ export const CalendarAgendaView: React.FC<CalendarAgendaViewProps> = ({
               {/* Date Header */}
               <div className="flex items-center gap-2">
                 <span
-                  className={`text-xs font-bold uppercase tracking-wider ${
+                  className={`text-xs font-semibold  ${
                     isToday ? 'text-primary' : 'text-text-secondary'
                   }`}
                 >
@@ -117,7 +117,7 @@ export const CalendarAgendaView: React.FC<CalendarAgendaViewProps> = ({
                           navigate(`/projects/${event.projectId}`);
                         }
                       }}
-                      className="group flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-xl border border-border bg-surface p-3.5 shadow-2xs hover:border-primary/40 hover:bg-surface-muted/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all cursor-pointer"
+                      className="group flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-xl border border-border bg-surface p-3.5 shadow-2xs hover:border-primary/40 hover:bg-surface-muted/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-[background-color,color,border-color,opacity,transform] cursor-pointer"
                     >
                       {/* Left Info */}
                       <div className="space-y-1 min-w-0 flex-1">
@@ -127,7 +127,7 @@ export const CalendarAgendaView: React.FC<CalendarAgendaViewProps> = ({
                           >
                             {badge.label}
                           </span>
-                          <span className="text-xs font-bold text-text-primary truncate">
+                          <span className="text-xs font-semibold text-text-primary truncate">
                             {event.title}
                           </span>
                         </div>

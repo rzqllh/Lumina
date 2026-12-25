@@ -23,17 +23,13 @@ The repository foundation is also in place, including:
 - Tailwind CSS design foundation
 - client-side routing
 - PWA foundation
-- Supabase local project structure
-- PostgreSQL migrations
-- Row Level Security design
-- pgTAP database test suite
-- Supabase Edge Function foundation
+- Cloudflare Worker API and fresh D1 migration candidate
+- Tenant-scoped SQL access and disposable database regression tests
+- Historical Supabase/PostgreSQL migrations and pgTAP fixtures (retained for reference)
 - GitHub Actions CI
 - Cloudflare Workers Static Assets configuration
 
-Product feature implementation has **not** started yet.
-
-The current UI contains only foundational layout and placeholder routes.
+The workspace includes clients, projects, catalog/pricing, workflow, briefs, deliverables, finance and public status/intake routes. This branch proposes a fresh D1 database; it does not restore, overwrite, or delete the existing Supabase project.
 
 ---
 
@@ -444,36 +440,20 @@ Future native Android packaging may use Capacitor if deeper native capabilities 
 ## Architecture
 
 ```text
-                    ┌──────────────────────┐
-                    │   React Web / PWA    │
-                    │  Mobile + Desktop    │
-                    └──────────┬───────────┘
-                               │
-             ┌─────────────────┴─────────────────┐
-             │                                   │
-             ▼                                   ▼
-   ┌───────────────────┐               ┌─────────────────────┐
-   │     Supabase      │               │ Supabase Edge       │
-   │                   │               │ Functions           │
-   │ PostgreSQL        │               │                     │
-   │ Auth              │               │ Public projections  │
-   │ RLS               │               │ OAuth               │
-   │ Storage           │               │ Google APIs         │
-   └───────────────────┘               └──────────┬──────────┘
-                                                 │
-                              ┌──────────────────┴──────────────┐
-                              ▼                                 ▼
-                    ┌─────────────────┐               ┌─────────────────┐
-                    │  Google Drive   │               │ Google Calendar │
-                    └─────────────────┘               └─────────────────┘
-
-Frontend hosting:
-Cloudflare Workers Static Assets
+React SPA / PWA (same origin)
+       │ explicit API operations, session cookie
+       ▼
+Cloudflare Worker  ── Google OAuth (verified server-side)
+       │ validated, tenant-scoped repository + domain RPCs
+       ▼
+Cloudflare D1 (SQLite)  ── fresh database
 ```
 
-Cloudflare is used only for static application hosting.
-
-Supabase Edge Functions are the application server/runtime boundary for privileged operations.
+The Worker serves static assets and owns the API/authentication boundary.
+Browser code does not directly access D1. Public intake/status links use
+opaque, expiring tokens; normal operations require an authenticated workspace membership.
+The retired Supabase project/schema is untouched. For migration and release guardrails,
+see [D1 migration](docs/D1-MIGRATION.md).
 
 ---
 
@@ -493,12 +473,10 @@ Supabase Edge Functions are the application server/runtime boundary for privileg
 
 ### Backend
 
-- Supabase
-- PostgreSQL
-- Supabase Auth
-- Row Level Security
-- Supabase Storage
-- Supabase Edge Functions
+- Cloudflare Workers
+- Cloudflare D1 (SQLite)
+- Google OAuth and opaque server-side sessions
+- Explicit Worker-side membership authorization and relational constraints
 
 ### Platform
 
@@ -513,7 +491,8 @@ Supabase Edge Functions are the application server/runtime boundary for privileg
 - Prettier
 - Vitest
 - Testing Library
-- pgTAP
+- Node test runner with SQLite-backed D1 fixtures
+- Historical pgTAP fixtures
 - GitHub Actions
 
 ---
@@ -523,26 +502,24 @@ Supabase Edge Functions are the application server/runtime boundary for privileg
 ```text
 Lumina/
 ├── src/
-│   ├── components/
-│   ├── lib/
-│   ├── routes/
-│   └── test/
-│
-├── supabase/
-│   ├── migrations/
-│   ├── functions/
-│   └── tests/
-│
+│   ├── app/                # browser routing and composition
+│   ├── features/           # domain components, API adapters, schemas and types
+│   ├── components/         # shared UI
+│   ├── lib/                # shared client infrastructure
+│   └── styles/
+├── backend/
+│   ├── src/
+│   │   ├── auth/           # server Google OAuth and session
+│   │   ├── domain/         # explicit operation dispatch
+│   │   ├── modules/        # business RPC handlers
+│   │   ├── db/             # tenant-scoped D1 repository
+│   │   └── http/
+│   ├── migrations/         # fresh D1 schema
+│   └── tests/              # real disposable SQLite/Worker test fixtures
+├── supabase/               # unchanged historical PostgreSQL schema
+├── tests/                  # frontend integration and architecture checks
 ├── docs/
-│   ├── product/
-│   ├── design/
-│   ├── engineering/
-│   ├── decisions/
-│   ├── plans/
-│   └── specs/
-│
 ├── public/
-├── .github/
 └── package.json
 ```
 
@@ -603,7 +580,7 @@ docs/specs/<feature>/
 
 - Node.js
 - pnpm
-- Docker-compatible container runtime for local Supabase
+- Wrangler for the local Worker and D1 fixture (installed as a dev dependency)
 
 Install dependencies:
 
@@ -611,7 +588,7 @@ Install dependencies:
 pnpm install
 ```
 
-Start frontend development:
+Start frontend-only development (use the Worker command below for API functionality):
 
 ```bash
 pnpm dev
@@ -623,41 +600,29 @@ Run quality checks:
 pnpm typecheck
 pnpm lint
 pnpm test:run
+pnpm test:backend
 pnpm build
 ```
 
 ---
 
-## Local Supabase
-
-The repository contains:
-
-```text
-supabase/config.toml
-supabase/migrations/
-supabase/tests/
-supabase/functions/
-```
-
-Once a compatible container runtime is available:
+## Local D1 and Worker
 
 ```bash
-pnpm supabase start
+pnpm install --frozen-lockfile
+pnpm build
+pnpm d1:migrate:local
+pnpm test:backend
+pnpm dev:worker
 ```
 
-Reset the local database:
+Local Wrangler state is disposable. The local fixture config never targets
+production. Real Google sign-in requires a registered OAuth client and the
+matching callback URL; test identities exist only in isolated test fixtures.
 
-```bash
-pnpm supabase db reset
-```
-
-Run database tests:
-
-```bash
-pnpm supabase test db
-```
-
-The migration and pgTAP suites are part of the repository foundation, but runtime database verification requires the local Supabase stack to be running.
+The original `supabase/` SQL, tests and local CLI scripts remain available as
+historical reference. They are not the new runtime and should not be reset,
+restored, or migrated as part of a fresh D1 cutover.
 
 ---
 

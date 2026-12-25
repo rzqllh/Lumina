@@ -92,7 +92,7 @@ export const ForceCloseModal: React.FC<ForceCloseModalProps> = ({
           <div>
             <label
               htmlFor="force-close-reason"
-              className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1.5"
+              className="block text-xs font-semibold text-text-muted mb-1.5"
             >
               Permanent Written Reason <span className="text-status-danger-text">*</span>
             </label>

@@ -59,7 +59,7 @@ export const CalendarMonthView: React.FC<CalendarMonthViewProps> = ({
           {daysOfWeek.map((day) => (
             <div
               key={day}
-              className="bg-surface-muted py-2 text-center text-[11px] font-semibold text-text-secondary"
+              className="bg-surface-muted py-2 text-center text-xs font-semibold text-text-secondary"
             >
               {day}
             </div>
@@ -108,7 +108,7 @@ export const CalendarMonthView: React.FC<CalendarMonthViewProps> = ({
                 <div className="flex items-center justify-between mb-1">
                   <span
                     className={[
-                      'flex h-6 w-6 items-center justify-center rounded-full text-[11px]',
+                      'flex h-6 w-6 items-center justify-center rounded-full text-xs',
                       isToday
                         ? 'bg-primary text-primary-foreground font-bold'
                         : 'text-text-primary font-medium',
@@ -117,7 +117,7 @@ export const CalendarMonthView: React.FC<CalendarMonthViewProps> = ({
                     {day}
                   </span>
                   {dayEvents.length > 0 && (
-                    <span className="text-[10px] font-semibold text-text-muted">
+                    <span className="text-xs font-semibold text-text-muted">
                       {dayEvents.length}
                     </span>
                   )}
@@ -143,14 +143,14 @@ export const CalendarMonthView: React.FC<CalendarMonthViewProps> = ({
                       <div
                         key={event.id}
                         title={`${event.title} (${event.projectTitle})`}
-                        className={`truncate rounded px-1 py-px text-[10px] font-semibold ${chipColor}`}
+                        className={`truncate rounded px-1 py-px text-xs font-semibold ${chipColor}`}
                       >
                         {event.title}
                       </div>
                     );
                   })}
                   {dayEvents.length > 2 && (
-                    <div className="text-[10px] font-semibold text-text-muted pl-1">
+                    <div className="text-xs font-semibold text-text-muted pl-1">
                       +{dayEvents.length - 2} more
                     </div>
                   )}

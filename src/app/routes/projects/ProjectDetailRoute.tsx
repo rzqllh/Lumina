@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useParams, useNavigate } from 'react-router';
+import { useWorkspace } from '@/lib/auth';
 import {
   ArrowLeft,
   Edit2,
@@ -33,6 +34,7 @@ type SectionTab = 'all' | 'workflow' | 'sessions' | 'finance' | 'files';
 export function ProjectDetailRoute() {
   const { projectId } = useParams<{ projectId: string }>();
   const navigate = useNavigate();
+  const { currentWorkspace } = useWorkspace();
   const [selectedStageId, setSelectedStageId] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<SectionTab>('workflow');
 
@@ -138,14 +140,14 @@ export function ProjectDetailRoute() {
       </div>
 
       {/* Project Completion & Lifecycle Gate (Feature #9) */}
-      <ProjectClosureControl project={project} />
+      <ProjectClosureControl project={project} workspaceRole={currentWorkspace?.role} />
 
       {/* Overview Metadata Grid */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         {/* Linked Client Card */}
         <div className="surface-level-2 p-5 sm:col-span-2 space-y-3">
           <div className="flex items-center justify-between">
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-text-muted">
+            <h2 className="text-xs font-semibold text-text-muted">
               Client Engagement
             </h2>
             {project.client?.id && (
@@ -176,7 +178,7 @@ export function ProjectDetailRoute() {
 
         {/* Currency & Timing Card */}
         <div className="surface-level-2 p-5 space-y-3">
-          <h2 className="text-xs font-semibold uppercase tracking-wider text-text-muted">
+          <h2 className="text-xs font-semibold text-text-muted">
             Settings & Specs
           </h2>
           <div className="space-y-2 text-xs text-text-secondary">

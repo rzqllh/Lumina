@@ -5,11 +5,17 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { AuthProvider, WorkspaceProvider } from '@/lib/auth';
 import { ProtectedRoute } from '@/components/auth/ProtectedRoute';
 import { PackageEditRoute } from '@/app/routes/catalog/PackageEditRoute';
-import { supabase } from '@/lib/supabase';
+import { supabase } from '@test/legacy-db-fixture';
 import { mockSession, mockWorkspaceRow } from '../../helpers/auth/auth-mocks';
 import { mockServicesList, mockPackagesList, createMockQueryBuilder } from '../../helpers/catalog/catalog-mocks';
 
-vi.mock('@/lib/supabase', () => ({
+vi.mock('@/lib/domain-client', async () => {
+  const { buildLegacyDomainMock } = await import('@test/legacy-domain-mock');
+  const { supabase } = await import('@test/legacy-db-fixture');
+  return buildLegacyDomainMock(supabase);
+});
+
+vi.mock('@test/legacy-db-fixture', () => ({
   supabase: {
     auth: {
       getSession: vi.fn(),
@@ -55,18 +61,18 @@ describe('PackageEditRoute (CAT-REQ-005 / CAT-REQ-006)', () => {
   function renderPackageEdit() {
     const servicesBuilder = createMockQueryBuilder(mockServicesList);
     const packagesBuilder = createMockQueryBuilder(mockPackagesList[0]);
-    const itemsBuilder = createMockQueryBuilder([]);
 
     vi.mocked(supabase.from).mockImplementation((table: string) => {
       if (table === 'services') return servicesBuilder as never;
       if (table === 'packages') return packagesBuilder as never;
-      if (table === 'package_items') return itemsBuilder as never;
       return createMockQueryBuilder() as never;
     });
 
+    vi.mocked(supabase.rpc).mockImplementation(async (operation: string) => ({
+      data: operation === 'update_package' ? { ...mockPackagesList[0], name: 'Wedding Full Day Deluxe 2026' } : [mockWorkspaceRow],
+      error: null,
+    }));
     return {
-      packagesBuilder,
-      itemsBuilder,
       ...render(
         <QueryClientProvider client={queryClient}>
           <AuthProvider>
@@ -95,7 +101,7 @@ describe('PackageEditRoute (CAT-REQ-005 / CAT-REQ-006)', () => {
   }
 
   it('pre-populates package items and updates on submit', async () => {
-    const { packagesBuilder, itemsBuilder } = renderPackageEdit();
+    renderPackageEdit();
 
     const nameInput = await screen.findByDisplayValue('Wedding Full Day Deluxe');
     expect(nameInput).toBeInTheDocument();
@@ -116,12 +122,16 @@ describe('PackageEditRoute (CAT-REQ-005 / CAT-REQ-006)', () => {
     fireEvent.click(submitBtn);
 
     await waitFor(() => {
-      expect(packagesBuilder.update).toHaveBeenCalledWith(
-        expect.objectContaining({
+      expect(supabase.rpc).toHaveBeenCalledWith('update_package', {
+        workspaceId: 'ws_test_456', packageId: 'pkg_wedding_123',
+        input: expect.objectContaining({
           name: 'Wedding Full Day Deluxe 2026',
-        })
-      );
-      expect(itemsBuilder.delete).toHaveBeenCalled();
+          items: expect.arrayContaining([
+            expect.objectContaining({ unit_price: 2500000 }),
+            expect.objectContaining({ unit_price: 3500000 }),
+          ]),
+        }),
+      });
       expect(screen.getByTestId('packages-list-page')).toBeInTheDocument();
     });
   });

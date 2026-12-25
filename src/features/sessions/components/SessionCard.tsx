@@ -59,7 +59,7 @@ export const SessionCard: React.FC<SessionCardProps> = ({
   return (
     <div
       data-testid={`session-card-${session.id}`}
-      className={`group rounded-xl border border-border bg-surface p-4 shadow-2xs transition-all hover:border-border-subtle ${
+      className={`group rounded-xl border border-border bg-surface p-4 shadow-2xs transition-[background-color,color,border-color,opacity,transform] hover:border-border-subtle ${
         session.status === 'cancelled' ? 'opacity-75 bg-surface-muted/30' : ''
       }`}
     >

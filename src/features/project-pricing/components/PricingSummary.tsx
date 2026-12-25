@@ -19,7 +19,7 @@ export function PricingSummary({ projectServices }: PricingSummaryProps) {
       <div className="flex items-center justify-between gap-4">
         <div className="flex items-center gap-2 text-text-secondary">
           <DollarSign className="h-4 w-4 text-primary-text" aria-hidden="true" strokeWidth={1.75} />
-          <span className="text-xs font-semibold uppercase tracking-wider text-text-secondary">
+          <span className="text-xs font-semibold text-text-secondary">
             Project Value
           </span>
           <span className="text-xs text-text-muted tabular-nums">

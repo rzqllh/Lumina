@@ -1,5 +1,7 @@
 import { vi } from 'vitest';
-import type { Session, User, AuthError } from '@supabase/supabase-js';
+type User = { id: string; app_metadata: Record<string,unknown>; user_metadata: {full_name: string}; aud:string; created_at:string; email:string };
+type Session = { access_token:string; refresh_token:string; expires_in:number; token_type:string; user:User };
+type AuthError = Error & { status:number; code:string; __isAuthError:true };
 
 export const mockUser: User = {
   id: 'usr_test_123',

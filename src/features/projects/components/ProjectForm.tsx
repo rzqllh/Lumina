@@ -70,7 +70,7 @@ export const ProjectForm: React.FC<ProjectFormProps> = ({
         <div className="flex items-center justify-between mb-1.5">
           <label
             htmlFor="client_id"
-            className="block text-xs font-semibold uppercase tracking-wider text-text-muted"
+            className="block text-xs font-semibold text-text-muted"
           >
             Client <span className="text-status-danger-text">*</span>
           </label>
@@ -115,7 +115,7 @@ export const ProjectForm: React.FC<ProjectFormProps> = ({
       <div>
         <label
           htmlFor="title"
-          className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1.5"
+          className="block text-xs font-semibold text-text-muted mb-1.5"
         >
           Project Title <span className="text-status-danger-text">*</span>
         </label>
@@ -138,7 +138,7 @@ export const ProjectForm: React.FC<ProjectFormProps> = ({
         <div>
           <label
             htmlFor="project_number"
-            className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1.5"
+            className="block text-xs font-semibold text-text-muted mb-1.5"
           >
             Project Reference / Number
           </label>
@@ -154,7 +154,7 @@ export const ProjectForm: React.FC<ProjectFormProps> = ({
         <div>
           <label
             htmlFor="status"
-            className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1.5"
+            className="block text-xs font-semibold text-text-muted mb-1.5"
           >
             System Status
           </label>

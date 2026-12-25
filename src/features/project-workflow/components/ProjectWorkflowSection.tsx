@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Workflow, Sparkles, SlidersHorizontal, Loader2 } from 'lucide-react';
+import { Workflow, ListChecks, SlidersHorizontal, Loader2 } from 'lucide-react';
 import { useProjectStages } from '../hooks/use-project-stages';
 import { useWorkflowMutations } from '../hooks/use-workflow-mutations';
 import { StagePipeline } from './StagePipeline';
@@ -119,7 +119,7 @@ export const ProjectWorkflowSection: React.FC<ProjectWorkflowSectionProps> = ({
               onClick={() => setIsApplyModalOpen(true)}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-text-primary bg-surface hover:bg-surface-muted border border-border rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
-              <Sparkles className="w-3.5 h-3.5 text-primary" />
+              <ListChecks className="w-3.5 h-3.5 text-primary" />
               {stages.length > 0 ? 'Apply Template' : 'Apply Workflow'}
             </button>
 
@@ -169,7 +169,7 @@ export const ProjectWorkflowSection: React.FC<ProjectWorkflowSectionProps> = ({
                 onClick={() => setIsApplyModalOpen(true)}
                 className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-primary-foreground bg-primary hover:opacity-90 rounded-lg transition-colors shadow-xs"
               >
-                <Sparkles className="w-4 h-4" />
+                <ListChecks className="w-4 h-4" />
                 Apply Workflow Template
               </button>
               <button

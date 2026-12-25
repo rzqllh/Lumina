@@ -30,7 +30,7 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
       )}
     >
       <div className="space-y-1 min-w-0">
-        <h1 className="text-2xl font-semibold tracking-tight text-text-primary leading-tight truncate">
+        <h1 className="text-2xl font-semibold tracking-tight text-text-primary leading-tight break-words">
           {title}
         </h1>
         {description && <p className="text-sm text-text-secondary">{description}</p>}
@@ -39,7 +39,7 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
         )}
       </div>
       {actions && (
-        <div className="flex items-center gap-2 shrink-0 self-start sm:self-auto">{actions}</div>
+        <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">{actions}</div>
       )}
     </div>
   );

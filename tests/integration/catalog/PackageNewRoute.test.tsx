@@ -5,11 +5,17 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { AuthProvider, WorkspaceProvider } from '@/lib/auth';
 import { ProtectedRoute } from '@/components/auth/ProtectedRoute';
 import { PackageNewRoute } from '@/app/routes/catalog/PackageNewRoute';
-import { supabase } from '@/lib/supabase';
+import { supabase } from '@test/legacy-db-fixture';
 import { mockSession, mockWorkspaceRow } from '../../helpers/auth/auth-mocks';
 import { mockServicesList, createMockQueryBuilder } from '../../helpers/catalog/catalog-mocks';
 
-vi.mock('@/lib/supabase', () => ({
+vi.mock('@/lib/domain-client', async () => {
+  const { buildLegacyDomainMock } = await import('@test/legacy-domain-mock');
+  const { supabase } = await import('@test/legacy-db-fixture');
+  return buildLegacyDomainMock(supabase);
+});
+
+vi.mock('@test/legacy-db-fixture', () => ({
   supabase: {
     auth: {
       getSession: vi.fn(),
@@ -81,16 +87,15 @@ describe('PackageNewRoute (CAT-REQ-005 / CAT-REQ-006 / CAT-REQ-008)', () => {
 
   it('calculates package total dynamically and creates package on submit', async () => {
     const servicesBuilder = createMockQueryBuilder(mockServicesList);
-    const packagesBuilder = createMockQueryBuilder({
-      id: 'pkg_new_123',
-      name: 'Engagement Photo & Video Combo',
-    });
-    const itemsBuilder = createMockQueryBuilder([]);
+    vi.mocked(supabase.rpc).mockImplementation(async (operation: string) => ({
+      data: operation === 'create_package'
+        ? { id: 'pkg_new_123', name: 'Engagement Photo & Video Combo' }
+        : [mockWorkspaceRow],
+      error: null,
+    }));
 
     vi.mocked(supabase.from).mockImplementation((table: string) => {
       if (table === 'services') return servicesBuilder as never;
-      if (table === 'packages') return packagesBuilder as never;
-      if (table === 'package_items') return itemsBuilder as never;
       return createMockQueryBuilder() as never;
     });
 
@@ -129,13 +134,16 @@ describe('PackageNewRoute (CAT-REQ-005 / CAT-REQ-006 / CAT-REQ-008)', () => {
     fireEvent.click(submitBtn);
 
     await waitFor(() => {
-      expect(packagesBuilder.insert).toHaveBeenCalledWith(
-        expect.objectContaining({
+      expect(supabase.rpc).toHaveBeenCalledWith('create_package', {
+        input: expect.objectContaining({
           workspace_id: 'ws_test_456',
           name: 'Engagement Photo & Video Combo',
-        })
-      );
-      expect(itemsBuilder.insert).toHaveBeenCalled();
+          items: expect.arrayContaining([
+            expect.objectContaining({ label: 'Lead Photography (Full Day)', unit_price: 2500000 }),
+            expect.objectContaining({ unit_price: 3500000 }),
+          ]),
+        }),
+      });
       expect(screen.getByTestId('packages-list-page')).toBeInTheDocument();
     });
   });

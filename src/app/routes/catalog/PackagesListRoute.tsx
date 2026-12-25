@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react';
 import { useNavigate, NavLink } from 'react-router';
-import { Plus, Search, Package, Sparkles, AlertCircle, Workflow, Users } from 'lucide-react';
+import { Plus, Search, Package, ListChecks, AlertCircle, Workflow, Users } from 'lucide-react';
 import { usePackages, usePackageMutations, PackageCard } from '@/features/catalog';
 import { FilterSegmentedControl } from '@/components/ui/filter-segmented-control';
 import { EmptyState } from '@/components/ui/empty-state';
@@ -49,7 +49,7 @@ export function PackagesListRoute() {
           to="/services"
           className="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium text-text-muted hover:bg-surface-muted hover:text-text-primary transition-colors shrink-0"
         >
-          <Sparkles className="h-3.5 w-3.5" strokeWidth={1.75} />
+          <ListChecks className="h-3.5 w-3.5" strokeWidth={1.75} />
           <span>Services</span>
         </NavLink>
         <NavLink

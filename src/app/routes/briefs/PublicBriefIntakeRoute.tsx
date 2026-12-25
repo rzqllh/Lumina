@@ -4,7 +4,7 @@ import { usePublicBriefIntake } from '@/features/briefs';
 import { useSubmitPublicBrief } from '@/features/briefs';
 import { BriefFieldRenderer } from '@/features/briefs';
 import type { BriefField } from '@/features/briefs';
-import { FileText, CheckCircle2, AlertCircle, Sparkles, Send, Loader2 } from 'lucide-react';
+import { FileText, CheckCircle2, AlertCircle, ClipboardList, Send, Loader2 } from 'lucide-react';
 
 export function PublicBriefIntakeRoute() {
   const { token } = useParams<{ token: string }>();
@@ -83,7 +83,7 @@ export function PublicBriefIntakeRoute() {
 
           <div className="rounded-xl border border-border bg-surface-muted/50 p-4 text-xs text-text-muted text-left space-y-1">
             <span className="font-bold text-text-primary block">What happens next?</span>
-            <p className="text-[11px] leading-relaxed">
+            <p className="text-xs leading-relaxed">
               The studio will review your moodboards and requirements to finalize the production
               schedule and shot list.
             </p>
@@ -92,7 +92,7 @@ export function PublicBriefIntakeRoute() {
           <button
             type="button"
             onClick={() => setIsSubmitted(false)}
-            className="text-xs font-bold text-primary hover:underline cursor-pointer pt-2"
+            className="text-xs font-semibold text-primary hover:underline cursor-pointer pt-2"
           >
             Edit your responses
           </button>
@@ -145,11 +145,11 @@ export function PublicBriefIntakeRoute() {
         {/* Top Branding / Header */}
         <div className="rounded-3xl border border-border bg-surface p-6 sm:p-8 shadow-sm space-y-4">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2 text-xs font-bold tracking-wider text-primary uppercase">
-              <Sparkles className="h-4 w-4" />
+            <div className="flex items-center gap-2 text-xs font-semibold text-primary">
+              <ClipboardList className="h-4 w-4" />
               <span>Lumina Client Portal</span>
             </div>
-            <span className="rounded-full bg-surface-muted px-2.5 py-1 text-[11px] font-semibold text-text-muted">
+            <span className="rounded-full bg-surface-muted px-2.5 py-1 text-xs font-semibold text-text-muted">
               Project Questionnaire
             </span>
           </div>
@@ -234,7 +234,7 @@ export function PublicBriefIntakeRoute() {
               type="submit"
               disabled={submitMutation.isPending}
               data-testid="submit-public-intake-btn"
-              className="w-full sm:w-auto flex items-center justify-center gap-2 rounded-2xl bg-primary px-6 py-3 text-xs font-bold text-primary-foreground hover:bg-primary/90 transition-all shadow-md cursor-pointer disabled:opacity-50"
+              className="w-full sm:w-auto flex items-center justify-center gap-2 rounded-2xl bg-primary px-6 py-3 text-xs font-semibold text-primary-foreground hover:bg-primary/90 transition-[background-color,color,border-color,opacity,transform] shadow-md cursor-pointer disabled:opacity-50"
             >
               {submitMutation.isPending ? (
                 <>

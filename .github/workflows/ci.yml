@@ -16,12 +16,12 @@ jobs:
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
         with:
-          version: 10
+          version: 11.25.0
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           cache: 'pnpm'
 
       - name: Install dependencies
@@ -36,16 +36,28 @@ jobs:
       - name: Run unit & DOM tests
         run: pnpm test:run
 
+      - name: Run D1 and Worker API integration tests
+        run: pnpm test:backend
+
+      - name: Verify deployment gates with dummy credentials
+        run: node --test scripts/prepare-d1-deploy.test.mjs
+
       - name: Build production bundle
-        env:
-          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL || 'https://placeholder-project.supabase.co' }}
-          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY || 'placeholder-anon-key' }}
         run: pnpm build
+
+      - name: Apply and verify migrations against a disposable local D1
+        run: pnpm d1:migrate:local
+
+      - name: Smoke test actual local Worker and D1
+        run: pnpm test:worker:smoke
+
+  browser:
+    uses: ./.github/workflows/lumina-browser.yml
 
   deploy:
     name: Deploy to Cloudflare Workers
-    needs: validate
-    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
+    needs: [validate, browser]
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master') && vars.LUMINA_D1_DEPLOY_ENABLED == 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -54,25 +66,43 @@ jobs:
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
         with:
-          version: 10
+          version: 11.25.0
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           cache: 'pnpm'
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
       - name: Build production bundle
-        env:
-          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
-          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
         run: pnpm build
+
+      - name: Prepare authorized D1 deployment configuration
+        env:
+          LUMINA_D1_DEPLOY_ENABLED: ${{ vars.LUMINA_D1_DEPLOY_ENABLED }}
+          LUMINA_D1_DATABASE_ID: ${{ vars.LUMINA_D1_DATABASE_ID }}
+          LUMINA_APP_ORIGIN: ${{ vars.LUMINA_APP_ORIGIN }}
+          LUMINA_GOOGLE_CLIENT_ID: ${{ vars.LUMINA_GOOGLE_CLIENT_ID }}
+          LUMINA_GOOGLE_CLIENT_SECRET: ${{ secrets.LUMINA_GOOGLE_CLIENT_SECRET }}
+        run: node scripts/prepare-d1-deploy.mjs
+
+      - name: Apply D1 migrations (explicitly authorized fresh database)
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: d1 migrations apply lumina --remote --config wrangler.production.toml
 
       - name: Deploy to Cloudflare Workers
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy --config wrangler.production.toml --secrets-file ${{ runner.temp }}/lumina-worker-secrets.json
+
+      - name: Remove temporary deployment inputs
+        if: always()
+        run: rm -f -- "$RUNNER_TEMP/lumina-worker-secrets.json" wrangler.production.toml

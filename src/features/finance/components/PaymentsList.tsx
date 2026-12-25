@@ -248,7 +248,7 @@ export const PaymentsList: React.FC<PaymentsListProps> = ({
               <div
                 key={p.id}
                 data-testid={`payment-item-${p.id}`}
-                className="group rounded-xl border border-border bg-surface p-4 shadow-2xs transition-all hover:border-border-subtle"
+                className="group rounded-xl border border-border bg-surface p-4 shadow-2xs transition-[background-color,color,border-color,opacity,transform] hover:border-border-subtle"
               >
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                   {/* Left: Info */}

@@ -5,11 +5,17 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { AuthProvider, WorkspaceProvider } from '@/lib/auth';
 import { ProtectedRoute } from '@/components/auth/ProtectedRoute';
 import { ClientsListRoute } from '@/app/routes/clients/ClientsListRoute';
-import { supabase } from '@/lib/supabase';
+import { supabase } from '@test/legacy-db-fixture';
 import { mockSession, mockWorkspaceRow } from '../../helpers/auth/auth-mocks';
 import { mockClientList, createMockQueryBuilder } from '../../helpers/clients/clients-mocks';
 
-vi.mock('@/lib/supabase', () => ({
+vi.mock('@/lib/domain-client', async () => {
+  const { buildLegacyDomainMock } = await import('@test/legacy-domain-mock');
+  const { supabase } = await import('@test/legacy-db-fixture');
+  return buildLegacyDomainMock(supabase);
+});
+
+vi.mock('@test/legacy-db-fixture', () => ({
   supabase: {
     auth: {
       getSession: vi.fn(),

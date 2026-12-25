@@ -97,7 +97,7 @@ export const ContextHelp: React.FC<ContextHelpProps> = ({
               <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-primary-subtle text-primary-text border border-primary-border">
                 <HelpCircle className="h-3.5 w-3.5" strokeWidth={1.75} />
               </div>
-              <h3 className="text-xs font-bold text-text-primary">{title}</h3>
+              <h3 className="text-xs font-semibold text-text-primary">{title}</h3>
             </div>
             <button
               type="button"

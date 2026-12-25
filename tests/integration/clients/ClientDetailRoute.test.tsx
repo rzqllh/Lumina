@@ -5,11 +5,17 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { AuthProvider, WorkspaceProvider } from '@/lib/auth';
 import { ProtectedRoute } from '@/components/auth/ProtectedRoute';
 import { ClientDetailRoute } from '@/app/routes/clients/ClientDetailRoute';
-import { supabase } from '@/lib/supabase';
+import { supabase } from '@test/legacy-db-fixture';
 import { mockSession, mockWorkspaceRow } from '../../helpers/auth/auth-mocks';
 import { mockSingleClientWithContacts, createMockQueryBuilder } from '../../helpers/clients/clients-mocks';
 
-vi.mock('@/lib/supabase', () => ({
+vi.mock('@/lib/domain-client', async () => {
+  const { buildLegacyDomainMock } = await import('@test/legacy-domain-mock');
+  const { supabase } = await import('@test/legacy-db-fixture');
+  return buildLegacyDomainMock(supabase);
+});
+
+vi.mock('@test/legacy-db-fixture', () => ({
   supabase: {
     auth: {
       getSession: vi.fn(),
@@ -108,6 +114,7 @@ describe('ClientDetailRoute (CLIENT-REQ-004 / CLIENT-REQ-005)', () => {
 
   it('opens add contact modal and creates a new contact (CLIENT-REQ-005)', async () => {
     setupClientDetailMocks();
+    vi.mocked(supabase.rpc).mockImplementation(async (operation: string) => ({ data: operation === 'create_contact' ? { id: 'new-contact', name: 'Jessica Bridesmaid' } : [mockWorkspaceRow], error: null }));
     renderClientDetail();
 
     expect(await screen.findByText('Sarah & Dave Wedding')).toBeInTheDocument();
@@ -128,6 +135,7 @@ describe('ClientDetailRoute (CLIENT-REQ-004 / CLIENT-REQ-005)', () => {
     fireEvent.click(saveBtn);
 
     await waitFor(() => {
+      expect(supabase.rpc).toHaveBeenCalledWith('create_contact', { input: expect.objectContaining({ name: 'Jessica Bridesmaid', email: 'jessica@example.com' }) });
       expect(screen.queryByRole('heading', { name: 'Add Person Contact' })).not.toBeInTheDocument();
     });
   });

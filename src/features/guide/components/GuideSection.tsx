@@ -76,7 +76,7 @@ export const GuideSection: React.FC<GuideSectionProps> = ({ category }) => {
 
             {/* What it is */}
             <div className="space-y-1">
-              <span className="text-[10px] uppercase font-bold tracking-wider text-text-muted">
+              <span className="text-xs font-semibold tracking-wider text-text-muted">
                 What it is
               </span>
               <p className="text-xs text-text-secondary leading-relaxed">{entry.whatItIs}</p>
@@ -85,7 +85,7 @@ export const GuideSection: React.FC<GuideSectionProps> = ({ category }) => {
             {/* When to use it */}
             {entry.whenToUse && (
               <div className="space-y-1">
-                <span className="text-[10px] uppercase font-bold tracking-wider text-text-muted">
+                <span className="text-xs font-semibold tracking-wider text-text-muted">
                   When to use it
                 </span>
                 <p className="text-xs text-text-secondary leading-relaxed">{entry.whenToUse}</p>
@@ -95,7 +95,7 @@ export const GuideSection: React.FC<GuideSectionProps> = ({ category }) => {
             {/* What happens */}
             {entry.whatHappens && (
               <div className="space-y-1">
-                <span className="text-[10px] uppercase font-bold tracking-wider text-text-muted">
+                <span className="text-xs font-semibold tracking-wider text-text-muted">
                   What happens
                 </span>
                 <p className="text-xs text-text-secondary leading-relaxed">{entry.whatHappens}</p>
@@ -105,7 +105,7 @@ export const GuideSection: React.FC<GuideSectionProps> = ({ category }) => {
             {/* Bullet Points */}
             {entry.bulletPoints && entry.bulletPoints.length > 0 && (
               <div className="space-y-1.5 rounded-xl border border-border-subtle bg-surface-muted/60 p-3.5">
-                <span className="text-[10px] uppercase font-bold tracking-wider text-text-muted block">
+                <span className="text-xs font-semibold tracking-wider text-text-muted block">
                   Definitions & Formulas
                 </span>
                 <ul className="space-y-1 text-xs text-text-secondary tabular-nums">
@@ -127,7 +127,7 @@ export const GuideSection: React.FC<GuideSectionProps> = ({ category }) => {
                   strokeWidth={1.75}
                 />
                 <div className="space-y-0.5">
-                  <span className="font-bold block uppercase text-[10px] tracking-wider">
+                  <span className="font-bold block uppercase text-xs tracking-wider">
                     Important Note
                   </span>
                   <p className="leading-relaxed">{entry.important}</p>

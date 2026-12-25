@@ -1,8 +1,14 @@
 import { describe, expect, it, vi } from 'vitest';
 import { createClient, createContact, updateContact, updateClient } from './clients-api';
-import { supabase } from '@/lib/supabase';
+import { supabase } from '@test/legacy-db-fixture';
 
-vi.mock('@/lib/supabase', () => ({ supabase: { from: vi.fn() } }));
+vi.mock('@/lib/domain-client', async () => {
+  const { buildLegacyDomainMock } = await import('@test/legacy-domain-mock');
+  const { supabase } = await import('@test/legacy-db-fixture');
+  return buildLegacyDomainMock(supabase);
+});
+
+vi.mock('@test/legacy-db-fixture', () => ({ supabase: { from: vi.fn() } }));
 
 describe('client API validation boundary', () => {
   it('rejects malformed clients before dispatching a mutation', async () => {

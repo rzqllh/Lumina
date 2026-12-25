@@ -76,7 +76,7 @@ export const SaveAsBriefTemplateModal: React.FC<SaveAsBriefTemplateModalProps> =
 
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1.5">
+            <label className="block text-xs font-semibold text-text-muted mb-1.5">
               Template Name <span className="text-status-danger-text">*</span>
             </label>
             <input
@@ -92,7 +92,7 @@ export const SaveAsBriefTemplateModal: React.FC<SaveAsBriefTemplateModalProps> =
           </div>
 
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1.5">
+            <label className="block text-xs font-semibold text-text-muted mb-1.5">
               Description (Optional)
             </label>
             <textarea

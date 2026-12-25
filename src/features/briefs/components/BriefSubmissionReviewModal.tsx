@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import type { Brief, BriefSubmission } from '../types';
 import { useApplyBriefSubmissionReview } from '../hooks/use-brief-mutations';
 import { formatDate } from '@/lib/utils';
-import { X, Inbox, Check, CheckCheck, ArrowRight, Sparkles } from 'lucide-react';
+import { X, Inbox, Check, CheckCheck, ArrowRight, ClipboardCheck } from 'lucide-react';
 
 interface BriefSubmissionReviewModalProps {
   isOpen: boolean;
@@ -136,7 +136,7 @@ export const BriefSubmissionReviewModal: React.FC<BriefSubmissionReviewModalProp
 
         {pendingSubmissions.length === 0 ? (
           <div className="py-12 text-center space-y-2">
-            <Sparkles className="mx-auto h-8 w-8 text-primary-text/60" strokeWidth={1.75} />
+            <ClipboardCheck className="mx-auto h-8 w-8 text-primary-text/60" strokeWidth={1.75} />
             <p className="text-sm font-semibold text-text-primary">All caught up!</p>
             <p className="text-xs text-text-secondary">No pending client submissions to review.</p>
           </div>
@@ -171,7 +171,7 @@ export const BriefSubmissionReviewModal: React.FC<BriefSubmissionReviewModalProp
                     <div
                       key={f.id}
                       data-testid={`submission-field-row-${f.id}`}
-                      className={`rounded-lg border p-3 transition-all ${
+                      className={`rounded-lg border p-3 transition-[background-color,color,border-color,opacity,transform] ${
                         isAccepted
                           ? 'border-primary-border bg-primary-subtle shadow-2xs'
                           : 'border-border bg-surface opacity-60'
@@ -185,7 +185,7 @@ export const BriefSubmissionReviewModal: React.FC<BriefSubmissionReviewModalProp
 
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                             <div className="rounded-md border border-border-subtle bg-surface-muted/60 p-2 text-text-secondary">
-                              <span className="text-[10px] uppercase font-semibold text-text-muted block mb-0.5">
+                              <span className="text-xs font-medium text-text-muted block mb-0.5">
                                 Current Value:
                               </span>
                               <span className="font-normal">
@@ -196,7 +196,7 @@ export const BriefSubmissionReviewModal: React.FC<BriefSubmissionReviewModalProp
                             </div>
 
                             <div className="rounded-md bg-status-success-subtle border border-status-success-border p-2 text-status-success-text">
-                              <span className="text-[10px] uppercase font-semibold block mb-0.5 flex items-center gap-1">
+                              <span className="text-xs font-medium block mb-0.5 flex items-center gap-1">
                                 <ArrowRight className="h-2.5 w-2.5" strokeWidth={2} />
                                 Submitted by Client:
                               </span>

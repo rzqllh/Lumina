@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router';
-import { Sparkles, Package, Workflow, Users, Calendar, BookOpen, ChevronRight } from 'lucide-react';
+import { Aperture, Package, Workflow, Users, Calendar, BookOpen, ChevronRight } from 'lucide-react';
 import { PageHeader } from '@/components/ui/page-header';
 import { StatusBadge } from '@/components/ui/status-badge';
 
@@ -26,7 +26,7 @@ const settingSections: {
       {
         title: 'Services',
         description: 'Individual services, pricing, and hourly rates.',
-        icon: Sparkles,
+        icon: Aperture,
         to: '/services',
         active: true,
       },
@@ -90,7 +90,7 @@ export function SettingsRoute() {
         {settingSections.map((section) => (
           <div key={section.title}>
             {/* Section label — eyebrow style */}
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-text-muted mb-2 px-1">
+            <h2 className="text-xs font-semibold text-text-muted mb-2 px-1">
               {section.title}
             </h2>
 

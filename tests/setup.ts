@@ -3,7 +3,7 @@ import { cleanup } from '@testing-library/react';
 import { afterEach, vi } from 'vitest';
 
 // Polyfill window.matchMedia for jsdom
-Object.defineProperty(window, 'matchMedia', {
+if (typeof window !== 'undefined') Object.defineProperty(window, 'matchMedia', {
   writable: true,
   value: (query: string) => ({
     matches: false,
@@ -18,6 +18,6 @@ Object.defineProperty(window, 'matchMedia', {
 });
 
 afterEach(() => {
-  cleanup();
+  if (typeof document !== 'undefined') cleanup();
   vi.clearAllTimers();
 });

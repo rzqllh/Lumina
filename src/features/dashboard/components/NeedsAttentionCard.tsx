@@ -29,14 +29,14 @@ interface NeedsAttentionCardProps {
 const getItemIcon = (type: AttentionItem['type']) => {
   switch (type) {
     case 'overdue_payment':
-      return <Receipt className="h-4 w-4" strokeWidth={1.75} />;
+      return <Receipt className="h-4 w-4" strokeWidth={1.5} />;
     case 'overdue_deliverable':
-      return <FileBox className="h-4 w-4" strokeWidth={1.75} />;
+      return <FileBox className="h-4 w-4" strokeWidth={1.5} />;
     case 'revision_requested':
-      return <MessageSquare className="h-4 w-4" strokeWidth={1.75} />;
+      return <MessageSquare className="h-4 w-4" strokeWidth={1.5} />;
     case 'overdue_task':
     default:
-      return <CheckSquare className="h-4 w-4" strokeWidth={1.75} />;
+      return <CheckSquare className="h-4 w-4" strokeWidth={1.5} />;
   }
 };
 
@@ -64,27 +64,27 @@ export const NeedsAttentionCard: React.FC<NeedsAttentionCardProps> = ({
   return (
     <div
       data-testid="needs-attention-panel"
-      className={allClear ? 'surface-level-2 p-5' : 'surface-level-1-attention p-5'}
+      className={allClear ? 'surface-level-2 p-4 sm:p-6' : 'surface-level-1-attention p-4 sm:p-6'}
     >
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           <div
             className={[
-              'flex h-8 w-8 items-center justify-center rounded-lg border',
+              'flex h-8 w-8 items-center justify-center',
               allClear
-                ? 'bg-status-success-subtle text-status-success-text border-status-success-border'
-                : 'bg-status-danger-subtle text-status-danger-text border-status-danger-border',
+                ? 'text-status-success-text'
+                : 'text-status-danger-text',
             ].join(' ')}
           >
             {allClear ? (
-              <CheckCircle2 className="h-4 w-4" strokeWidth={1.75} />
+              <CheckCircle2 className="h-4 w-4" strokeWidth={1.5} />
             ) : (
-              <AlertTriangle className="h-4 w-4" strokeWidth={1.75} />
+              <AlertTriangle className="h-4 w-4" strokeWidth={1.5} />
             )}
           </div>
           <div>
-            <h2 className="text-sm font-semibold text-text-primary tracking-tight">
+            <h2 className="text-base font-semibold text-text-primary">
               Needs Attention
             </h2>
             <p className="text-xs text-text-secondary">
@@ -98,7 +98,7 @@ export const NeedsAttentionCard: React.FC<NeedsAttentionCardProps> = ({
         {!allClear && (
           <span
             data-testid="attention-badge-count"
-            className="rounded-full border px-2.5 py-0.5 text-xs font-bold tabular-nums bg-status-danger-subtle text-status-danger-text border-status-danger-border"
+            className="text-sm font-semibold tabular-nums text-status-danger-text"
           >
             {items.length}
           </span>
@@ -134,7 +134,7 @@ export const NeedsAttentionCard: React.FC<NeedsAttentionCardProps> = ({
                   navigate(`/projects/${item.projectId}`);
                 }
               }}
-              className="group flex items-center justify-between gap-3 py-3 -mx-2 px-2.5 rounded-lg cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="group flex items-center justify-between gap-3 py-3 -mx-2 px-2 rounded-lg cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               style={{
                 transition: `background-color var(--duration-fast) var(--ease-standard)`,
               }}
@@ -154,11 +154,11 @@ export const NeedsAttentionCard: React.FC<NeedsAttentionCardProps> = ({
                 </div>
                 <div className="min-w-0 flex-1 space-y-0.5">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="text-xs font-semibold text-text-primary truncate">
+                    <span className="text-sm font-medium text-text-primary break-words">
                       {item.title}
                     </span>
                     {item.amount !== undefined && (
-                      <span className="text-xs font-bold text-status-danger-text tabular-nums">
+                      <span className="text-xs font-semibold text-status-danger-text tabular-nums">
                         {formatMoney(item.amount, currency)}
                       </span>
                     )}
@@ -178,8 +178,8 @@ export const NeedsAttentionCard: React.FC<NeedsAttentionCardProps> = ({
               </div>
 
               <ArrowRight
-                className="h-3.5 w-3.5 text-text-muted shrink-0"
-                strokeWidth={1.75}
+                className="h-4 w-4 text-text-muted shrink-0"
+                strokeWidth={1.5}
                 aria-hidden="true"
                 style={{
                   transition: `transform var(--duration-fast) var(--ease-standard)`,

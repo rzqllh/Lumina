@@ -63,7 +63,7 @@ export const DeliverableCard: React.FC<DeliverableCardProps> = ({
   return (
     <div
       data-testid={`deliverable-card-${deliverable.id}`}
-      className={`group rounded-xl border border-border bg-surface p-4 shadow-2xs transition-all hover:border-border-subtle ${
+      className={`group rounded-xl border border-border bg-surface p-4 shadow-2xs transition-[background-color,color,border-color,opacity,transform] hover:border-border-subtle ${
         deliverable.status === 'approved' ? 'bg-surface' : ''
       }`}
     >

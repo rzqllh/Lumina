@@ -60,7 +60,7 @@ export const ClientForm: React.FC<ClientFormProps> = ({
       <div>
         <label
           htmlFor="display_name"
-          className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1.5"
+          className="block text-xs font-semibold text-text-muted mb-1.5"
         >
           Display Name <span className="text-status-danger-text">*</span>
         </label>
@@ -82,7 +82,7 @@ export const ClientForm: React.FC<ClientFormProps> = ({
       <div>
         <label
           htmlFor="client_type"
-          className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1.5"
+          className="block text-xs font-semibold text-text-muted mb-1.5"
         >
           Client Type <span className="text-status-danger-text">*</span>
         </label>
@@ -106,7 +106,7 @@ export const ClientForm: React.FC<ClientFormProps> = ({
         <div>
           <label
             htmlFor="custom_type_label"
-            className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1.5"
+            className="block text-xs font-semibold text-text-muted mb-1.5"
           >
             Custom Type Label
           </label>
@@ -125,7 +125,7 @@ export const ClientForm: React.FC<ClientFormProps> = ({
         <div>
           <label
             htmlFor="email"
-            className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1.5"
+            className="block text-xs font-semibold text-text-muted mb-1.5"
           >
             Primary Email
           </label>
@@ -146,7 +146,7 @@ export const ClientForm: React.FC<ClientFormProps> = ({
         <div>
           <label
             htmlFor="phone"
-            className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1.5"
+            className="block text-xs font-semibold text-text-muted mb-1.5"
           >
             Primary Phone
           </label>
@@ -169,7 +169,7 @@ export const ClientForm: React.FC<ClientFormProps> = ({
       <div>
         <label
           htmlFor="notes"
-          className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1.5"
+          className="block text-xs font-semibold text-text-muted mb-1.5"
         >
           Internal Notes
         </label>

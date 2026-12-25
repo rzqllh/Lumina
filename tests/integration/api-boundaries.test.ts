@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ZodError } from 'zod';
-import { supabase } from '@/lib/supabase';
+import { supabase } from '@test/legacy-db-fixture';
 import { submitPublicBriefRpc, createBriefField } from '@/features/briefs/api/briefs-api';
 import { createPackage } from '@/features/catalog/api/packages-api';
 import { createContact } from '@/features/clients/api/clients-api';
@@ -16,7 +16,13 @@ import { createWorkflowTemplate } from '@/features/workflow-templates/api/workfl
 import { apiArguments as briefSchemas } from '@/features/briefs/schemas/api.schema';
 import { apiArguments as financeSchemas } from '@/features/finance/schemas/api.schema';
 
-vi.mock('@/lib/supabase', () => ({ supabase: { from: vi.fn(), rpc: vi.fn() } }));
+vi.mock('@/lib/domain-client', async () => {
+  const { buildLegacyDomainMock } = await import('@test/legacy-domain-mock');
+  const { supabase } = await import('@test/legacy-db-fixture');
+  return buildLegacyDomainMock(supabase);
+});
+
+vi.mock('@test/legacy-db-fixture', () => ({ supabase: { from: vi.fn(), rpc: vi.fn() } }));
 
 describe('external domain API request boundaries', () => {
   beforeEach(() => vi.clearAllMocks());

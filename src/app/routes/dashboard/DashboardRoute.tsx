@@ -32,19 +32,19 @@ export function DashboardRoute() {
   const attentionCount = data?.attentionItems?.length || 0;
 
   return (
-    <div className="space-y-6 sm:space-y-7">
+    <div className="space-y-6 lg:space-y-8">
       {/* Page Header: Clean Overview + Date Context */}
       <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between border-b border-border-subtle pb-4">
         <div>
-          <div className="flex items-baseline gap-2.5">
-            <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-text-primary">
+          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <h1 className="text-2xl font-semibold text-text-primary">
               Overview
             </h1>
             <span className="text-xs text-text-muted tabular-nums">{todayLabel}</span>
           </div>
 
           {/* Operational Attention Summary (Factual only, no cheerleading) */}
-          <p className="mt-1 text-xs text-text-secondary">
+          <p className="mt-2 text-sm text-text-secondary">
             {attentionCount > 0 ? (
               <span className="font-medium text-text-primary">
                 <span className="text-status-danger-text font-semibold">
@@ -75,7 +75,7 @@ export function DashboardRoute() {
           <button
             type="button"
             onClick={() => refetch()}
-            className="flex items-center gap-1.5 text-[11px] font-bold underline cursor-pointer"
+            className="flex items-center gap-1.5 text-xs font-semibold underline cursor-pointer"
           >
             <RefreshCw className="h-3 w-3" strokeWidth={2} />
             Retry
@@ -102,9 +102,9 @@ export function DashboardRoute() {
         Tablet+: 2-column operational cockpit — left 2/3 primary urgency, right 1/3 horizon
         Desktop: uses available width intentionally — not a stretched mobile column
       */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 min-w-0">
         {/* Left — Primary operational urgency + workflow focus (2/3) */}
-        <div className="lg:col-span-2 space-y-5">
+        <div className="lg:col-span-2 min-w-0 space-y-6">
           {/* DASH-002 — Needs Attention (Level 1: focal) */}
           <NeedsAttentionCard items={data?.attentionItems || []} isLoading={isLoading} />
 
@@ -116,7 +116,7 @@ export function DashboardRoute() {
         </div>
 
         {/* Right — Operational horizon + upcoming shoots (1/3) */}
-        <div className="space-y-5">
+        <div className="min-w-0 space-y-6">
           {/* DASH-006 — Upcoming Sessions */}
           <UpcomingSessionsCard sessions={data?.upcomingSessions || []} isLoading={isLoading} />
         </div>

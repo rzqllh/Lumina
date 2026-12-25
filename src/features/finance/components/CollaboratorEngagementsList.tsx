@@ -237,7 +237,7 @@ export const CollaboratorEngagementsList: React.FC<CollaboratorEngagementsListPr
               <div
                 key={e.id}
                 data-testid={`collaborator-engagement-item-${e.id}`}
-                className="group rounded-xl border border-border bg-surface p-4 shadow-2xs transition-all hover:border-border-subtle"
+                className="group rounded-xl border border-border bg-surface p-4 shadow-2xs transition-[background-color,color,border-color,opacity,transform] hover:border-border-subtle"
               >
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                   {/* Left: Info */}

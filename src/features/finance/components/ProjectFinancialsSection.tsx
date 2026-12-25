@@ -56,7 +56,7 @@ export const ProjectFinancialsSection: React.FC<ProjectFinancialsSectionProps> =
         >
           <CreditCard className="h-3.5 w-3.5" strokeWidth={1.75} />
           <span>Payment Schedule</span>
-          <span className="rounded-md bg-surface-muted px-1.5 py-0.5 text-[10px] font-semibold text-text-secondary border border-border-subtle tabular-nums">
+          <span className="rounded-md bg-surface-muted px-1.5 py-0.5 text-xs font-semibold text-text-secondary border border-border-subtle tabular-nums">
             {payments.length}
           </span>
         </button>
@@ -73,7 +73,7 @@ export const ProjectFinancialsSection: React.FC<ProjectFinancialsSectionProps> =
         >
           <Receipt className="h-3.5 w-3.5" strokeWidth={1.75} />
           <span>Direct Expenses</span>
-          <span className="rounded-md bg-surface-muted px-1.5 py-0.5 text-[10px] font-semibold text-text-secondary border border-border-subtle tabular-nums">
+          <span className="rounded-md bg-surface-muted px-1.5 py-0.5 text-xs font-semibold text-text-secondary border border-border-subtle tabular-nums">
             {expenses.length}
           </span>
         </button>
@@ -90,7 +90,7 @@ export const ProjectFinancialsSection: React.FC<ProjectFinancialsSectionProps> =
         >
           <Users className="h-3.5 w-3.5" strokeWidth={1.75} />
           <span>Crew & Collaborators</span>
-          <span className="rounded-md bg-surface-muted px-1.5 py-0.5 text-[10px] font-semibold text-text-secondary border border-border-subtle tabular-nums">
+          <span className="rounded-md bg-surface-muted px-1.5 py-0.5 text-xs font-semibold text-text-secondary border border-border-subtle tabular-nums">
             {engagements.length}
           </span>
         </button>

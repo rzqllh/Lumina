@@ -14,28 +14,26 @@
    ─────────────────────────────────────────────────────────────────────── */
 @layer base {
   :root {
-    /* A. Neutral & Canvas (Lavender-tinted cool neutral, Hue 280) */
-    --color-canvas-bg: oklch(0.965 0.006 280); /* #f4f4f6 — app canvas */
-    --color-surface: oklch(0.995 0.002 280); /* #fcfcfd — cards, panels */
-    --color-surface-muted: oklch(0.945 0.008 280); /* #efeff2 — inset, disabled */
-    --color-surface-elevated: oklch(1 0 0); /* #ffffff — popovers, sheets */
-    --color-text-primary: oklch(0.2 0.015 280); /* #1c1b22 — headings 14.5:1 */
-    --color-text-secondary: oklch(0.42 0.015 280); /* #54525d — labels 5.8:1 */
-    --color-text-muted: oklch(0.52 0.012 280); /* #6e6c77 — helper 4.6:1 */
-    --color-border-subtle: oklch(0.915 0.008 280); /* #e6e6eb — dividers */
-    --color-border-default: oklch(0.865 0.01 280); /* #d8d8de — card borders */
-    --color-border-interactive: oklch(
-      0.66 0.015 280
-    ); /* #90919c — input, hover (3.08:1 on surface) */
+    /* A. Neutral & Canvas (Near-neutral graphite with a slight cool tint, Hue 280) */
+    --color-canvas-bg: oklch(0.974 0.004 280); /* app canvas */
+    --color-surface: oklch(0.997 0.001 280); /* cards, panels */
+    --color-surface-muted: oklch(0.951 0.004 280); /* inset, disabled */
+    --color-surface-elevated: oklch(1 0 0); /* popovers, sheets */
+    --color-text-primary: oklch(0.2 0.009 280); /* headings */
+    --color-text-secondary: oklch(0.42 0.008 280); /* labels */
+    --color-text-muted: oklch(0.49 0.008 280); /* helper */
+    --color-border-subtle: oklch(0.925 0.004 280); /* dividers */
+    --color-border-default: oklch(0.89 0.005 280); /* card borders */
+    --color-border-interactive: oklch(0.64 0.009 280); /* interactive boundaries */
 
     /* B. Brand Primary — Lumina Violet (Hue 272) */
-    --color-primary: oklch(0.52 0.2 272); /* #5b4feb — CTA, active nav */
-    --color-primary-hover: oklch(0.46 0.2 272); /* #4b3ed9 — hover/press */
-    --color-primary-foreground: oklch(0.995 0.002 280); /* #ffffff — on primary solid */
-    --color-primary-subtle: oklch(0.96 0.03 272); /* #f2f0fe — selected row tint */
-    --color-primary-border: oklch(0.88 0.06 272); /* #dcd7fc — focus container */
-    --color-primary-text: oklch(0.48 0.2 272); /* #5043e0 — link on light 5:1 */
-    --color-ring: oklch(0.52 0.2 272); /* #5b4feb — focus ring */
+    --color-primary: oklch(0.52 0.2 272); /* CTA, active nav */
+    --color-primary-hover: oklch(0.46 0.2 272); /* hover/press */
+    --color-primary-foreground: oklch(0.997 0.001 280); /* on primary solid */
+    --color-primary-subtle: oklch(0.973 0.018 272); /* selected row tint */
+    --color-primary-border: oklch(0.91 0.035 272); /* focus container */
+    --color-primary-text: oklch(0.48 0.2 272); /* link on light */
+    --color-ring: oklch(0.52 0.2 272); /* focus ring */
 
     /* C. Status Semantics — Danger / Overdue */
     --color-status-danger: oklch(0.52 0.2 25);
@@ -80,27 +78,25 @@
     --radius-2xl: 1rem; /* 16px — floating nav, popover sheets */
     --radius-full: 9999px; /* avatars, pill indicators, circular buttons */
 
-    /* ── G-011: Tinted Shadows (hue-matched to canvas, not pure-black) ──── */
+    /* ── G-011: Quiet neutral shadows ──── */
     --shadow-none: none;
-    --shadow-subtle: 0 1px 2px 0 oklch(0.2 0.015 280 / 0.04), 0 0 0 1px oklch(0.865 0.01 280 / 0.6);
-    --shadow-elevated:
-      0 4px 12px -2px oklch(0.2 0.015 280 / 0.08), 0 0 0 1px oklch(0.865 0.01 280 / 0.8);
-    --shadow-sheet:
-      0 12px 32px -4px oklch(0.2 0.015 280 / 0.12), 0 0 0 1px oklch(0.865 0.01 280 / 0.5);
+    --shadow-subtle: 0 1px 2px rgb(0 0 0 / 0.035);
+    --shadow-elevated: 0 4px 12px rgb(0 0 0 / 0.06);
+    --shadow-sheet: 0 12px 32px rgb(0 0 0 / 0.10);
 
     /* ── G-011: Motion Tokens ───────────────────────────────────────────── */
     --duration-instant: 80ms;
     --duration-fast: 140ms;
-    --duration-normal: 220ms;
+    --duration-normal: 200ms;
     --duration-deliberate: 320ms;
-    --ease-standard: cubic-bezier(0.2, 0, 0, 1);
-    --ease-out: cubic-bezier(0, 0, 0.2, 1);
+    --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-out: var(--ease-standard);
 
     /* ── G-010: Control Heights (Apple HIG + operational density) ────────── */
-    --control-height-desktop: 2.375rem; /* 38px — standard button/input */
+    --control-height-desktop: 2.5rem; /* 40px — standard button/input */
     --control-height-mobile: 2.75rem; /* 44px — touch-safe mobile */
     --control-height-compact: 2rem; /* 32px — filter pills, segmented */
-    --control-height-badge: 1.375rem; /* 22px — status badges */
+    --control-height-badge: 1.5rem; /* 24px — status badges */
   }
 }
 
@@ -195,8 +191,8 @@ body {
     -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Segoe UI', Roboto,
     Helvetica, Arial, sans-serif;
   font-size: 15px; /* text-base = 15px per tracker scale */
-  line-height: 1.4;
-  letter-spacing: -0.01em;
+  line-height: 1.5;
+  letter-spacing: 0;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -209,49 +205,19 @@ html {
    Applied via className. Exact values from tracker §2.2.
    ─────────────────────────────────────────────────────────────────────── */
 .text-2xl {
-  font-size: 22px;
+  font-size: 26px;
   line-height: 1.2;
   font-weight: 600;
-  letter-spacing: -0.025em;
-}
-@media (min-width: 768px) {
-  .text-2xl {
-    font-size: 24px;
-  }
-}
-.text-xl {
-  font-size: 20px;
-  line-height: 1.25;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-}
-.text-lg {
-  font-size: 17px;
-  line-height: 1.3;
-  letter-spacing: -0.015em;
-}
-.text-base {
-  font-size: 15px;
-  line-height: 1.4;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-}
-.text-sm {
-  font-size: 13px;
-  line-height: 1.45;
-  letter-spacing: -0.005em;
-}
-.text-xs {
-  font-size: 11px;
-  line-height: 1.35;
   letter-spacing: 0;
 }
-
-/* Eyebrow / uppercase label override: wider tracking */
-.text-xs.uppercase,
-.text-xs[class*='uppercase'] {
-  letter-spacing: +0.02em;
+@media (min-width: 768px) {
+  .text-2xl { font-size: 30px; }
 }
+.text-xl { font-size: 20px; line-height: 1.3; font-weight: 600; letter-spacing: 0; }
+.text-lg { font-size: 17px; line-height: 1.4; letter-spacing: 0; }
+.text-base { font-size: 15px; line-height: 1.5; letter-spacing: 0; }
+.text-sm { font-size: 14px; line-height: 1.45; letter-spacing: 0; }
+.text-xs { font-size: 12px; line-height: 1.4; letter-spacing: 0; }
 
 /* ── G-010: Tabular Numerals ─────────────────────────────────────────── */
 .tabular-nums {
@@ -279,7 +245,6 @@ html {
     transition-duration: 0.01ms !important;
     transition-delay: 0ms !important;
     scroll-behavior: auto !important;
-    transform: none !important;
   }
 }
 
@@ -301,11 +266,10 @@ html {
 /* Level 1 — Attention variant (has urgent items) */
 .surface-level-1-attention {
   background-color: var(--color-surface);
-  border: 1px solid var(--color-status-danger-border);
+  border: 1px solid var(--color-border-default);
+  border-inline-start: 3px solid var(--color-status-danger);
   border-radius: var(--radius-xl);
-  box-shadow:
-    var(--shadow-subtle),
-    0 0 0 1px var(--color-status-danger-subtle);
+  box-shadow: var(--shadow-subtle);
 }
 
 /* Level 2 — Primary Module */
@@ -338,4 +302,18 @@ html {
 .op-row:focus-visible {
   outline: 2px solid var(--color-ring);
   outline-offset: 2px;
+}
+
+@keyframes lumina-menu-enter {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.lumina-menu-enter { animation: lumina-menu-enter var(--duration-normal) var(--ease-standard) both; }
+@media (prefers-reduced-motion: reduce) {
+  .lumina-menu-enter { animation: none !important; }
+}
+
+/* Form boundaries remain visible even when surrounding cards use soft hairlines. */
+:where(input:not([type="checkbox"]):not([type="radio"]), select, textarea).border-border {
+  border-color: var(--color-border-interactive);
 }

@@ -16,7 +16,7 @@ export function LoginRoute() {
     (urlError === 'auth_failed'
       ? 'Authentication failed or was cancelled. Please try again.'
       : urlError
-        ? decodeURIComponent(urlError)
+        ? urlError
         : authContextError?.message || null);
 
   const handleGoogleSignIn = async () => {
@@ -37,7 +37,7 @@ export function LoginRoute() {
 
   return (
     <main className="flex min-h-[100dvh] flex-col items-center justify-center bg-background px-4 py-8">
-      <div className="w-full max-w-sm rounded-2xl border border-border bg-surface p-7 shadow-xs sm:p-8">
+      <div className="w-full max-w-sm rounded-2xl border border-border bg-surface p-6 shadow-subtle sm:p-8">
         {/* Brand Header */}
         <div className="flex flex-col items-center text-center">
           <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary shadow-xs">
@@ -55,9 +55,9 @@ export function LoginRoute() {
               <path d="M12 2v2M12 20v2M2 12h2M20 12h2" />
             </svg>
           </div>
-          <h1 className="mt-4 text-2xl font-bold tracking-tight text-text-primary">Lumina</h1>
-          <p className="mt-1.5 text-sm text-text-secondary">
-            Manage your photography work in one place.
+          <h1 className="mt-4 text-2xl font-semibold text-text-primary">Lumina</h1>
+          <p className="mt-2 text-sm text-text-secondary">
+            Projects, shoots and client work.
           </p>
         </div>
 
@@ -66,7 +66,7 @@ export function LoginRoute() {
           <div
             role="alert"
             data-testid="login-error-alert"
-            className="mt-6 rounded-lg border border-status-danger/25 bg-status-danger/8 p-3.5 text-xs text-status-danger"
+            className="mt-6 rounded-lg border border-status-danger/25 bg-status-danger/8 p-4 text-xs text-status-danger"
           >
             <div className="flex items-start gap-2">
               <span className="mt-0.5 font-bold">!</span>
@@ -76,13 +76,13 @@ export function LoginRoute() {
         )}
 
         {/* Action Button */}
-        <div className="mt-7 flex flex-col gap-3">
+        <div className="mt-6 flex flex-col gap-3">
           <button
             type="button"
             data-testid="google-signin-button"
             onClick={handleGoogleSignIn}
             disabled={isSubmitting}
-            className="flex w-full cursor-pointer items-center justify-center gap-3 rounded-xl border border-border bg-surface px-4 py-3 text-sm font-semibold text-text-primary transition-all hover:bg-surface-muted hover:border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-60 active:scale-[0.99]"
+            className="flex w-full cursor-pointer items-center justify-center gap-3 rounded-xl border border-border bg-surface px-4 py-3 text-sm font-semibold text-text-primary transition-[background-color,color,border-color,opacity,transform] hover:bg-surface-muted hover:border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-60 active:scale-[0.98] motion-reduce:active:scale-100"
           >
             {isSubmitting ? (
               <>

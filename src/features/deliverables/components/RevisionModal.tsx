@@ -94,7 +94,7 @@ export const RevisionModal: React.FC<RevisionModalProps> = ({
           <div>
             <label
               htmlFor="revision-feedback"
-              className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1.5"
+              className="block text-xs font-semibold text-text-muted mb-1.5"
             >
               Client Feedback / Change Requests <span className="text-status-danger-text">*</span>
             </label>
@@ -116,7 +116,7 @@ export const RevisionModal: React.FC<RevisionModalProps> = ({
           <div>
             <label
               htmlFor="revision-due-date"
-              className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1.5"
+              className="block text-xs font-semibold text-text-muted mb-1.5"
             >
               Revised Due Date
             </label>
@@ -137,7 +137,7 @@ export const RevisionModal: React.FC<RevisionModalProps> = ({
           <div>
             <label
               htmlFor="revision-notes"
-              className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1.5"
+              className="block text-xs font-semibold text-text-muted mb-1.5"
             >
               Internal Notes (Optional)
             </label>

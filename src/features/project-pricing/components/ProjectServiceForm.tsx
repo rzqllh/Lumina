@@ -119,7 +119,7 @@ export function ProjectServiceForm({
               </option>
             ))}
           </select>
-          <p className="mt-1 text-[11px] text-text-muted">
+          <p className="mt-1 text-xs text-text-muted">
             Selecting pre-fills label and price as a snapshot. You can edit them below.
           </p>
         </div>
@@ -147,7 +147,7 @@ export function ProjectServiceForm({
           className="w-full rounded-xl border border-border bg-surface px-3.5 py-2.5 text-xs text-text-primary placeholder:text-text-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         />
         {errors.label && (
-          <p id="ps-label-error" role="alert" className="mt-1 text-[11px] text-status-danger">
+          <p id="ps-label-error" role="alert" className="mt-1 text-xs text-status-danger">
             {errors.label.message}
           </p>
         )}
@@ -194,7 +194,7 @@ export function ProjectServiceForm({
             className="w-full rounded-xl border border-border bg-surface px-3.5 py-2.5 text-xs text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           />
           {errors.quantity && (
-            <p id="ps-quantity-error" role="alert" className="mt-1 text-[11px] text-status-danger">
+            <p id="ps-quantity-error" role="alert" className="mt-1 text-xs text-status-danger">
               {errors.quantity.message}
             </p>
           )}
@@ -221,14 +221,14 @@ export function ProjectServiceForm({
             aria-describedby={errors.unit_price ? 'ps-unit-price-error' : 'ps-unit-price-hint'}
             className="w-full rounded-xl border border-border bg-surface px-3.5 py-2.5 text-xs text-text-primary placeholder:text-text-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           />
-          <p id="ps-unit-price-hint" className="mt-1 text-[11px] text-text-muted">
+          <p id="ps-unit-price-hint" className="mt-1 text-xs text-text-muted">
             Enter whole Rupiah (e.g. 2500000)
           </p>
           {errors.unit_price && (
             <p
               id="ps-unit-price-error"
               role="alert"
-              className="mt-1 text-[11px] text-status-danger"
+              className="mt-1 text-xs text-status-danger"
             >
               {errors.unit_price.message}
             </p>
@@ -270,7 +270,7 @@ export function ProjectServiceForm({
             />
           </div>
         </div>
-        <p className="mt-1 text-[11px] text-text-muted">
+        <p className="mt-1 text-xs text-text-muted">
           Use a negative value (e.g. -500000) for a discount
         </p>
       </div>
@@ -296,7 +296,7 @@ export function ProjectServiceForm({
           </div>
         )}
         <div className="flex justify-between border-t border-primary/15 pt-1.5">
-          <span className="text-xs font-bold text-text-primary">Net Line Total</span>
+          <span className="text-xs font-semibold text-text-primary">Net Line Total</span>
           <span
             data-testid="ps-form-net-total-preview"
             className="text-sm font-bold tabular-nums text-primary"

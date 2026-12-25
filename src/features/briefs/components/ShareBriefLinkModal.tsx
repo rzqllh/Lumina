@@ -104,7 +104,7 @@ export const ShareBriefLinkModal: React.FC<ShareBriefLinkModalProps> = ({
             </div>
           ) : (
             <div className="space-y-2">
-              <label className="block text-xs font-semibold uppercase tracking-wider text-text-muted">
+              <label className="block text-xs font-semibold text-text-muted">
                 Shareable Link
               </label>
               <div className="flex items-center gap-2">

@@ -140,14 +140,14 @@ export const SessionFormModal: React.FC<SessionFormModalProps> = ({
         >
           {/* Session Type */}
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1.5">
+            <label className="block text-xs font-semibold text-text-muted mb-1.5">
               Session Type
             </label>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
               {sessionTypeOptions.map((opt) => (
                 <label
                   key={opt.value}
-                  className={`flex items-center justify-center gap-1.5 rounded-lg border p-2 text-xs font-medium cursor-pointer transition-all ${
+                  className={`flex items-center justify-center gap-1.5 rounded-lg border p-2 text-xs font-medium cursor-pointer transition-[background-color,color,border-color,opacity,transform] ${
                     selectedType === opt.value
                       ? 'border-primary-border bg-primary-subtle text-primary-text ring-1 ring-primary/30 font-semibold'
                       : 'border-border bg-surface text-text-secondary hover:bg-surface-muted hover:text-text-primary'
@@ -175,7 +175,7 @@ export const SessionFormModal: React.FC<SessionFormModalProps> = ({
             <div>
               <label
                 htmlFor="custom_type_label"
-                className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1.5"
+                className="block text-xs font-semibold text-text-muted mb-1.5"
               >
                 Custom Label <span className="text-status-danger-text">*</span>
               </label>
@@ -204,7 +204,7 @@ export const SessionFormModal: React.FC<SessionFormModalProps> = ({
           <div>
             <label
               htmlFor="session-title"
-              className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1.5"
+              className="block text-xs font-semibold text-text-muted mb-1.5"
             >
               Session Title <span className="text-status-danger-text">*</span>
             </label>
@@ -226,7 +226,7 @@ export const SessionFormModal: React.FC<SessionFormModalProps> = ({
             <div>
               <label
                 htmlFor="session-date"
-                className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1.5"
+                className="block text-xs font-semibold text-text-muted mb-1.5"
               >
                 Date <span className="text-status-danger-text">*</span>
               </label>
@@ -247,7 +247,7 @@ export const SessionFormModal: React.FC<SessionFormModalProps> = ({
             <div>
               <label
                 htmlFor="session-start-time"
-                className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1.5"
+                className="block text-xs font-semibold text-text-muted mb-1.5"
               >
                 Start Time
               </label>
@@ -263,7 +263,7 @@ export const SessionFormModal: React.FC<SessionFormModalProps> = ({
             <div>
               <label
                 htmlFor="session-end-time"
-                className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1.5"
+                className="block text-xs font-semibold text-text-muted mb-1.5"
               >
                 End Time
               </label>
@@ -280,7 +280,7 @@ export const SessionFormModal: React.FC<SessionFormModalProps> = ({
           <div>
             <label
               htmlFor="session-location"
-              className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1.5"
+              className="block text-xs font-semibold text-text-muted mb-1.5"
             >
               Location / Venue
             </label>
@@ -306,7 +306,7 @@ export const SessionFormModal: React.FC<SessionFormModalProps> = ({
           <div>
             <label
               htmlFor="session-notes"
-              className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1.5"
+              className="block text-xs font-semibold text-text-muted mb-1.5"
             >
               Notes & Call Details
             </label>
@@ -324,7 +324,7 @@ export const SessionFormModal: React.FC<SessionFormModalProps> = ({
             <div>
               <label
                 htmlFor="session-status"
-                className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1.5"
+                className="block text-xs font-semibold text-text-muted mb-1.5"
               >
                 Status
               </label>

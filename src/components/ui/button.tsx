@@ -30,9 +30,9 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 
     const base =
       'inline-flex items-center justify-center font-medium rounded-md cursor-pointer ' +
-      'transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ' +
+      'transition-[background-color,color,border-color,transform] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ' +
       'disabled:opacity-50 disabled:pointer-events-none ' +
-      'active:scale-[0.985] active:translate-y-px';
+      'active:scale-[0.98] motion-reduce:active:scale-100';
 
     const variants: Record<string, string> = {
       default:
@@ -45,10 +45,10 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 
     /* Desktop standard = 38px, mobile touch = 44px via min-h on sm/md/lg */
     const sizes: Record<string, string> = {
-      sm: 'h-8 px-3 text-xs gap-1.5',
-      md: 'h-[38px] min-h-[44px] sm:min-h-[38px] px-4 text-sm gap-2',
+      sm: 'h-10 min-h-10 px-3 text-xs gap-2',
+      md: 'h-10 min-h-11 sm:min-h-10 px-4 text-sm gap-2',
       lg: 'h-11 px-5 text-base gap-2',
-      icon: 'h-[38px] w-[38px] min-h-[44px] min-w-[44px] sm:min-h-[38px] sm:min-w-[38px] p-0',
+      icon: 'h-10 w-10 min-h-11 min-w-11 sm:min-h-10 sm:min-w-10 p-0',
     };
 
     return (

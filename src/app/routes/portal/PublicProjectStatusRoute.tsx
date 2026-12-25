@@ -1,10 +1,11 @@
+import { ProjectStatusBadge } from '@/components/ui/status-badge';
 import { SafeExternalLink } from '@/components/ui/safe-external-link';
 import { useParams } from 'react-router';
 import { usePublicProjectStatus } from '@/features/files';
 import { StatusPortalTimeline } from '@/features/files';
 import { formatDate } from '@/lib/utils';
 import {
-  Sparkles,
+  ClipboardList,
   Camera,
   Calendar,
   Clock,
@@ -59,15 +60,13 @@ export function PublicProjectStatusRoute() {
     <div className="min-h-screen bg-background text-text-primary px-4 py-8 sm:py-12">
       <div className="max-w-4xl mx-auto space-y-8">
         {/* Top Header Card */}
-        <div className="rounded-3xl border border-border bg-surface p-6 sm:p-8 shadow-sm space-y-4">
+        <div className="rounded-xl border border-border bg-surface p-4 sm:p-6 shadow-subtle space-y-4">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2 text-xs font-bold tracking-wider text-primary uppercase">
-              <Sparkles className="h-4 w-4" />
+            <div className="flex items-center gap-2 text-sm font-medium text-text-secondary">
+              <ClipboardList className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
               <span>Lumina Client Status Portal</span>
             </div>
-            <span className="rounded-full bg-status-success-subtle border border-status-success-border px-3 py-1 text-xs font-bold text-status-success-text uppercase tracking-wide">
-              {project.status.replace('_', ' ')}
-            </span>
+            <ProjectStatusBadge status={project.status} />
           </div>
 
           <div className="space-y-1 border-t border-border pt-4">
@@ -91,7 +90,7 @@ export function PublicProjectStatusRoute() {
         {sessions.length > 0 && (
           <div
             data-testid="public-portal-sessions"
-            className="rounded-3xl border border-border bg-surface p-6 sm:p-8 shadow-xs space-y-5"
+            className="rounded-xl border border-border bg-surface p-4 sm:p-6 shadow-subtle space-y-5"
           >
             <div className="flex items-center justify-between border-b border-border pb-3">
               <h2 className="text-base font-bold text-text-primary flex items-center gap-2">
@@ -111,8 +110,8 @@ export function PublicProjectStatusRoute() {
                   className="rounded-2xl border border-border bg-surface-muted/30 p-4 space-y-2"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-text-primary">{ses.title}</span>
-                    <span className="rounded-md bg-surface px-2 py-0.5 text-[10px] font-bold text-text-secondary border border-border">
+                    <span className="text-xs font-semibold text-text-primary">{ses.title}</span>
+                    <span className="rounded-md bg-surface px-2 py-0.5 text-xs font-semibold text-text-secondary border border-border">
                       {ses.custom_type_label || ses.type.replace('_', ' ').toUpperCase()}
                     </span>
                   </div>
@@ -149,7 +148,7 @@ export function PublicProjectStatusRoute() {
         {/* Deliverables & Media Galleries */}
         <div
           data-testid="public-portal-deliverables"
-          className="rounded-3xl border border-border bg-surface p-6 sm:p-8 shadow-xs space-y-5"
+          className="rounded-xl border border-border bg-surface p-4 sm:p-6 shadow-subtle space-y-5"
         >
           <div className="flex items-center justify-between border-b border-border pb-3">
             <h2 className="text-base font-bold text-text-primary flex items-center gap-2">
@@ -176,15 +175,15 @@ export function PublicProjectStatusRoute() {
                   <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
                     <div>
                       <div className="flex items-center gap-2">
-                        <h3 className="text-xs font-bold text-text-primary">{del.label}</h3>
+                        <h3 className="text-xs font-semibold text-text-primary">{del.label}</h3>
                         {del.type_label && (
-                          <span className="rounded-md bg-surface-muted px-1.5 py-0.5 text-[10px] font-bold text-text-muted">
+                          <span className="rounded-md bg-surface-muted px-1.5 py-0.5 text-xs font-semibold text-text-muted">
                             {del.type_label}
                           </span>
                         )}
                       </div>
                       {del.deadline && (
-                        <p className="text-[11px] text-text-muted mt-0.5">
+                        <p className="text-xs text-text-muted mt-0.5">
                           Target Delivery: {formatDate(del.deadline)}
                         </p>
                       )}
@@ -207,7 +206,7 @@ export function PublicProjectStatusRoute() {
                   {/* Attached Media Links */}
                   {del.files && del.files.length > 0 && (
                     <div className="border-t border-border/80 pt-3 space-y-2">
-                      <span className="text-[10px] uppercase font-bold text-text-muted block">
+                      <span className="text-xs font-semibold text-text-muted block">
                         Shared Files:
                       </span>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -216,7 +215,7 @@ export function PublicProjectStatusRoute() {
                             key={file.id}
                             href={file.url_or_path}
                             data-testid={`public-file-download-${file.id}`}
-                            className="flex items-center justify-between gap-2 rounded-xl border border-primary/20 bg-primary/5 p-3 text-xs font-bold text-primary hover:bg-primary/10 transition-colors shadow-2xs"
+                            className="flex items-center justify-between gap-2 rounded-xl border border-primary/20 bg-primary/5 p-3 text-xs font-semibold text-primary hover:bg-primary/10 transition-colors shadow-2xs"
                           >
                             <div className="flex items-center gap-2 truncate">
                               <HardDrive className="h-4 w-4 shrink-0 text-primary" />
@@ -236,7 +235,7 @@ export function PublicProjectStatusRoute() {
           {/* General Project Media Files */}
           {general_files && general_files.length > 0 && (
             <div className="border-t border-border pt-4 space-y-3">
-              <span className="text-xs font-bold text-text-primary block">
+              <span className="text-xs font-semibold text-text-primary block">
                 Additional Project Files & Documents:
               </span>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">

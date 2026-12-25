@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router';
-import { Sparkles, Package, Workflow, Users } from 'lucide-react';
+import { ListChecks, Package, Workflow, Users } from 'lucide-react';
 import { useWorkspace } from '@/lib/auth';
 import { WorkflowTemplatesList } from '@/features/workflow-templates';
 
@@ -18,7 +18,7 @@ export function WorkflowTemplatesRoute() {
           to="/services"
           className="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium text-text-muted hover:bg-surface-muted hover:text-text-primary transition-colors shrink-0"
         >
-          <Sparkles className="h-3.5 w-3.5" strokeWidth={1.75} />
+          <ListChecks className="h-3.5 w-3.5" strokeWidth={1.75} />
           <span>Services</span>
         </NavLink>
         <NavLink

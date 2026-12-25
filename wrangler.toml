@@ -1,6 +1,24 @@
 name = "lumina"
+main = "backend/src/index.ts"
 compatibility_date = "2026-08-14"
 
 [assets]
 directory = "./dist"
+binding = "ASSETS"
 not_found_handling = "single-page-application"
+run_worker_first = ["/api/*"]
+
+# Unprovisioned template: CI renders a deployment config only after explicit
+# release authorization and validated D1/OAuth configuration.
+[vars]
+APP_ORIGIN = "__LUMINA_APP_ORIGIN__"
+GOOGLE_CLIENT_ID = "__LUMINA_GOOGLE_CLIENT_ID__"
+
+[secrets]
+required = ["GOOGLE_CLIENT_SECRET"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "lumina"
+database_id = "__LUMINA_D1_DATABASE_ID__"
+migrations_dir = "backend/migrations"

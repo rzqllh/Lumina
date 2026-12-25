@@ -1,4 +1,13 @@
-import type { Session, User } from '@supabase/supabase-js';
+export interface AuthUser {
+  id: string;
+  email: string;
+  user_metadata: { full_name?: string; avatar_url?: string };
+}
+
+export interface AuthSession {
+  user: AuthUser;
+  expiresAt: string;
+}
 
 export type AuthStatus = 'initializing' | 'authenticated' | 'unauthenticated' | 'error';
 
@@ -10,8 +19,8 @@ export interface WorkspaceInfo {
 }
 
 export interface AuthContextValue {
-  session: Session | null;
-  user: User | null;
+  session: AuthSession | null;
+  user: AuthUser | null;
   status: AuthStatus;
   error: Error | null;
   signInWithGoogle: (returnTo?: string) => Promise<{ error: Error | null }>;

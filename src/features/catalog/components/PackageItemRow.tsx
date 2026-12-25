@@ -56,7 +56,7 @@ export const PackageItemRow: React.FC<PackageItemRowProps> = ({
         <div className="flex-1 max-w-xs">
           <label
             htmlFor={`items.${index}.service_id`}
-            className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1"
+            className="block text-xs font-semibold text-text-muted mb-1"
           >
             Catalog Service Template
           </label>
@@ -95,7 +95,7 @@ export const PackageItemRow: React.FC<PackageItemRowProps> = ({
         <div className="sm:col-span-6">
           <label
             htmlFor={`items.${index}.label`}
-            className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1"
+            className="block text-xs font-semibold text-text-muted mb-1"
           >
             Item Label <span className="text-status-danger-text">*</span>
           </label>
@@ -112,7 +112,7 @@ export const PackageItemRow: React.FC<PackageItemRowProps> = ({
         <div className="sm:col-span-2">
           <label
             htmlFor={`items.${index}.quantity`}
-            className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1"
+            className="block text-xs font-semibold text-text-muted mb-1"
           >
             Qty
           </label>
@@ -132,7 +132,7 @@ export const PackageItemRow: React.FC<PackageItemRowProps> = ({
           <div className="flex items-center justify-between mb-1">
             <label
               htmlFor={`items.${index}.unit_price`}
-              className="block text-xs font-semibold uppercase tracking-wider text-text-muted"
+              className="block text-xs font-semibold text-text-muted"
             >
               Unit Price (IDR)
             </label>

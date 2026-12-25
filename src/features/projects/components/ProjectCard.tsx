@@ -72,7 +72,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
             {project.client?.display_name || 'Unassigned'}
           </span>
           {project.client?.client_type && (
-            <span className="ml-auto rounded-md border border-border-subtle bg-surface-muted px-1.5 py-0.5 text-[10px] font-medium capitalize text-text-secondary">
+            <span className="ml-auto rounded-md border border-border-subtle bg-surface-muted px-1.5 py-0.5 text-xs font-medium capitalize text-text-secondary">
               {project.client.client_type}
             </span>
           )}

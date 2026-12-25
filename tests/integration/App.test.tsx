@@ -9,10 +9,16 @@ import { PublicOnlyRoute } from '@/components/auth/PublicOnlyRoute';
 import { LoginRoute } from '@/app/routes/auth/LoginRoute';
 import { AuthCallbackRoute } from '@/app/routes/auth/AuthCallbackRoute';
 import { PlaceholderRoute } from '@/app/routes/PlaceholderRoute';
-import { supabase } from '@/lib/supabase';
+import { supabase } from '@test/legacy-db-fixture';
 import { mockSession, mockWorkspaceRow, mockPostgrestSuccess } from '../helpers/auth/auth-mocks';
 
-vi.mock('@/lib/supabase', () => ({
+vi.mock('@/lib/domain-client', async () => {
+  const { buildLegacyDomainMock } = await import('@test/legacy-domain-mock');
+  const { supabase } = await import('@test/legacy-db-fixture');
+  return buildLegacyDomainMock(supabase);
+});
+
+vi.mock('@test/legacy-db-fixture', () => ({
   supabase: {
     auth: {
       getSession: vi.fn(),

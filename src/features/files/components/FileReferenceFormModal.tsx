@@ -86,7 +86,7 @@ export const FileReferenceFormModal: React.FC<FileReferenceFormModalProps> = ({
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1">
+              <label className="block text-xs font-semibold text-text-muted mb-1">
                 Storage Provider *
               </label>
               <div className="relative">
@@ -103,7 +103,7 @@ export const FileReferenceFormModal: React.FC<FileReferenceFormModalProps> = ({
             </div>
 
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1">
+              <label className="block text-xs font-semibold text-text-muted mb-1">
                 Link to Deliverable (Optional)
               </label>
               <select
@@ -122,7 +122,7 @@ export const FileReferenceFormModal: React.FC<FileReferenceFormModalProps> = ({
           </div>
 
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1">
+            <label className="block text-xs font-semibold text-text-muted mb-1">
               Display Name *
             </label>
             <input
@@ -138,7 +138,7 @@ export const FileReferenceFormModal: React.FC<FileReferenceFormModalProps> = ({
           </div>
 
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1">
+            <label className="block text-xs font-semibold text-text-muted mb-1">
               External URL / Link *
             </label>
             <div className="relative">
@@ -160,7 +160,7 @@ export const FileReferenceFormModal: React.FC<FileReferenceFormModalProps> = ({
           </div>
 
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1">
+            <label className="block text-xs font-semibold text-text-muted mb-1">
               Notes or Access Instructions (Optional)
             </label>
             <input

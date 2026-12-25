@@ -12,14 +12,11 @@ export default defineConfig({
     pool: 'threads',
     testTimeout: 10000,
     teardownTimeout: 1000,
-    env: {
-      VITE_SUPABASE_URL: 'https://placeholder-test-project.supabase.co',
-      VITE_SUPABASE_ANON_KEY: 'placeholder-test-anon-key',
-    },
   },
   resolve: {
     alias: {
       '@': path.resolve(import.meta.dirname, './src'),
+      '@test': path.resolve(import.meta.dirname, './tests/helpers'),
     },
   },
 });

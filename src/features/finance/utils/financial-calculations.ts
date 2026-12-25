@@ -1,16 +1,16 @@
-import type { ProjectService } from '@/features/project-pricing';
-import type { Deliverable } from '@/features/deliverables';
 import type { Payment, Expense, CollaboratorEngagement, ProjectFinancialSummary } from '../types';
 
 export interface RawFinanceInputs {
-  services: (Pick<ProjectService, 'unit_price' | 'quantity'> & {
+  services: {
+    unit_price: number;
+    quantity: number;
     subtotal?: number;
     adjustment_amount?: number;
-  })[];
+  }[];
   payments: Pick<Payment, 'amount' | 'status'>[];
   expenses?: Pick<Expense, 'amount'>[];
   collaboratorEngagements?: Pick<CollaboratorEngagement, 'agreed_fee'>[];
-  deliverables?: Pick<Deliverable, 'status'>[];
+  deliverables?: { status: string }[];
 }
 
 /**

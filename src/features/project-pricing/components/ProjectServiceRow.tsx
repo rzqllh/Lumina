@@ -73,7 +73,7 @@ export function ProjectServiceRow({
           data-testid={`edit-project-service-${ps.id}`}
           onClick={() => onEdit(ps)}
           aria-label={`Edit ${ps.label}`}
-          className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-border bg-surface px-2.5 py-1.5 text-[11px] font-semibold text-text-secondary hover:bg-surface-muted hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-colors"
+          className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-border bg-surface px-2.5 py-1.5 text-xs font-semibold text-text-secondary hover:bg-surface-muted hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-colors"
         >
           <Edit2 className="h-3 w-3" aria-hidden="true" />
           Edit
@@ -83,7 +83,7 @@ export function ProjectServiceRow({
           data-testid={`remove-project-service-${ps.id}`}
           onClick={() => onRemove(ps)}
           aria-label={`Remove ${ps.label}`}
-          className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-status-danger/25 bg-surface px-2.5 py-1.5 text-[11px] font-semibold text-status-danger hover:bg-status-danger/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-colors"
+          className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-status-danger/25 bg-surface px-2.5 py-1.5 text-xs font-semibold text-status-danger hover:bg-status-danger/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-colors"
         >
           <Trash2 className="h-3 w-3" aria-hidden="true" />
           Remove

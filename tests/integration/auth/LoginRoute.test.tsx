@@ -4,10 +4,16 @@ import { MemoryRouter, Route, Routes } from 'react-router';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { AuthProvider, WorkspaceProvider } from '@/lib/auth';
 import { LoginRoute } from '@/app/routes/auth/LoginRoute';
-import { supabase } from '@/lib/supabase';
+import { supabase } from '@test/legacy-db-fixture';
 import { mockAuthError } from '../../helpers/auth/auth-mocks';
 
-vi.mock('@/lib/supabase', () => ({
+vi.mock('@/lib/domain-client', async () => {
+  const { buildLegacyDomainMock } = await import('@test/legacy-domain-mock');
+  const { supabase } = await import('@test/legacy-db-fixture');
+  return buildLegacyDomainMock(supabase);
+});
+
+vi.mock('@test/legacy-db-fixture', () => ({
   supabase: {
     auth: {
       getSession: vi.fn(),
@@ -64,7 +70,7 @@ describe('LoginRoute (AUTH-REQ-001 / AUTH-REQ-009)', () => {
     renderLoginRoute();
 
     expect(await screen.findByRole('heading', { name: 'Lumina', level: 1 })).toBeInTheDocument();
-    expect(screen.getByText('Manage your photography work in one place.')).toBeInTheDocument();
+    expect(screen.getByText('Projects, shoots and client work.')).toBeInTheDocument();
     expect(screen.getByTestId('google-signin-button')).toBeInTheDocument();
     expect(screen.getByText('Continue with Google')).toBeInTheDocument();
   });

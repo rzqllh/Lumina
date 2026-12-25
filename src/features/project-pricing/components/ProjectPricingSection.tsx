@@ -124,7 +124,7 @@ export function ProjectPricingSection({ projectId }: ProjectPricingSectionProps)
           <Coins className="h-4 w-4 text-primary" aria-hidden="true" />
           <h2
             id="pricing-section-heading"
-            className="text-xs font-bold uppercase tracking-wider text-text-muted"
+            className="text-xs font-semibold text-text-muted"
           >
             Pricing & Services
           </h2>
@@ -136,7 +136,7 @@ export function ProjectPricingSection({ projectId }: ProjectPricingSectionProps)
               type="button"
               data-testid="apply-package-cta"
               onClick={() => setView({ mode: 'pick-package' })}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-border bg-surface px-3 py-1.5 text-[11px] font-semibold text-text-secondary hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-colors"
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-border bg-surface px-3 py-1.5 text-xs font-semibold text-text-secondary hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-colors"
             >
               <Package className="h-3 w-3" aria-hidden="true" />
               Apply Package
@@ -145,7 +145,7 @@ export function ProjectPricingSection({ projectId }: ProjectPricingSectionProps)
               type="button"
               data-testid="add-service-cta"
               onClick={() => setView({ mode: 'add-service' })}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-primary px-3 py-1.5 text-[11px] font-semibold text-primary-foreground shadow-xs hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-colors active:scale-[0.99]"
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground shadow-xs hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-colors active:scale-[0.99]"
             >
               <Plus className="h-3 w-3" aria-hidden="true" />
               Add Service
@@ -248,7 +248,7 @@ export function ProjectPricingSection({ projectId }: ProjectPricingSectionProps)
       {/* Add / Edit form inline */}
       {(view.mode === 'add-service' || view.mode === 'edit') && (
         <div className="rounded-2xl border border-border bg-surface p-5 shadow-xs">
-          <h3 className="text-xs font-bold uppercase tracking-wider text-text-muted mb-4">
+          <h3 className="text-xs font-semibold text-text-muted mb-4">
             {view.mode === 'edit' ? 'Edit Service' : 'Add Service Line'}
           </h3>
           <ProjectServiceForm

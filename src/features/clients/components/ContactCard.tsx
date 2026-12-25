@@ -12,7 +12,7 @@ export const ContactCard: React.FC<ContactCardProps> = ({ contact, onEdit, onDel
   return (
     <div
       data-testid={`contact-card-${contact.id}`}
-      className="flex flex-col justify-between rounded-xl border border-border bg-surface p-4 shadow-subtle transition-all sm:flex-row sm:items-center"
+      className="flex flex-col justify-between rounded-xl border border-border bg-surface p-4 shadow-subtle transition-[background-color,color,border-color,opacity,transform] sm:flex-row sm:items-center"
     >
       <div className="flex flex-col gap-1.5">
         <div className="flex items-center gap-2 flex-wrap">

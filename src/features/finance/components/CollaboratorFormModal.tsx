@@ -113,7 +113,7 @@ export const CollaboratorFormModal: React.FC<CollaboratorFormModalProps> = ({
           <div>
             <label
               htmlFor="collab-name"
-              className="block text-xs font-bold uppercase tracking-wider text-text-secondary mb-1.5"
+              className="block text-xs font-semibold text-text-secondary mb-1.5"
             >
               Full Name <span className="text-status-danger">*</span>
             </label>
@@ -134,7 +134,7 @@ export const CollaboratorFormModal: React.FC<CollaboratorFormModalProps> = ({
           <div>
             <label
               htmlFor="collab-specialty"
-              className="block text-xs font-bold uppercase tracking-wider text-text-secondary mb-1.5"
+              className="block text-xs font-semibold text-text-secondary mb-1.5"
             >
               Primary Specialty / Skill
             </label>
@@ -157,7 +157,7 @@ export const CollaboratorFormModal: React.FC<CollaboratorFormModalProps> = ({
             <div>
               <label
                 htmlFor="collab-phone"
-                className="block text-xs font-bold uppercase tracking-wider text-text-secondary mb-1.5"
+                className="block text-xs font-semibold text-text-secondary mb-1.5"
               >
                 Phone
               </label>
@@ -178,7 +178,7 @@ export const CollaboratorFormModal: React.FC<CollaboratorFormModalProps> = ({
             <div>
               <label
                 htmlFor="collab-email"
-                className="block text-xs font-bold uppercase tracking-wider text-text-secondary mb-1.5"
+                className="block text-xs font-semibold text-text-secondary mb-1.5"
               >
                 Email
               </label>
@@ -200,7 +200,7 @@ export const CollaboratorFormModal: React.FC<CollaboratorFormModalProps> = ({
           <div>
             <label
               htmlFor="collab-notes"
-              className="block text-xs font-bold uppercase tracking-wider text-text-secondary mb-1.5"
+              className="block text-xs font-semibold text-text-secondary mb-1.5"
             >
               Notes & Equipment
             </label>

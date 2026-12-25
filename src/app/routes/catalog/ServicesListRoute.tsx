@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react';
 import { useNavigate, NavLink } from 'react-router';
-import { Plus, Search, Sparkles, AlertCircle, Package, Workflow, Users } from 'lucide-react';
+import { Plus, Search, ListChecks, AlertCircle, Package, Workflow, Users } from 'lucide-react';
 import { useServices, ServiceCard } from '@/features/catalog';
 import { FilterSegmentedControl } from '@/components/ui/filter-segmented-control';
 import { EmptyState } from '@/components/ui/empty-state';
@@ -38,7 +38,7 @@ export function ServicesListRoute() {
           to="/services"
           className="flex items-center gap-1.5 rounded-lg bg-surface-muted px-3 py-1.5 text-xs font-semibold text-text-primary shadow-subtle border border-border shrink-0"
         >
-          <Sparkles className="h-3.5 w-3.5 text-primary-text" strokeWidth={1.75} />
+          <ListChecks className="h-3.5 w-3.5 text-primary-text" strokeWidth={1.75} />
           <span>Services</span>
         </NavLink>
         <NavLink
@@ -150,7 +150,7 @@ export function ServicesListRoute() {
         <div data-testid="services-empty-state">
           <EmptyState
             variant="page"
-            icon={Sparkles}
+            icon={ListChecks}
             title={searchQuery ? 'No matching services found' : 'No services in catalog yet'}
             description={
               searchQuery

@@ -41,7 +41,7 @@ export const FileReferenceCard: React.FC<FileReferenceCardProps> = ({
   return (
     <div
       data-testid={`file-reference-card-${file.id}`}
-      className="group flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-border bg-surface p-4 transition-all hover:border-border-subtle shadow-2xs"
+      className="group flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-border bg-surface p-4 transition-[background-color,color,border-color,opacity,transform] hover:border-border-subtle shadow-2xs"
     >
       <div className="flex items-start gap-3 min-w-0 flex-1">
         <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-surface-muted border border-border">

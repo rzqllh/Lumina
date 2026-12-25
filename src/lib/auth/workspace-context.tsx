@@ -1,19 +1,12 @@
 import React, { useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { supabase } from '@/lib/supabase';
+import { authClient } from '@/lib/domain-client';
 import { WorkspaceContext } from './contexts';
 import { useAuth } from './use-auth';
 import type { WorkspaceContextValue, WorkspaceInfo } from './types';
 
 export interface WorkspaceProviderProps {
   children: React.ReactNode;
-}
-
-interface BootstrapRpcRow {
-  workspace_id: string;
-  workspace_name: string;
-  member_role: string;
-  is_new: boolean;
 }
 
 export function WorkspaceProvider({ children }: WorkspaceProviderProps) {
@@ -30,23 +23,7 @@ export function WorkspaceProvider({ children }: WorkspaceProviderProps) {
     queryFn: async () => {
       if (!isAuthenticated) return null;
 
-      const { data, error: rpcError } = await supabase.rpc('bootstrap_personal_workspace');
-      if (rpcError) {
-        throw new Error(rpcError.message || 'Failed to bootstrap workspace');
-      }
-
-      const rows = data as unknown as BootstrapRpcRow[];
-      if (!rows || rows.length === 0) {
-        throw new Error('Workspace bootstrap returned no records');
-      }
-
-      const row = rows[0];
-      return {
-        id: row.workspace_id,
-        name: row.workspace_name,
-        role: row.member_role,
-        isNew: row.is_new,
-      };
+      return authClient.bootstrapWorkspace();
     },
     enabled: isAuthenticated,
     staleTime: 1000 * 60 * 5, // 5 minutes

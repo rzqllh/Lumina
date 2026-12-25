@@ -128,7 +128,7 @@ export const ShareProjectStatusModal: React.FC<ShareProjectStatusModalProps> = (
             </div>
           ) : (
             <div className="space-y-2">
-              <label className="block text-xs font-semibold uppercase tracking-wider text-text-muted">
+              <label className="block text-xs font-semibold text-text-muted">
                 Portal Link URL
               </label>
               <div className="flex items-center gap-2">

@@ -65,4 +65,23 @@ describe('Header (+ New dropdown and identity)', () => {
     fireEvent.click(newProjectBtn);
     expect(screen.getByText('Create Project Page')).toBeInTheDocument();
   });
+
+  it('opens the menu with managed focus and returns focus to its trigger on Escape', () => {
+    render(<MemoryRouter><Header /></MemoryRouter>);
+    const trigger = screen.getByTestId('header-create-trigger');
+    trigger.focus();
+    fireEvent.click(trigger);
+    const project = screen.getByRole('menuitem', { name: 'New Project' });
+    const client = screen.getByRole('menuitem', { name: 'Add Client' });
+    expect(project).toHaveFocus();
+    fireEvent.keyDown(project, { key: 'ArrowDown' });
+    expect(client).toHaveFocus();
+    fireEvent.keyDown(client, { key: 'Home' });
+    expect(project).toHaveFocus();
+    fireEvent.keyDown(project, { key: 'Escape' });
+    expect(trigger).toHaveFocus();
+    expect(trigger).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.queryByRole('menu')).not.toBeInTheDocument();
+  });
+
 });
