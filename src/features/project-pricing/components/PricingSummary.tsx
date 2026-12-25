@@ -1,5 +1,5 @@
 import { formatIDR } from '@/lib/money';
-import { computeProjectValue, type ProjectService } from '../types/projectPricingTypes';
+import { computeProjectValue, type ProjectService } from '../types/project-pricing-types';
 import { DollarSign } from 'lucide-react';
 
 interface PricingSummaryProps {

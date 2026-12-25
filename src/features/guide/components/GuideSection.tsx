@@ -16,7 +16,7 @@ import {
   AlertCircle,
   HelpCircle,
 } from 'lucide-react';
-import type { GuideCategory } from '../data/guideContent';
+import type { GuideCategory } from '../data/guide-content';
 
 const iconMap: Record<string, React.FC<{ className?: string; strokeWidth?: number }>> = {
   Compass,

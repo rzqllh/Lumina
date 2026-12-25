@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router';
 import { Sparkles, Edit2 } from 'lucide-react';
 import { formatIDR } from '@/lib/money';
 import { StatusBadge } from '@/components/ui/status-badge';
-import type { Service } from '../types/catalogTypes';
+import type { Service } from '../types/catalog-types';
 
 interface ServiceCardProps {
   service: Service;

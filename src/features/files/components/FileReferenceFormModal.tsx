@@ -1,7 +1,7 @@
 import React from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { fileReferenceFormSchema, type FileReferenceFormValues } from '../schemas/fileSchemas';
+import { fileReferenceFormSchema, type FileReferenceFormValues } from '../schemas/file.schema';
 import type { Deliverable } from '@/features/deliverables';
 import { X, Link2 } from 'lucide-react';
 

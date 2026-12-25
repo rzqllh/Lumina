@@ -2,8 +2,8 @@ import React from 'react';
 import type { UseFormRegister, UseFormWatch, UseFormSetValue } from 'react-hook-form';
 import { Trash2 } from 'lucide-react';
 import { formatIDR, parseMoneyInput } from '@/lib/money';
-import type { PackageFormValues } from '../schemas/catalogSchemas';
-import type { Service } from '../types/catalogTypes';
+import type { PackageFormValues } from '../schemas/catalog.schema';
+import type { Service } from '../types/catalog-types';
 
 interface PackageItemRowProps {
   index: number;

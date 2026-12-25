@@ -5,7 +5,7 @@ import { EmptyState } from '@/components/ui/empty-state';
 import { formatMoney } from '@/lib/money';
 import { useProjectExpenses, useCreateExpense, useUpdateExpense, useDeleteExpense } from '../hooks';
 import type { Expense } from '../types';
-import type { ExpenseFormValues } from '../schemas/financeSchemas';
+import type { ExpenseFormValues } from '../schemas/finance.schema';
 
 interface ExpensesListProps {
   workspaceId: string;

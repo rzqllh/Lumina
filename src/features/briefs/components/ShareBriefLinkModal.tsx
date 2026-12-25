@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useGenerateBriefShareLink } from '../hooks/useBriefMutations';
+import { useGenerateBriefShareLink } from '../hooks/use-brief-mutations';
 import { X, Share2, Copy, Check, ExternalLink, ShieldCheck } from 'lucide-react';
 
 interface ShareBriefLinkModalProps {

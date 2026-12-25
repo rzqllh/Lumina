@@ -1,6 +1,6 @@
 export * from './types';
-export * from './schemas/financeSchemas';
-export * from './api/financeApi';
+export * from './schemas/finance.schema';
+export * from './api/finance-api';
 export * from './hooks';
 export * from './components/PaymentStatusBadge';
 export * from './components/FinancialSummaryCard';
@@ -15,4 +15,4 @@ export * from './components/CollaboratorsList';
 export * from './components/ForceCloseModal';
 export * from './components/ProjectClosureControl';
 export * from './components/ProjectFinancialsSection';
-export * from './utils/financialCalculations';
+export * from './utils/financial-calculations';

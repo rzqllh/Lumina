@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router';
 import { Package as PackageIcon, Copy, Edit2, Layers } from 'lucide-react';
 import { formatIDR } from '@/lib/money';
 import { StatusBadge } from '@/components/ui/status-badge';
-import type { PackageWithItems } from '../types/catalogTypes';
+import type { PackageWithItems } from '../types/catalog-types';
 
 interface PackageCardProps {
   pkg: PackageWithItems;

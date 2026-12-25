@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { X, UserPlus, UserCheck } from 'lucide-react';
-import { collaboratorFormSchema, type CollaboratorFormValues } from '../schemas/financeSchemas';
+import { collaboratorFormSchema, type CollaboratorFormValues } from '../schemas/finance.schema';
 import type { Collaborator } from '../types';
 
 interface CollaboratorFormModalProps {

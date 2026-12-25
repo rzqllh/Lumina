@@ -1,7 +1,7 @@
 import React from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { serviceFormSchema, type ServiceFormValues } from '../schemas/catalogSchemas';
+import { serviceFormSchema, type ServiceFormValues } from '../schemas/catalog.schema';
 import { formatIDR, parseMoneyInput } from '@/lib/money';
 
 interface ServiceFormProps {

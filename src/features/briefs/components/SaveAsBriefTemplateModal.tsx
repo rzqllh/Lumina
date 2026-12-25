@@ -1,7 +1,7 @@
 import React from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { briefTemplateFormSchema, type BriefTemplateFormValues } from '../schemas/briefSchemas';
+import { briefTemplateFormSchema, type BriefTemplateFormValues } from '../schemas/brief.schema';
 import { X, BookmarkPlus } from 'lucide-react';
 
 interface SaveAsBriefTemplateModalProps {

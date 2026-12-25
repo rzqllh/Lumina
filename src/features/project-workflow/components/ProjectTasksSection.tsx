@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
 import { CheckSquare, Plus, Loader2, AlertTriangle } from 'lucide-react';
-import { useProjectTasks } from '../hooks/useProjectTasks';
-import { useTaskMutations } from '../hooks/useTaskMutations';
+import { useProjectTasks } from '../hooks/use-project-tasks';
+import { useTaskMutations } from '../hooks/use-task-mutations';
 import { TaskRow } from './TaskRow';
 import { TaskFormModal } from './TaskFormModal';
 import { EmptyState } from '@/components/ui/empty-state';
 import type { Task, ProjectWorkflowStage } from '../types';
-import type { TaskFormData } from '../schemas/workflowSchemas';
+import type { TaskFormData } from '../schemas/workflow.schema';
 
 interface ProjectTasksSectionProps {
   workspaceId: string;

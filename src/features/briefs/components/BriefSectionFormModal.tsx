@@ -1,7 +1,7 @@
 import React from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { briefSectionFormSchema, type BriefSectionFormValues } from '../schemas/briefSchemas';
+import { briefSectionFormSchema, type BriefSectionFormValues } from '../schemas/brief.schema';
 import type { BriefSection } from '../types';
 import { X, FolderPlus } from 'lucide-react';
 

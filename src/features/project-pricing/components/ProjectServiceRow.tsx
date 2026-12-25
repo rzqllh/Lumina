@@ -1,5 +1,5 @@
 import { formatIDR } from '@/lib/money';
-import { computeNetLineTotal, type ProjectService } from '../types/projectPricingTypes';
+import { computeNetLineTotal, type ProjectService } from '../types/project-pricing-types';
 import { Edit2, Trash2 } from 'lucide-react';
 
 interface ProjectServiceRowProps {

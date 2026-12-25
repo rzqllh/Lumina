@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { X, CreditCard } from 'lucide-react';
-import { paymentFormSchema, type PaymentFormValues } from '../schemas/financeSchemas';
+import { paymentFormSchema, type PaymentFormValues } from '../schemas/finance.schema';
 import type { Payment, PaymentType } from '../types';
 
 interface PaymentFormModalProps {

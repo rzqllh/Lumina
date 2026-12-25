@@ -7,7 +7,7 @@ import {
   type UseFormSetValue,
 } from 'react-hook-form';
 import { Plus, Trash2, ArrowUp, ArrowDown, Sparkles } from 'lucide-react';
-import type { WorkflowTemplateFormData } from '../schemas/workflowTemplateSchemas';
+import type { WorkflowTemplateFormData } from '../schemas/workflow-template.schema';
 
 interface WorkflowTemplateStagesEditorProps {
   control: Control<WorkflowTemplateFormData>;

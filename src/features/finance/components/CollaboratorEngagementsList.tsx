@@ -10,7 +10,7 @@ import {
   useDeleteCollaboratorEngagement,
 } from '../hooks';
 import type { CollaboratorEngagement } from '../types';
-import type { CollaboratorEngagementFormValues } from '../schemas/financeSchemas';
+import type { CollaboratorEngagementFormValues } from '../schemas/finance.schema';
 
 interface CollaboratorEngagementsListProps {
   workspaceId: string;

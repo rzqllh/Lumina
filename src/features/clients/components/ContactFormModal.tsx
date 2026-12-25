@@ -2,8 +2,8 @@ import React, { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { X } from 'lucide-react';
-import { contactFormSchema, type ContactFormValues } from '../schemas/clientSchemas';
-import type { ClientContact } from '../types/clientTypes';
+import { contactFormSchema, type ContactFormValues } from '../schemas/client.schema';
+import type { ClientContact } from '../types/client-types';
 
 interface ContactFormModalProps {
   isOpen: boolean;

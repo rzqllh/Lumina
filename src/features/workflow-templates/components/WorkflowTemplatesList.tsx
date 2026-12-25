@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
 import { Plus, Search, Copy, Edit2, Trash2, Workflow, Loader2, AlertCircle } from 'lucide-react';
-import { useWorkflowTemplates } from '../hooks/useWorkflowTemplates';
-import { useWorkflowTemplateMutations } from '../hooks/useWorkflowTemplateMutations';
+import { useWorkflowTemplates } from '../hooks/use-workflow-templates';
+import { useWorkflowTemplateMutations } from '../hooks/use-workflow-template-mutations';
 import { WorkflowTemplateFormModal } from './WorkflowTemplateFormModal';
 import { EmptyState } from '@/components/ui/empty-state';
 import { StatusBadge } from '@/components/ui/status-badge';
 import { FilterSegmentedControl } from '@/components/ui/filter-segmented-control';
-import type { WorkflowTemplateWithStages } from '../types/workflowTemplateTypes';
-import type { WorkflowTemplateFormData } from '../schemas/workflowTemplateSchemas';
+import type { WorkflowTemplateWithStages } from '../types/workflow-template-types';
+import type { WorkflowTemplateFormData } from '../schemas/workflow-template.schema';
 
 interface WorkflowTemplatesListProps {
   workspaceId: string;

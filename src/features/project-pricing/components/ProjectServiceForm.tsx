@@ -5,8 +5,8 @@ import {
   projectServiceFormSchema,
   type ProjectServiceFormValues,
   moneyFieldConfig,
-} from '../schemas/projectPricingSchemas';
-import type { ProjectService, ServicePickerItem } from '../types/projectPricingTypes';
+} from '../schemas/project-pricing.schema';
+import type { ProjectService, ServicePickerItem } from '../types/project-pricing-types';
 
 interface ProjectServiceFormProps {
   initial?: ProjectService;

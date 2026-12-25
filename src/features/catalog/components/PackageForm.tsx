@@ -2,8 +2,8 @@ import React from 'react';
 import { useForm, useFieldArray } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Plus, Calculator } from 'lucide-react';
-import { packageFormSchema, type PackageFormValues } from '../schemas/catalogSchemas';
-import { useServices } from '../hooks/useServices';
+import { packageFormSchema, type PackageFormValues } from '../schemas/catalog.schema';
+import { useServices } from '../hooks/use-services';
 import { PackageItemRow } from './PackageItemRow';
 import { formatIDR } from '@/lib/money';
 

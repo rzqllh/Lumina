@@ -7,9 +7,9 @@ import {
   collaboratorEngagementFormSchema,
   type CollaboratorEngagementFormValues,
   type CollaboratorFormValues,
-} from '../schemas/financeSchemas';
+} from '../schemas/finance.schema';
 import { useWorkspaceCollaborators } from '../hooks';
-import { useCreateCollaborator } from '../hooks/useFinanceMutations';
+import { useCreateCollaborator } from '../hooks/use-finance-mutations';
 import { CollaboratorFormModal } from './CollaboratorFormModal';
 import type { Collaborator, CollaboratorEngagement } from '../types';
 

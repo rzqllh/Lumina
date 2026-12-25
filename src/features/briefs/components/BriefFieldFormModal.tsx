@@ -1,7 +1,7 @@
 import React from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { briefFieldFormSchema, type BriefFieldFormValues } from '../schemas/briefSchemas';
+import { briefFieldFormSchema, type BriefFieldFormValues } from '../schemas/brief.schema';
 import type { BriefField } from '../types';
 import { X, Sparkles } from 'lucide-react';
 

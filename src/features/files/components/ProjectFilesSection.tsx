@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
-import { useProjectFileReferences } from '../hooks/useFiles';
-import { useCreateFileReference, useDeleteFileReference } from '../hooks/useFileMutations';
+import { useProjectFileReferences } from '../hooks/use-files';
+import { useCreateFileReference, useDeleteFileReference } from '../hooks/use-file-mutations';
 import { useProjectDeliverables } from '@/features/deliverables';
 import { FileReferenceCard } from './FileReferenceCard';
 import { FileReferenceFormModal } from './FileReferenceFormModal';
 import { ShareProjectStatusModal } from './ShareProjectStatusModal';
 import { EmptyState } from '@/components/ui/empty-state';
-import type { FileReferenceFormValues } from '../schemas/fileSchemas';
+import type { FileReferenceFormValues } from '../schemas/file.schema';
 import { FolderSymlink, Plus, Share2, HardDrive } from 'lucide-react';
 
 interface ProjectFilesSectionProps {

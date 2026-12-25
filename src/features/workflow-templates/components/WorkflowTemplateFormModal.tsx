@@ -5,9 +5,9 @@ import { X, Loader2 } from 'lucide-react';
 import {
   workflowTemplateFormSchema,
   type WorkflowTemplateFormData,
-} from '../schemas/workflowTemplateSchemas';
+} from '../schemas/workflow-template.schema';
 import { WorkflowTemplateStagesEditor } from './WorkflowTemplateStagesEditor';
-import type { WorkflowTemplateWithStages } from '../types/workflowTemplateTypes';
+import type { WorkflowTemplateWithStages } from '../types/workflow-template-types';
 
 interface WorkflowTemplateFormModalProps {
   isOpen: boolean;

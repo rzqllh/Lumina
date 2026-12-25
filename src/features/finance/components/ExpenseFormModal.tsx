@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { X, Receipt } from 'lucide-react';
-import { expenseFormSchema, type ExpenseFormValues } from '../schemas/financeSchemas';
+import { expenseFormSchema, type ExpenseFormValues } from '../schemas/finance.schema';
 import type { Expense } from '../types';
 
 interface ExpenseFormModalProps {

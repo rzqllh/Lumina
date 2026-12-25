@@ -2,7 +2,7 @@ import React from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { X, Loader2, CheckSquare } from 'lucide-react';
-import { taskFormSchema, type TaskFormData } from '../schemas/workflowSchemas';
+import { taskFormSchema, type TaskFormData } from '../schemas/workflow.schema';
 import type { Task, ProjectWorkflowStage } from '../types';
 
 interface TaskFormModalProps {

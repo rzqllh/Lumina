@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import {
   useGenerateProjectStatusShareLink,
   useRevokeProjectShareLink,
-} from '../hooks/useFileMutations';
+} from '../hooks/use-file-mutations';
 import { X, Share2, Copy, Check, ExternalLink, ShieldCheck, AlertTriangle } from 'lucide-react';
 import { ContextHelp } from '@/components/ui/context-help';
 
