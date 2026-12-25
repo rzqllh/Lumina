@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Workflow, Sparkles, SlidersHorizontal, Loader2 } from 'lucide-react';
-import { useProjectStages } from '../hooks/useProjectStages';
-import { useWorkflowMutations } from '../hooks/useWorkflowMutations';
+import { useProjectStages } from '../hooks/use-project-stages';
+import { useWorkflowMutations } from '../hooks/use-workflow-mutations';
 import { StagePipeline } from './StagePipeline';
 import { StageManagerModal } from './StageManagerModal';
 import { ApplyWorkflowTemplateModal } from './ApplyWorkflowTemplateModal';

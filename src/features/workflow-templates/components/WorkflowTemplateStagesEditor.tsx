@@ -7,13 +7,15 @@ import {
   type UseFormSetValue,
 } from 'react-hook-form';
 import { Plus, Trash2, ArrowUp, ArrowDown, Sparkles } from 'lucide-react';
-import type { WorkflowTemplateFormData } from '../schemas/workflowTemplateSchemas';
+import type { z } from 'zod';
+import type { workflowTemplateFormSchema } from '../schemas/workflow-template.schema';
+type WorkflowTemplateFormInput = z.input<typeof workflowTemplateFormSchema>;
 
 interface WorkflowTemplateStagesEditorProps {
-  control: Control<WorkflowTemplateFormData>;
-  register: UseFormRegister<WorkflowTemplateFormData>;
-  errors: FieldErrors<WorkflowTemplateFormData>;
-  setValue: UseFormSetValue<WorkflowTemplateFormData>;
+  control: Control<WorkflowTemplateFormInput>;
+  register: UseFormRegister<WorkflowTemplateFormInput>;
+  errors: FieldErrors<WorkflowTemplateFormInput>;
+  setValue: UseFormSetValue<WorkflowTemplateFormInput>;
 }
 
 const COMMON_STAGE_PRESETS = [

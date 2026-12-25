@@ -1,3 +1,4 @@
+import type { z } from 'zod';
 import React, { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -7,9 +8,9 @@ import {
   collaboratorEngagementFormSchema,
   type CollaboratorEngagementFormValues,
   type CollaboratorFormValues,
-} from '../schemas/financeSchemas';
+} from '../schemas/finance.schema';
 import { useWorkspaceCollaborators } from '../hooks';
-import { useCreateCollaborator } from '../hooks/useFinanceMutations';
+import { useCreateCollaborator } from '../hooks/use-finance-mutations';
 import { CollaboratorFormModal } from './CollaboratorFormModal';
 import type { Collaborator, CollaboratorEngagement } from '../types';
 
@@ -48,7 +49,7 @@ export const CollaboratorEngagementModal: React.FC<CollaboratorEngagementModalPr
     watch,
     setValue,
     formState: { errors },
-  } = useForm<CollaboratorEngagementFormValues>({
+  } = useForm<z.input<typeof collaboratorEngagementFormSchema>, unknown, CollaboratorEngagementFormValues>({
     resolver: zodResolver(collaboratorEngagementFormSchema),
     defaultValues: {
       collaborator_id: initialData?.collaborator_id || '',

@@ -1,8 +1,9 @@
+import type { z } from 'zod';
 import React, { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { X, Package } from 'lucide-react';
-import { deliverableFormSchema, type DeliverableFormValues } from '../schemas/deliverableSchemas';
+import { deliverableFormSchema, type DeliverableFormValues } from '../schemas/deliverable.schema';
 import type { Deliverable } from '../types';
 
 interface DeliverableFormModalProps {
@@ -27,7 +28,7 @@ export const DeliverableFormModal: React.FC<DeliverableFormModalProps> = ({
     handleSubmit,
     reset,
     formState: { errors },
-  } = useForm<DeliverableFormValues>({
+  } = useForm<z.input<typeof deliverableFormSchema>, unknown, DeliverableFormValues>({
     resolver: zodResolver(deliverableFormSchema),
     defaultValues: {
       label: initialData?.label || '',

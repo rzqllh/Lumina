@@ -1,10 +1,11 @@
+import type { z } from 'zod';
 import React from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Link, useLocation } from 'react-router';
 import { useClients } from '@/features/clients';
-import { projectFormSchema, type ProjectFormValues } from '../schemas/projectSchemas';
-import type { ProjectStatus } from '../types/projectTypes';
+import { projectFormSchema, type ProjectFormValues } from '../schemas/project.schema';
+import type { ProjectStatus } from '../types/project-types';
 
 interface ProjectFormProps {
   initialValues?: Partial<ProjectFormValues>;
@@ -34,7 +35,7 @@ export const ProjectForm: React.FC<ProjectFormProps> = ({
     handleSubmit,
     setValue,
     formState: { errors },
-  } = useForm<ProjectFormValues>({
+  } = useForm<z.input<typeof projectFormSchema>, unknown, ProjectFormValues>({
     resolver: zodResolver(projectFormSchema),
     defaultValues: {
       title: initialValues?.title || '',

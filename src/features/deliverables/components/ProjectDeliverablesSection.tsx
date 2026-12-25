@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Package, Plus, AlertCircle } from 'lucide-react';
-import { useProjectDeliverables } from '../hooks/useDeliverables';
+import { useProjectDeliverables } from '../hooks/use-deliverables';
 import {
   useCreateDeliverable,
   useUpdateDeliverable,
@@ -8,15 +8,15 @@ import {
   useDeleteDeliverable,
   useCreateRevision,
   useUpdateRevision,
-} from '../hooks/useDeliverableMutations';
+} from '../hooks/use-deliverable-mutations';
 import { DeliverableCard } from './DeliverableCard';
 import { DeliverableFormModal } from './DeliverableFormModal';
 import { RevisionModal } from './RevisionModal';
 import { EmptyState } from '@/components/ui/empty-state';
 import { ContextHelp } from '@/components/ui/context-help';
 import type { Deliverable, DeliverableStatus, RevisionStatus } from '../types';
-import type { DeliverableFormValues } from '../schemas/deliverableSchemas';
-import type { RevisionFormValues } from '../schemas/revisionSchemas';
+import type { DeliverableFormValues } from '../schemas/deliverable.schema';
+import type { RevisionFormValues } from '../schemas/revision.schema';
 
 interface ProjectDeliverablesSectionProps {
   workspaceId: string;

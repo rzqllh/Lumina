@@ -1,2 +1,2 @@
-export * from './useFinance';
-export * from './useFinanceMutations';
+export * from './use-finance';
+export * from './use-finance-mutations';

@@ -1,7 +1,7 @@
 import React from 'react';
 import { useNavigate } from 'react-router';
 import { User, Hash } from 'lucide-react';
-import type { ProjectWithClient } from '../types/projectTypes';
+import type { ProjectWithClient } from '../types/project-types';
 import { ProjectStatusBadge } from './ProjectStatusBadge';
 
 /**

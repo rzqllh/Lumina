@@ -1,5 +1,5 @@
 import React from 'react';
-import type { GuideCategory } from '../data/guideContent';
+import type { GuideCategory } from '../data/guide-content';
 
 interface GuideCategoryNavProps {
   categories: GuideCategory[];

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useProjectBrief, useBriefSubmissions } from '../hooks/useBriefs';
+import { useProjectBrief, useBriefSubmissions } from '../hooks/use-briefs';
 import {
   useCreateBriefSection,
   useUpdateBriefSection,
@@ -9,7 +9,7 @@ import {
   useDeleteBriefField,
   useApplyBriefTemplate,
   useSaveBriefAsTemplate,
-} from '../hooks/useBriefMutations';
+} from '../hooks/use-brief-mutations';
 import { BriefSectionCard } from './BriefSectionCard';
 import { BriefSectionFormModal } from './BriefSectionFormModal';
 import { BriefFieldFormModal } from './BriefFieldFormModal';
@@ -24,7 +24,7 @@ import type {
   BriefSectionFormValues,
   BriefFieldFormValues,
   BriefTemplateFormValues,
-} from '../schemas/briefSchemas';
+} from '../schemas/brief.schema';
 import { FileText, Plus, Layers, BookmarkPlus, Share2, Inbox, Sparkles } from 'lucide-react';
 
 interface ProjectBriefSectionProps {

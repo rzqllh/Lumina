@@ -1,7 +1,7 @@
 import React from 'react';
 import { useNavigate } from 'react-router';
 import { Mail, Phone, Users } from 'lucide-react';
-import type { ClientListItem } from '../types/clientTypes';
+import type { ClientListItem } from '../types/client-types';
 import { ClientTypeBadge } from './ClientTypeBadge';
 import { StatusBadge } from '@/components/ui/status-badge';
 

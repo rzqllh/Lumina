@@ -1,8 +1,9 @@
+import type { z } from 'zod';
 import React, { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { X, RefreshCw } from 'lucide-react';
-import { revisionFormSchema, type RevisionFormValues } from '../schemas/revisionSchemas';
+import { revisionFormSchema, type RevisionFormValues } from '../schemas/revision.schema';
 import type { Deliverable } from '../types';
 
 interface RevisionModalProps {
@@ -27,7 +28,7 @@ export const RevisionModal: React.FC<RevisionModalProps> = ({
     handleSubmit,
     reset,
     formState: { errors },
-  } = useForm<RevisionFormValues>({
+  } = useForm<z.input<typeof revisionFormSchema>, unknown, RevisionFormValues>({
     resolver: zodResolver(revisionFormSchema),
     defaultValues: {
       feedback: '',

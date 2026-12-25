@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useWorkspaceBriefTemplates } from '../hooks/useBriefs';
+import { useWorkspaceBriefTemplates } from '../hooks/use-briefs';
 import { X, Layers, Check, Sparkles } from 'lucide-react';
 
 interface ApplyBriefTemplateModalProps {

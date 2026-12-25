@@ -1,8 +1,9 @@
+import type { z } from 'zod';
 import React from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { clientFormSchema, type ClientFormValues } from '../schemas/clientSchemas';
-import type { ClientType } from '../types/clientTypes';
+import { clientFormSchema, type ClientFormValues } from '../schemas/client.schema';
+import type { ClientType } from '../types/client-types';
 
 interface ClientFormProps {
   initialValues?: Partial<ClientFormValues>;
@@ -28,7 +29,7 @@ export const ClientForm: React.FC<ClientFormProps> = ({
     handleSubmit,
     watch,
     formState: { errors },
-  } = useForm<ClientFormValues>({
+  } = useForm<z.input<typeof clientFormSchema>, unknown, ClientFormValues>({
     resolver: zodResolver(clientFormSchema),
     defaultValues: {
       display_name: initialValues?.display_name || '',

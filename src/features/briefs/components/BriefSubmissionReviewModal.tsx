@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import type { Brief, BriefSubmission } from '../types';
-import { useApplyBriefSubmissionReview } from '../hooks/useBriefMutations';
+import { useApplyBriefSubmissionReview } from '../hooks/use-brief-mutations';
 import { formatDate } from '@/lib/utils';
 import { X, Inbox, Check, CheckCheck, ArrowRight, Sparkles } from 'lucide-react';
 

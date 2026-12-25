@@ -1,7 +1,8 @@
+import type { z } from 'zod';
 import React from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { serviceFormSchema, type ServiceFormValues } from '../schemas/catalogSchemas';
+import { serviceFormSchema, type ServiceFormValues } from '../schemas/catalog.schema';
 import { formatIDR, parseMoneyInput } from '@/lib/money';
 
 interface ServiceFormProps {
@@ -28,7 +29,7 @@ export const ServiceForm: React.FC<ServiceFormProps> = ({
     handleSubmit,
     watch,
     formState: { errors },
-  } = useForm<ServiceFormValues>({
+  } = useForm<z.input<typeof serviceFormSchema>, unknown, ServiceFormValues>({
     resolver: zodResolver(serviceFormSchema),
     defaultValues: {
       label: initialValues?.label || '',

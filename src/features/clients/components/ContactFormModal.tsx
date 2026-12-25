@@ -1,9 +1,10 @@
+import type { z } from 'zod';
 import React, { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { X } from 'lucide-react';
-import { contactFormSchema, type ContactFormValues } from '../schemas/clientSchemas';
-import type { ClientContact } from '../types/clientTypes';
+import { contactFormSchema, type ContactFormValues } from '../schemas/client.schema';
+import type { ClientContact } from '../types/client-types';
 
 interface ContactFormModalProps {
   isOpen: boolean;
@@ -27,7 +28,7 @@ export const ContactFormModal: React.FC<ContactFormModalProps> = ({
     handleSubmit,
     reset,
     formState: { errors },
-  } = useForm<ContactFormValues>({
+  } = useForm<z.input<typeof contactFormSchema>, unknown, ContactFormValues>({
     resolver: zodResolver(contactFormSchema),
     defaultValues: {
       name: '',

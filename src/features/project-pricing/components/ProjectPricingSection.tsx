@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import { useServices } from '@/features/catalog';
-import { useProjectServices } from '../hooks/useProjectServices';
-import { useProjectServiceMutations } from '../hooks/useProjectServiceMutations';
+import { useProjectServices } from '../hooks/use-project-services';
+import { useProjectServiceMutations } from '../hooks/use-project-service-mutations';
 import { ProjectServiceRow } from './ProjectServiceRow';
 import { PricingSummary } from './PricingSummary';
 import { ProjectServiceForm } from './ProjectServiceForm';
 import { PackagePickerModal } from './PackagePickerModal';
-import type { ProjectService, ServicePickerItem } from '../types/projectPricingTypes';
-import type { ProjectServiceFormValues } from '../schemas/projectPricingSchemas';
+import type { ProjectService, ServicePickerItem } from '../types/project-pricing-types';
+import type { ProjectServiceFormValues } from '../schemas/project-pricing.schema';
 import { AlertCircle, Plus, Package, Coins } from 'lucide-react';
 
 interface ProjectPricingSectionProps {

@@ -1,7 +1,8 @@
+import type { z } from 'zod';
 import React from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { briefTemplateFormSchema, type BriefTemplateFormValues } from '../schemas/briefSchemas';
+import { briefTemplateFormSchema, type BriefTemplateFormValues } from '../schemas/brief.schema';
 import { X, BookmarkPlus } from 'lucide-react';
 
 interface SaveAsBriefTemplateModalProps {
@@ -24,7 +25,7 @@ export const SaveAsBriefTemplateModal: React.FC<SaveAsBriefTemplateModalProps> =
     handleSubmit,
     formState: { errors },
     reset,
-  } = useForm<BriefTemplateFormValues>({
+  } = useForm<z.input<typeof briefTemplateFormSchema>, unknown, BriefTemplateFormValues>({
     resolver: zodResolver(briefTemplateFormSchema),
     defaultValues: {
       name: defaultName,

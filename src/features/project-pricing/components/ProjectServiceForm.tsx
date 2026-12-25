@@ -1,3 +1,4 @@
+import type { z } from 'zod';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { formatIDR } from '@/lib/money';
@@ -5,8 +6,8 @@ import {
   projectServiceFormSchema,
   type ProjectServiceFormValues,
   moneyFieldConfig,
-} from '../schemas/projectPricingSchemas';
-import type { ProjectService, ServicePickerItem } from '../types/projectPricingTypes';
+} from '../schemas/project-pricing.schema';
+import type { ProjectService, ServicePickerItem } from '../types/project-pricing-types';
 
 interface ProjectServiceFormProps {
   initial?: ProjectService;
@@ -38,7 +39,7 @@ export function ProjectServiceForm({
     watch,
     setValue,
     formState: { errors },
-  } = useForm<ProjectServiceFormValues>({
+  } = useForm<z.input<typeof projectServiceFormSchema>, unknown, ProjectServiceFormValues>({
     resolver: zodResolver(projectServiceFormSchema),
     defaultValues: initial
       ? {
@@ -73,9 +74,9 @@ export function ProjectServiceForm({
   const unitPrice = watch('unit_price');
   const adjustmentAmount = watch('adjustment_amount');
 
-  const safeQty = isNaN(quantity) ? 0 : quantity;
-  const safePrice = isNaN(unitPrice) ? 0 : unitPrice;
-  const safeAdj = isNaN(adjustmentAmount) ? 0 : adjustmentAmount;
+  const safeQty = Number.isFinite(Number(quantity)) ? Number(quantity) : 0;
+  const safePrice = Number.isFinite(Number(unitPrice)) ? Number(unitPrice) : 0;
+  const safeAdj = Number.isFinite(Number(adjustmentAmount)) ? Number(adjustmentAmount) : 0;
 
   const subtotal = safeQty * safePrice;
   const netLineTotal = subtotal + safeAdj;
@@ -186,7 +187,7 @@ export function ProjectServiceForm({
             type="number"
             min="1"
             step="1"
-            {...register('quantity')}
+            {...register('quantity', { setValueAs: value => Number(value) })}
             aria-required="true"
             aria-invalid={Boolean(errors.quantity)}
             aria-describedby={errors.quantity ? 'ps-quantity-error' : undefined}
@@ -262,7 +263,7 @@ export function ProjectServiceForm({
               id="ps-adjustment-amount"
               type="number"
               step="1"
-              {...register('adjustment_amount')}
+              {...register('adjustment_amount', { setValueAs: value => Number(value) })}
               placeholder="0 (negative = discount)"
               aria-label="Adjustment amount (IDR, use negative for discount)"
               className="w-full rounded-xl border border-border bg-surface px-3.5 py-2.5 text-xs text-text-primary placeholder:text-text-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"

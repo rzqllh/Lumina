@@ -1,8 +1,9 @@
+import type { z } from 'zod';
 import React, { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { X, Calendar, MapPin, Tag } from 'lucide-react';
-import { sessionFormSchema, type SessionFormValues } from '../schemas/sessionSchemas';
+import { sessionFormSchema, type SessionFormValues } from '../schemas/session.schema';
 import type { Session, SessionType } from '../types';
 
 interface SessionFormModalProps {
@@ -29,7 +30,7 @@ export const SessionFormModal: React.FC<SessionFormModalProps> = ({
     setValue,
     reset,
     formState: { errors },
-  } = useForm<SessionFormValues>({
+  } = useForm<z.input<typeof sessionFormSchema>, unknown, SessionFormValues>({
     resolver: zodResolver(sessionFormSchema),
     defaultValues: {
       type: initialData?.type || 'shoot',

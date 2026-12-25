@@ -1,7 +1,8 @@
+import type { z } from 'zod';
 import React from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { fileReferenceFormSchema, type FileReferenceFormValues } from '../schemas/fileSchemas';
+import { fileReferenceFormSchema, type FileReferenceFormValues } from '../schemas/file.schema';
 import type { Deliverable } from '@/features/deliverables';
 import { X, Link2 } from 'lucide-react';
 
@@ -28,7 +29,7 @@ export const FileReferenceFormModal: React.FC<FileReferenceFormModalProps> = ({
     formState: { errors },
     reset,
     watch,
-  } = useForm<FileReferenceFormValues>({
+  } = useForm<z.input<typeof fileReferenceFormSchema>, unknown, FileReferenceFormValues>({
     resolver: zodResolver(fileReferenceFormSchema),
     defaultValues: {
       provider: 'google_drive',

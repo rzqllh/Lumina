@@ -1,9 +1,10 @@
+import type { z } from 'zod';
 import React from 'react';
 import { useForm, useFieldArray } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Plus, Calculator } from 'lucide-react';
-import { packageFormSchema, type PackageFormValues } from '../schemas/catalogSchemas';
-import { useServices } from '../hooks/useServices';
+import { packageFormSchema, type PackageFormValues } from '../schemas/catalog.schema';
+import { useServices } from '../hooks/use-services';
 import { PackageItemRow } from './PackageItemRow';
 import { formatIDR } from '@/lib/money';
 
@@ -36,7 +37,7 @@ export const PackageForm: React.FC<PackageFormProps> = ({
     watch,
     setValue,
     formState: { errors },
-  } = useForm<PackageFormValues>({
+  } = useForm<z.input<typeof packageFormSchema>, unknown, PackageFormValues>({
     resolver: zodResolver(packageFormSchema),
     defaultValues: {
       name: initialValues?.name || '',

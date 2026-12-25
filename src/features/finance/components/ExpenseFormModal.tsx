@@ -1,8 +1,9 @@
+import type { z } from 'zod';
 import React, { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { X, Receipt } from 'lucide-react';
-import { expenseFormSchema, type ExpenseFormValues } from '../schemas/financeSchemas';
+import { expenseFormSchema, type ExpenseFormValues } from '../schemas/finance.schema';
 import type { Expense } from '../types';
 
 interface ExpenseFormModalProps {
@@ -29,7 +30,7 @@ export const ExpenseFormModal: React.FC<ExpenseFormModalProps> = ({
     handleSubmit,
     reset,
     formState: { errors },
-  } = useForm<ExpenseFormValues>({
+  } = useForm<z.input<typeof expenseFormSchema>, unknown, ExpenseFormValues>({
     resolver: zodResolver(expenseFormSchema),
     defaultValues: {
       label: initialData?.label || '',

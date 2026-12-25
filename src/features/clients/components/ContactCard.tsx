@@ -1,6 +1,6 @@
 import React from 'react';
 import { Mail, Phone, Edit2, Trash2, Star } from 'lucide-react';
-import type { ClientContact } from '../types/clientTypes';
+import type { ClientContact } from '../types/client-types';
 
 interface ContactCardProps {
   contact: ClientContact;
