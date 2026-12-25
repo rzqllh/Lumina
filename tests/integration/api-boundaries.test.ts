@@ -6,7 +6,7 @@ import { createPackage } from '@/features/catalog/api/packages-api';
 import { createContact } from '@/features/clients/api/clients-api';
 import { fetchWorkspaceDashboardData } from '@/features/dashboard/api/dashboard-api';
 import { updateDeliverableStatus } from '@/features/deliverables/api/deliverables-api';
-import { createFileReference } from '@/features/files/api/files-api';
+import { createFileReference, updateFileReference } from '@/features/files/api/files-api';
 import { createPayment, createExpense } from '@/features/finance/api/finance-api';
 import { addCustomLine } from '@/features/project-pricing/api/project-services-api';
 import { reorderProjectStages, applyWorkflowTemplate } from '@/features/project-workflow/api/project-stages-api';
@@ -27,6 +27,8 @@ describe('external domain API request boundaries', () => {
     ['contact name', () => createContact({ workspace_id: 'w', client_id: 'c', name: '' })],
     ['dashboard ID', () => fetchWorkspaceDashboardData('')],
     ['delivery status', () => updateDeliverableStatus('w', 'p', 'd', 'bad' as never)],
+    ['unsafe file URL update without provider', () => updateFileReference('file', { url_or_path: 'data:text/html,fixture' })],
+    ['unsafe external file URL', () => createFileReference({ workspace_id: 'w', project_id: 'p', provider: 'external_url', display_name: 'file', url_or_path: 'data:text/html,fixture' })],
     ['file provider', () => createFileReference({ workspace_id: 'w', project_id: 'p', provider: 'bad', display_name: 'file', url_or_path: 'path' } as never)],
     ['payment amount', () => createPayment({ workspace_id: 'w', project_id: 'p', type: 'dp', amount: 0, due_date: '2026-12-01' })],
     ['expense amount', () => createExpense({ workspace_id: 'w', project_id: 'p', label: 'expense', amount: -1, date: '2026-12-01' })],

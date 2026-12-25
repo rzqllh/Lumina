@@ -1,3 +1,4 @@
+import { SafeExternalLink } from '@/components/ui/safe-external-link';
 import { useParams } from 'react-router';
 import { usePublicProjectStatus } from '@/features/files';
 import { StatusPortalTimeline } from '@/features/files';
@@ -211,11 +212,9 @@ export function PublicProjectStatusRoute() {
                       </span>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                         {del.files.map((file) => (
-                          <a
+                          <SafeExternalLink
                             key={file.id}
                             href={file.url_or_path}
-                            target="_blank"
-                            rel="noopener noreferrer"
                             data-testid={`public-file-download-${file.id}`}
                             className="flex items-center justify-between gap-2 rounded-xl border border-primary/20 bg-primary/5 p-3 text-xs font-bold text-primary hover:bg-primary/10 transition-colors shadow-2xs"
                           >
@@ -224,7 +223,7 @@ export function PublicProjectStatusRoute() {
                               <span className="truncate">{file.display_name}</span>
                             </div>
                             <ExternalLink className="h-3.5 w-3.5 shrink-0" />
-                          </a>
+                          </SafeExternalLink>
                         ))}
                       </div>
                     </div>
@@ -242,16 +241,14 @@ export function PublicProjectStatusRoute() {
               </span>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {general_files.map((file) => (
-                  <a
+                  <SafeExternalLink
                     key={file.id}
                     href={file.url_or_path}
-                    target="_blank"
-                    rel="noopener noreferrer"
                     className="flex items-center justify-between gap-2 rounded-xl border border-border bg-surface-muted/40 p-3 text-xs font-semibold text-text-primary hover:bg-surface-muted transition-colors shadow-2xs"
                   >
                     <span className="truncate">{file.display_name}</span>
                     <ExternalLink className="h-3.5 w-3.5 shrink-0 text-text-muted" />
-                  </a>
+                  </SafeExternalLink>
                 ))}
               </div>
             </div>

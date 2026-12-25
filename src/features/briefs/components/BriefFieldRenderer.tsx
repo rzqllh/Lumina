@@ -1,3 +1,4 @@
+import { SafeExternalLink } from '@/components/ui/safe-external-link';
 import React from 'react';
 import type { BriefField, BriefFieldType } from '../types';
 import {
@@ -200,15 +201,13 @@ export const BriefFieldRenderer: React.FC<BriefFieldRendererProps> = ({
         currentValue !== undefined &&
         String(currentValue).trim() !== '' ? (
           field.field_type === 'url' ? (
-            <a
+            <SafeExternalLink
               href={String(currentValue)}
-              target="_blank"
-              rel="noopener noreferrer"
               className="text-xs font-medium text-primary-text hover:underline flex items-center gap-1 truncate"
             >
               <Link2 className="h-3 w-3 shrink-0" strokeWidth={1.75} />
               {String(currentValue)}
-            </a>
+            </SafeExternalLink>
           ) : field.field_type === 'checkbox' ? (
             <span className="inline-flex items-center gap-1 text-xs font-medium text-text-secondary">
               <CheckSquare className="h-3.5 w-3.5 text-primary-text" strokeWidth={1.75} />

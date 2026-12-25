@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useMemo } from 'react';
 import type { Session, User } from '@supabase/supabase-js';
 import { supabase } from '@/lib/supabase';
+import { safeReturnTo } from '@/lib/safe-url';
 import { AuthContext } from './contexts';
 import type { AuthContextValue, AuthStatus } from './types';
 
@@ -59,8 +60,9 @@ export function AuthProvider({ children }: AuthProviderProps) {
       setError(null);
       const origin = typeof window !== 'undefined' ? window.location.origin : '';
       const redirectUrl = new URL('/auth/callback', origin);
-      if (returnTo && returnTo.startsWith('/') && !returnTo.startsWith('//')) {
-        redirectUrl.searchParams.set('returnTo', returnTo);
+      const destination = safeReturnTo(returnTo);
+      if (destination) {
+        redirectUrl.searchParams.set('returnTo', destination);
       }
 
       const { error: oauthError } = await supabase.auth.signInWithOAuth({

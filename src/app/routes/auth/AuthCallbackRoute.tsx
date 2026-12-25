@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
 import { supabase } from '@/lib/supabase';
+import { safeReturnTo } from '@/lib/safe-url';
 import { useWorkspace } from '@/lib/auth';
 
 export function AuthCallbackRoute() {
@@ -23,12 +24,9 @@ export function AuthCallbackRoute() {
 
         // Trigger workspace bootstrap query immediately
         await refetchWorkspace();
+        if (!isMounted) return;
 
-        const rawReturnTo = searchParams.get('returnTo');
-        const safeDestination =
-          rawReturnTo && rawReturnTo.startsWith('/') && !rawReturnTo.startsWith('//')
-            ? rawReturnTo
-            : '/';
+        const safeDestination = safeReturnTo(searchParams.get('returnTo')) ?? '/';
 
         navigate(safeDestination, { replace: true });
       } catch {
