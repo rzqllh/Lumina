@@ -29,12 +29,12 @@ interface TodayAgendaCardProps {
 const getItemIcon = (type: TodayItem['type']) => {
   switch (type) {
     case 'session':
-      return <Camera className="h-4 w-4" strokeWidth={1.75} />;
+      return <Camera className="h-4 w-4" strokeWidth={1.5} />;
     case 'payment':
-      return <Receipt className="h-4 w-4" strokeWidth={1.75} />;
+      return <Receipt className="h-4 w-4" strokeWidth={1.5} />;
     case 'task':
     default:
-      return <CheckSquare className="h-4 w-4" strokeWidth={1.75} />;
+      return <CheckSquare className="h-4 w-4" strokeWidth={1.5} />;
   }
 };
 
@@ -71,15 +71,15 @@ export const TodayAgendaCard: React.FC<TodayAgendaCardProps> = ({
   }
 
   return (
-    <div data-testid="today-agenda-panel" className="surface-level-2 p-5">
+    <div data-testid="today-agenda-panel" className="surface-level-2 p-4 sm:p-6">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg border bg-status-warning-subtle text-status-warning-text border-status-warning-border">
-            <Sun className="h-4 w-4" strokeWidth={1.75} />
+          <div className="flex h-8 w-8 items-center justify-center text-text-secondary">
+            <Sun className="h-4 w-4" strokeWidth={1.5} />
           </div>
           <div>
-            <h2 className="text-sm font-semibold text-text-primary tracking-tight">
+            <h2 className="text-base font-semibold text-text-primary">
               Today's Schedule
             </h2>
             <p className="text-xs text-text-secondary">{todayFormatted}</p>
@@ -89,7 +89,7 @@ export const TodayAgendaCard: React.FC<TodayAgendaCardProps> = ({
         {items.length > 0 && (
           <span
             data-testid="today-badge-count"
-            className="rounded-full border px-2.5 py-0.5 text-xs font-bold tabular-nums bg-primary-subtle text-primary-text border-primary-border"
+            className="text-xs font-medium tabular-nums text-text-muted"
           >
             {items.length} {items.length === 1 ? 'item' : 'items'}
           </span>
@@ -102,7 +102,7 @@ export const TodayAgendaCard: React.FC<TodayAgendaCardProps> = ({
           <EmptyState
             icon={Calendar}
             title="Nothing scheduled today"
-            description="Enjoy your focus time for editing or pre-production planning."
+            description="No scheduled sessions, tasks or payments today."
             variant="section"
             testId="today-empty-state"
           />
@@ -125,7 +125,7 @@ export const TodayAgendaCard: React.FC<TodayAgendaCardProps> = ({
                   navigate(`/projects/${item.projectId}`);
                 }
               }}
-              className="group flex items-center justify-between gap-3 py-3 -mx-2 px-2.5 rounded-lg cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="group flex items-center justify-between gap-3 py-3 -mx-2 px-2 rounded-lg cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               style={{ transition: `background-color var(--duration-fast) var(--ease-standard)` }}
               onMouseEnter={(e) =>
                 (e.currentTarget.style.backgroundColor = 'var(--color-surface-muted)')
@@ -143,28 +143,28 @@ export const TodayAgendaCard: React.FC<TodayAgendaCardProps> = ({
                 </div>
                 <div className="min-w-0 flex-1 space-y-0.5">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="text-xs font-semibold text-text-primary truncate">
+                    <span className="text-sm font-medium text-text-primary break-words">
                       {item.title}
                     </span>
                     {item.amount !== undefined && (
-                      <span className="text-xs font-bold text-status-success-text tabular-nums">
+                      <span className="text-xs font-semibold text-status-success-text tabular-nums">
                         {formatMoney(item.amount, currency)}
                       </span>
                     )}
                   </div>
-                  <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-xs text-text-secondary">
-                    <span className="truncate max-w-[150px] font-medium text-text-primary">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-text-secondary">
+                    <span className="break-words min-w-0 font-medium text-text-primary">
                       {item.projectTitle}
                     </span>
                     {item.timeOrStatus && (
-                      <span className="inline-flex items-center gap-1 rounded-md border px-1.5 py-px text-[11px] font-semibold bg-primary-subtle text-primary-text border-primary-border">
-                        <Clock className="h-3 w-3" strokeWidth={1.75} />
+                      <span className="inline-flex items-center gap-1 rounded-md border px-1.5 py-px text-xs font-semibold bg-primary-subtle text-primary-text border-primary-border">
+                        <Clock className="h-3 w-3" strokeWidth={1.5} />
                         {item.timeOrStatus}
                       </span>
                     )}
                     {item.location && (
-                      <span className="inline-flex items-center gap-1 text-text-secondary truncate max-w-[140px]">
-                        <MapPin className="h-3 w-3 text-text-muted shrink-0" strokeWidth={1.75} />
+                      <span className="inline-flex items-center gap-1 text-text-secondary break-words min-w-0">
+                        <MapPin className="h-3 w-3 text-text-muted shrink-0" strokeWidth={1.5} />
                         {item.location}
                       </span>
                     )}
@@ -173,8 +173,8 @@ export const TodayAgendaCard: React.FC<TodayAgendaCardProps> = ({
               </div>
 
               <ArrowRight
-                className="h-3.5 w-3.5 text-text-muted shrink-0"
-                strokeWidth={1.75}
+                className="h-4 w-4 text-text-muted shrink-0"
+                strokeWidth={1.5}
                 aria-hidden="true"
               />
             </div>

@@ -1,9 +1,9 @@
 import React from 'react';
 import { NavLink } from 'react-router';
-import { Sparkles, Calendar, FolderKanban, Users, Settings } from 'lucide-react';
+import { LayoutDashboard, Calendar, FolderKanban, Users, Settings } from 'lucide-react';
 
 /**
- * NAV-002 — Bottom Navigation (mobile only, hidden md+)
+ * NAV-002 — Bottom Navigation (mobile only, hidden lg+)
  * Routes: Overview | Projects | Schedule | Clients | Settings
  * Requirements:
  * - Active route visually obvious (not color-only — also font weight + indicator)
@@ -13,7 +13,7 @@ import { Sparkles, Calendar, FolderKanban, Users, Settings } from 'lucide-react'
  */
 
 const tabs = [
-  { to: '/', label: 'Overview', icon: Sparkles, end: true },
+  { to: '/', label: 'Overview', icon: LayoutDashboard, end: true },
   { to: '/projects', label: 'Projects', icon: FolderKanban, end: false },
   { to: '/calendar', label: 'Schedule', icon: Calendar, end: false },
   { to: '/clients', label: 'Clients', icon: Users, end: false },
@@ -24,10 +24,9 @@ export const BottomNav: React.FC = () => {
   return (
     <nav
       aria-label="Main navigation"
-      className="md:hidden fixed bottom-0 left-0 right-0 z-40 border-t border-border-subtle bg-surface-elevated"
+      className="lg:hidden fixed bottom-0 left-0 right-0 z-40 border-t border-border-subtle bg-surface-elevated"
       style={{
         paddingBottom: 'max(0.5rem, env(safe-area-inset-bottom))',
-        boxShadow: 'var(--shadow-elevated)',
       }}
     >
       <div className="grid h-14 grid-cols-5">
@@ -54,12 +53,12 @@ export const BottomNav: React.FC = () => {
                   {/* Active indicator bar — non-color-only signal */}
                   <span
                     aria-hidden="true"
-                    className="absolute top-0 left-1/2 -translate-x-1/2 h-[2px] rounded-full bg-primary"
+                    className="absolute top-0 left-1/2 -translate-x-1/2 h-[2px] w-6 rounded-full bg-primary"
                     style={{
-                      width: isActive ? '1.5rem' : '0',
+                      scale: isActive ? '1 1' : '0 1',
                       opacity: isActive ? 1 : 0,
                       transition:
-                        'width var(--duration-fast) var(--ease-standard), opacity var(--duration-fast)',
+                        'scale var(--duration-fast) var(--ease-standard), opacity var(--duration-fast)',
                     }}
                   />
 
@@ -68,13 +67,13 @@ export const BottomNav: React.FC = () => {
                     aria-hidden="true"
                     className="flex h-7 w-7 items-center justify-center rounded-md"
                     style={{
-                      backgroundColor: isActive ? 'oklch(0.960 0.030 272 / 0.12)' : 'transparent',
+                      backgroundColor: isActive ? 'var(--color-primary-subtle)' : 'transparent',
                       transition: `background-color var(--duration-fast) var(--ease-standard)`,
                     }}
                   >
                     <Icon
                       className="h-[18px] w-[18px]"
-                      strokeWidth={isActive ? 2.25 : 1.75}
+                      strokeWidth={1.5}
                       aria-hidden="true"
                     />
                   </span>
@@ -82,7 +81,7 @@ export const BottomNav: React.FC = () => {
                   {/* Label */}
                   <span
                     className={[
-                      'text-[11px] leading-none',
+                      'text-xs leading-none',
                       isActive ? 'font-semibold' : 'font-medium',
                     ].join(' ')}
                   >

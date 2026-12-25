@@ -1,9 +1,10 @@
+import type { z } from 'zod';
 import React from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { briefFieldFormSchema, type BriefFieldFormValues } from '../schemas/briefSchemas';
+import { briefFieldFormSchema, type BriefFieldFormValues } from '../schemas/brief.schema';
 import type { BriefField } from '../types';
-import { X, Sparkles } from 'lucide-react';
+import { X, ListPlus } from 'lucide-react';
 
 interface BriefFieldFormModalProps {
   isOpen: boolean;
@@ -27,7 +28,7 @@ export const BriefFieldFormModal: React.FC<BriefFieldFormModalProps> = ({
     handleSubmit,
     formState: { errors },
     reset,
-  } = useForm<BriefFieldFormValues>({
+  } = useForm<z.input<typeof briefFieldFormSchema>, unknown, BriefFieldFormValues>({
     resolver: zodResolver(briefFieldFormSchema),
     defaultValues: {
       field_type: fieldToEdit?.field_type || 'short_text',
@@ -63,7 +64,7 @@ export const BriefFieldFormModal: React.FC<BriefFieldFormModalProps> = ({
         <div className="flex items-center justify-between border-b border-border pb-3">
           <div className="flex items-center gap-2.5">
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary-subtle text-primary-text border border-primary-border">
-              <Sparkles className="h-4 w-4" strokeWidth={1.75} />
+              <ListPlus className="h-4 w-4" strokeWidth={1.75} />
             </div>
             <div>
               <h2 className="text-base font-semibold text-text-primary">
@@ -87,7 +88,7 @@ export const BriefFieldFormModal: React.FC<BriefFieldFormModalProps> = ({
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1.5">
+              <label className="block text-xs font-semibold text-text-muted mb-1.5">
                 Question Type <span className="text-status-danger-text">*</span>
               </label>
               <select
@@ -108,7 +109,7 @@ export const BriefFieldFormModal: React.FC<BriefFieldFormModalProps> = ({
             </div>
 
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1.5">
+              <label className="block text-xs font-semibold text-text-muted mb-1.5">
                 Client Visibility <span className="text-status-danger-text">*</span>
               </label>
               <select
@@ -125,7 +126,7 @@ export const BriefFieldFormModal: React.FC<BriefFieldFormModalProps> = ({
           </div>
 
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1.5">
+            <label className="block text-xs font-semibold text-text-muted mb-1.5">
               Question / Field Label <span className="text-status-danger-text">*</span>
             </label>
             <input
@@ -141,7 +142,7 @@ export const BriefFieldFormModal: React.FC<BriefFieldFormModalProps> = ({
           </div>
 
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1.5">
+            <label className="block text-xs font-semibold text-text-muted mb-1.5">
               Instructions or Helper Note
             </label>
             <input
@@ -154,7 +155,7 @@ export const BriefFieldFormModal: React.FC<BriefFieldFormModalProps> = ({
           </div>
 
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1.5">
+            <label className="block text-xs font-semibold text-text-muted mb-1.5">
               Current / Initial Value
             </label>
             <input

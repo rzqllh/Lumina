@@ -1,8 +1,9 @@
+import type { z } from 'zod';
 import React, { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { AlertTriangle, X } from 'lucide-react';
-import { forceCloseFormSchema, type ForceCloseFormValues } from '../schemas/financeSchemas';
+import { forceCloseFormSchema, type ForceCloseFormValues } from '../schemas/finance.schema';
 
 interface ForceCloseModalProps {
   isOpen: boolean;
@@ -22,7 +23,7 @@ export const ForceCloseModal: React.FC<ForceCloseModalProps> = ({
     handleSubmit,
     reset,
     formState: { errors },
-  } = useForm<ForceCloseFormValues>({
+  } = useForm<z.input<typeof forceCloseFormSchema>, unknown, ForceCloseFormValues>({
     resolver: zodResolver(forceCloseFormSchema),
     defaultValues: {
       reason: '',
@@ -91,7 +92,7 @@ export const ForceCloseModal: React.FC<ForceCloseModalProps> = ({
           <div>
             <label
               htmlFor="force-close-reason"
-              className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1.5"
+              className="block text-xs font-semibold text-text-muted mb-1.5"
             >
               Permanent Written Reason <span className="text-status-danger-text">*</span>
             </label>

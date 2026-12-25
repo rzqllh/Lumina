@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router';
 import { Package as PackageIcon, Copy, Edit2, Layers } from 'lucide-react';
 import { formatIDR } from '@/lib/money';
 import { StatusBadge } from '@/components/ui/status-badge';
-import type { PackageWithItems } from '../types/catalogTypes';
+import type { PackageWithItems } from '../types/catalog-types';
 
 interface PackageCardProps {
   pkg: PackageWithItems;
@@ -21,7 +21,7 @@ export const PackageCard: React.FC<PackageCardProps> = ({
   return (
     <div
       data-testid={`package-card-${pkg.id}`}
-      className="flex flex-col justify-between rounded-xl border border-border bg-surface p-5 shadow-subtle transition-all hover:border-border-interactive hover:bg-surface-muted/30"
+      className="flex flex-col justify-between rounded-xl border border-border bg-surface p-5 shadow-subtle transition-[background-color,color,border-color,opacity,transform] hover:border-border-interactive hover:bg-surface-muted/30"
     >
       <div>
         {/* Header: Title and Status */}
@@ -65,7 +65,7 @@ export const PackageCard: React.FC<PackageCardProps> = ({
             </div>
           ))}
           {pkg.package_items.length > 3 && (
-            <div className="text-[10px] font-medium text-text-muted pt-1 border-t border-border-subtle tabular-nums">
+            <div className="text-xs font-medium text-text-muted pt-1 border-t border-border-subtle tabular-nums">
               +{pkg.package_items.length - 3} more items...
             </div>
           )}
@@ -75,7 +75,7 @@ export const PackageCard: React.FC<PackageCardProps> = ({
       {/* Footer: Total and Actions */}
       <div className="mt-4 flex items-center justify-between border-t border-border-subtle pt-3">
         <div className="flex flex-col">
-          <span className="text-[10px] uppercase font-semibold text-text-muted">Preset Total</span>
+          <span className="text-xs font-medium text-text-muted">Preset Total</span>
           <span className="text-sm font-semibold tabular-nums text-primary-text">
             {formatIDR(pkg.calculated_total)}
           </span>

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { useWorkspaceBriefTemplates } from '../hooks/useBriefs';
-import { X, Layers, Check, Sparkles } from 'lucide-react';
+import { useWorkspaceBriefTemplates } from '../hooks/use-briefs';
+import { X, Layers, Check, ClipboardList } from 'lucide-react';
 
 interface ApplyBriefTemplateModalProps {
   isOpen: boolean;
@@ -55,7 +55,7 @@ export const ApplyBriefTemplateModal: React.FC<ApplyBriefTemplateModalProps> = (
             <div className="py-8 text-center text-xs text-text-muted">Loading templates...</div>
           ) : templates.length === 0 ? (
             <div className="rounded-xl border border-dashed border-border py-8 text-center">
-              <Sparkles className="mx-auto h-6 w-6 text-text-muted mb-2" strokeWidth={1.75} />
+              <ClipboardList className="mx-auto h-6 w-6 text-text-muted mb-2" strokeWidth={1.75} />
               <p className="text-xs font-semibold text-text-primary">No brief templates found</p>
               <p className="text-xs text-text-muted mt-1">
                 Save this project's brief as a template to reuse it later!
@@ -73,7 +73,7 @@ export const ApplyBriefTemplateModal: React.FC<ApplyBriefTemplateModalProps> = (
                   key={tmpl.id}
                   data-testid={`brief-template-option-${tmpl.id}`}
                   onClick={() => setSelectedTemplateId(tmpl.id)}
-                  className={`flex items-start justify-between gap-3 rounded-lg border p-3.5 cursor-pointer transition-all ${
+                  className={`flex items-start justify-between gap-3 rounded-lg border p-3.5 cursor-pointer transition-[background-color,color,border-color,opacity,transform] ${
                     isSelected
                       ? 'border-primary-border bg-primary-subtle ring-1 ring-primary/30 shadow-2xs'
                       : 'border-border bg-surface hover:bg-surface-muted'
@@ -82,7 +82,7 @@ export const ApplyBriefTemplateModal: React.FC<ApplyBriefTemplateModalProps> = (
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
                       <span className="text-xs font-semibold text-text-primary">{tmpl.name}</span>
-                      <span className="rounded-md bg-surface-muted border border-border-subtle px-1.5 py-0.5 text-[10px] font-semibold text-text-secondary tabular-nums">
+                      <span className="rounded-md bg-surface-muted border border-border-subtle px-1.5 py-0.5 text-xs font-semibold text-text-secondary tabular-nums">
                         {sectionsCount} sections • {fieldsCount} questions
                       </span>
                     </div>

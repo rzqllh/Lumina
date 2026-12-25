@@ -18,7 +18,7 @@ export const RevisionHistoryList: React.FC<RevisionHistoryListProps> = ({
 
   return (
     <div className="mt-3 space-y-2 border-t border-border-subtle pt-3">
-      <h5 className="text-xs font-semibold uppercase tracking-wider text-text-muted">
+      <h5 className="text-xs font-semibold text-text-muted">
         Revision History ({revisions.length})
       </h5>
 

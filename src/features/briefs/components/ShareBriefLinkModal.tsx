@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useGenerateBriefShareLink } from '../hooks/useBriefMutations';
+import { useGenerateBriefShareLink } from '../hooks/use-brief-mutations';
 import { X, Share2, Copy, Check, ExternalLink, ShieldCheck } from 'lucide-react';
 
 interface ShareBriefLinkModalProps {
@@ -104,7 +104,7 @@ export const ShareBriefLinkModal: React.FC<ShareBriefLinkModalProps> = ({
             </div>
           ) : (
             <div className="space-y-2">
-              <label className="block text-xs font-semibold uppercase tracking-wider text-text-muted">
+              <label className="block text-xs font-semibold text-text-muted">
                 Shareable Link
               </label>
               <div className="flex items-center gap-2">

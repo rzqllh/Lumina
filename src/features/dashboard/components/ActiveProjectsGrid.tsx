@@ -30,18 +30,18 @@ export const ActiveProjectsGrid: React.FC<ActiveProjectsGridProps> = ({
   }
 
   return (
-    <div data-testid="active-projects-panel" className="surface-level-2 p-5">
+    <div data-testid="active-projects-panel" className="surface-level-2 p-4 sm:p-6">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg border bg-primary-subtle text-primary-text border-primary-border">
-            <Briefcase className="h-4 w-4" strokeWidth={1.75} />
+          <div className="flex h-8 w-8 items-center justify-center text-text-secondary">
+            <Briefcase className="h-4 w-4" strokeWidth={1.5} />
           </div>
           <div>
-            <h2 className="text-sm font-semibold text-text-primary tracking-tight">
+            <h2 className="text-base font-semibold text-text-primary">
               Active Projects
             </h2>
-            <p className="text-xs text-text-secondary">{projects.length} in pipeline</p>
+            <p className="text-xs text-text-secondary">{projects.length} active</p>
           </div>
         </div>
 
@@ -49,7 +49,7 @@ export const ActiveProjectsGrid: React.FC<ActiveProjectsGridProps> = ({
           type="button"
           data-testid="view-all-projects-btn"
           onClick={() => navigate('/projects')}
-          className="text-xs font-semibold text-primary-text cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-md px-2 py-1"
+          className="text-sm font-medium text-primary-text cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-md px-2 py-1"
           style={{ transition: `color var(--duration-fast) var(--ease-standard)` }}
         >
           View all →
@@ -62,7 +62,7 @@ export const ActiveProjectsGrid: React.FC<ActiveProjectsGridProps> = ({
           <EmptyState
             icon={Briefcase}
             title="No active projects"
-            description="Create a project to start tracking production milestones."
+            description="Create a project to track its milestones."
             variant="section"
             testId="active-projects-empty-state"
             action={
@@ -70,13 +70,13 @@ export const ActiveProjectsGrid: React.FC<ActiveProjectsGridProps> = ({
                 type="button"
                 data-testid="empty-create-project-btn"
                 onClick={() => navigate('/projects/new')}
-                className="inline-flex items-center gap-1.5 rounded-md border border-transparent bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-md border border-transparent bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground cursor-pointer"
                 style={{
                   transition: `background-color var(--duration-fast)`,
                   borderRadius: 'var(--radius-md)',
                 }}
               >
-                <Plus className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
+                <Plus className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
                 Create Project
               </button>
             }
@@ -88,7 +88,7 @@ export const ActiveProjectsGrid: React.FC<ActiveProjectsGridProps> = ({
       {projects.length > 0 && (
         <div
           data-testid="active-projects-list"
-          className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5"
+          className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3"
         >
           {projects.slice(0, 6).map((p) => (
             <div
@@ -103,7 +103,7 @@ export const ActiveProjectsGrid: React.FC<ActiveProjectsGridProps> = ({
                   navigate(`/projects/${p.id}`);
                 }
               }}
-              className="group flex flex-col justify-between rounded-lg border border-border-subtle bg-surface-muted/30 p-3 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring space-y-2"
+              className="group flex flex-col justify-between rounded-lg border border-border-subtle bg-surface p-3 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring space-y-2"
               style={{
                 transition: `border-color var(--duration-fast), background-color var(--duration-fast)`,
               }}
@@ -113,31 +113,31 @@ export const ActiveProjectsGrid: React.FC<ActiveProjectsGridProps> = ({
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.borderColor = 'var(--color-border-subtle)';
-                e.currentTarget.style.backgroundColor = 'oklch(0.945 0.008 280 / 0.3)';
+                e.currentTarget.style.backgroundColor = 'var(--color-surface)';
               }}
             >
-              <div className="space-y-1.5">
+              <div className="space-y-2">
                 <div className="flex items-center justify-between gap-2">
                   <ProjectStatusBadge status={p.status} />
                   {p.project_number && (
-                    <span className="text-[11px] font-mono font-medium text-text-muted tabular-nums">
+                    <span className="text-xs font-mono font-medium text-text-muted tabular-nums">
                       {p.project_number}
                     </span>
                   )}
                 </div>
 
-                <h3 className="text-xs font-semibold text-text-primary truncate">{p.title}</h3>
+                <h3 className="text-sm font-medium text-text-primary break-words">{p.title}</h3>
 
-                <div className="flex items-center gap-1.5 text-xs text-text-secondary">
-                  <User className="h-3 w-3 text-text-muted shrink-0" strokeWidth={1.75} />
+                <div className="flex items-center gap-2 text-xs text-text-secondary">
+                  <User className="h-3 w-3 text-text-muted shrink-0" strokeWidth={1.5} />
                   <span className="truncate">{p.client?.display_name || 'Unassigned'}</span>
                 </div>
               </div>
 
               <div className="flex items-center justify-end pt-1 border-t border-border-subtle">
                 <ArrowRight
-                  className="h-3.5 w-3.5 text-text-muted"
-                  strokeWidth={1.75}
+                  className="h-4 w-4 text-text-muted"
+                  strokeWidth={1.5}
                   aria-hidden="true"
                   style={{ transition: `color var(--duration-fast)` }}
                 />

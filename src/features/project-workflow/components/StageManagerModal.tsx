@@ -162,7 +162,7 @@ export const StageManagerModal: React.FC<StageManagerModalProps> = ({
                   className="flex items-center justify-between gap-2 p-3 bg-surface border border-border rounded-lg"
                 >
                   <div className="flex items-center gap-2 flex-1 min-w-0">
-                    <span className="w-5 h-5 rounded bg-surface-muted text-[11px] font-mono flex items-center justify-center text-text-secondary shrink-0 tabular-nums">
+                    <span className="w-5 h-5 rounded bg-surface-muted text-xs font-mono flex items-center justify-center text-text-secondary shrink-0 tabular-nums">
                       {idx + 1}
                     </span>
 
@@ -200,7 +200,7 @@ export const StageManagerModal: React.FC<StageManagerModalProps> = ({
                         <span className="text-xs font-semibold text-text-primary truncate">
                           {stage.label}
                         </span>
-                        <span className="text-[10px] font-mono text-text-muted">
+                        <span className="text-xs font-mono text-text-muted">
                           ({stage.status})
                         </span>
                       </div>

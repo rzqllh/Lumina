@@ -124,7 +124,7 @@ export function PackagePickerModal({ onApply, onClose, isApplying }: PackagePick
                         <span className="block text-xs font-semibold tabular-nums text-text-primary">
                           {formatIDR(catalogTotal)}
                         </span>
-                        <span className="block text-[10px] text-text-muted mt-0.5">
+                        <span className="block text-xs text-text-muted mt-0.5">
                           catalog total
                         </span>
                       </div>
@@ -138,7 +138,7 @@ export function PackagePickerModal({ onApply, onClose, isApplying }: PackagePick
           {/* Item preview for selected package */}
           {selectedPackage && (selectedPackage.package_items?.length ?? 0) > 0 && (
             <div className="border-t border-border-subtle px-4 pb-4 pt-3">
-              <p className="text-xs font-semibold uppercase tracking-wider text-text-muted mb-2">
+              <p className="text-xs font-semibold text-text-muted mb-2">
                 Items in this package
               </p>
               <div className="space-y-1.5">

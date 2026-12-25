@@ -1,17 +1,17 @@
 import React, { useState } from 'react';
 import { Calendar, Plus, Clock, AlertCircle } from 'lucide-react';
-import { useProjectSessions } from '../hooks/useSessions';
+import { useProjectSessions } from '../hooks/use-sessions';
 import {
   useCreateSession,
   useUpdateSession,
   useUpdateSessionStatus,
   useDeleteSession,
-} from '../hooks/useSessionMutations';
+} from '../hooks/use-session-mutations';
 import { SessionCard } from './SessionCard';
 import { SessionFormModal } from './SessionFormModal';
 import { EmptyState } from '@/components/ui/empty-state';
 import type { Session, SessionStatus } from '../types';
-import type { SessionFormValues } from '../schemas/sessionSchemas';
+import type { SessionFormValues } from '../schemas/session.schema';
 
 interface ProjectSessionsSectionProps {
   workspaceId: string;

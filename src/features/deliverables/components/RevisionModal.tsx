@@ -1,8 +1,9 @@
+import type { z } from 'zod';
 import React, { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { X, RefreshCw } from 'lucide-react';
-import { revisionFormSchema, type RevisionFormValues } from '../schemas/revisionSchemas';
+import { revisionFormSchema, type RevisionFormValues } from '../schemas/revision.schema';
 import type { Deliverable } from '../types';
 
 interface RevisionModalProps {
@@ -27,7 +28,7 @@ export const RevisionModal: React.FC<RevisionModalProps> = ({
     handleSubmit,
     reset,
     formState: { errors },
-  } = useForm<RevisionFormValues>({
+  } = useForm<z.input<typeof revisionFormSchema>, unknown, RevisionFormValues>({
     resolver: zodResolver(revisionFormSchema),
     defaultValues: {
       feedback: '',
@@ -93,7 +94,7 @@ export const RevisionModal: React.FC<RevisionModalProps> = ({
           <div>
             <label
               htmlFor="revision-feedback"
-              className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1.5"
+              className="block text-xs font-semibold text-text-muted mb-1.5"
             >
               Client Feedback / Change Requests <span className="text-status-danger-text">*</span>
             </label>
@@ -115,7 +116,7 @@ export const RevisionModal: React.FC<RevisionModalProps> = ({
           <div>
             <label
               htmlFor="revision-due-date"
-              className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1.5"
+              className="block text-xs font-semibold text-text-muted mb-1.5"
             >
               Revised Due Date
             </label>
@@ -136,7 +137,7 @@ export const RevisionModal: React.FC<RevisionModalProps> = ({
           <div>
             <label
               htmlFor="revision-notes"
-              className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1.5"
+              className="block text-xs font-semibold text-text-muted mb-1.5"
             >
               Internal Notes (Optional)
             </label>

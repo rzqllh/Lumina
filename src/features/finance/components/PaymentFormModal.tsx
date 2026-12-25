@@ -1,8 +1,9 @@
+import type { z } from 'zod';
 import React, { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { X, CreditCard } from 'lucide-react';
-import { paymentFormSchema, type PaymentFormValues } from '../schemas/financeSchemas';
+import { paymentFormSchema, type PaymentFormValues } from '../schemas/finance.schema';
 import type { Payment, PaymentType } from '../types';
 
 interface PaymentFormModalProps {
@@ -30,7 +31,7 @@ export const PaymentFormModal: React.FC<PaymentFormModalProps> = ({
     reset,
     watch,
     formState: { errors },
-  } = useForm<PaymentFormValues>({
+  } = useForm<z.input<typeof paymentFormSchema>, unknown, PaymentFormValues>({
     resolver: zodResolver(paymentFormSchema),
     defaultValues: {
       type: initialData?.type || 'installment',
@@ -138,7 +139,7 @@ export const PaymentFormModal: React.FC<PaymentFormModalProps> = ({
             <div>
               <label
                 htmlFor="payment-type"
-                className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1.5"
+                className="block text-xs font-semibold text-text-muted mb-1.5"
               >
                 Payment Type
               </label>
@@ -158,7 +159,7 @@ export const PaymentFormModal: React.FC<PaymentFormModalProps> = ({
             <div>
               <label
                 htmlFor="payment-label"
-                className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1.5"
+                className="block text-xs font-semibold text-text-muted mb-1.5"
               >
                 Label / Milestone
               </label>
@@ -177,7 +178,7 @@ export const PaymentFormModal: React.FC<PaymentFormModalProps> = ({
             <div>
               <label
                 htmlFor="payment-amount"
-                className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1.5"
+                className="block text-xs font-semibold text-text-muted mb-1.5"
               >
                 Amount ({currency}) <span className="text-status-danger-text">*</span>
               </label>
@@ -197,7 +198,7 @@ export const PaymentFormModal: React.FC<PaymentFormModalProps> = ({
             <div>
               <label
                 htmlFor="payment-due-date"
-                className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1.5"
+                className="block text-xs font-semibold text-text-muted mb-1.5"
               >
                 Due Date <span className="text-status-danger-text">*</span>
               </label>
@@ -218,7 +219,7 @@ export const PaymentFormModal: React.FC<PaymentFormModalProps> = ({
             <div>
               <label
                 htmlFor="payment-status"
-                className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1.5"
+                className="block text-xs font-semibold text-text-muted mb-1.5"
               >
                 Payment Status
               </label>
@@ -236,7 +237,7 @@ export const PaymentFormModal: React.FC<PaymentFormModalProps> = ({
               <div>
                 <label
                   htmlFor="payment-paid-date"
-                  className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1.5"
+                  className="block text-xs font-semibold text-text-muted mb-1.5"
                 >
                   Paid Date
                 </label>
@@ -254,7 +255,7 @@ export const PaymentFormModal: React.FC<PaymentFormModalProps> = ({
           <div>
             <label
               htmlFor="payment-method"
-              className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1.5"
+              className="block text-xs font-semibold text-text-muted mb-1.5"
             >
               Payment Method (Optional)
             </label>
@@ -271,7 +272,7 @@ export const PaymentFormModal: React.FC<PaymentFormModalProps> = ({
           <div>
             <label
               htmlFor="payment-notes"
-              className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1.5"
+              className="block text-xs font-semibold text-text-muted mb-1.5"
             >
               Notes
             </label>

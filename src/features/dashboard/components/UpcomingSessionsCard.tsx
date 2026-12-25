@@ -43,19 +43,19 @@ export const UpcomingSessionsCard: React.FC<UpcomingSessionsCardProps> = ({
   }
 
   return (
-    <div data-testid="upcoming-sessions-panel" className="surface-level-2 p-5">
+    <div data-testid="upcoming-sessions-panel" className="surface-level-2 p-4 sm:p-6">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg border bg-status-info-subtle text-status-info-text border-status-info-border">
-            <Camera className="h-4 w-4" strokeWidth={1.75} />
+          <div className="flex h-8 w-8 items-center justify-center text-text-secondary">
+            <Camera className="h-4 w-4" strokeWidth={1.5} />
           </div>
           <div>
-            <h2 className="text-sm font-semibold text-text-primary tracking-tight">
+            <h2 className="text-base font-semibold text-text-primary">
               Upcoming Shoots
             </h2>
             <p className="text-xs text-text-secondary">
-              {sessions.length > 0 ? `${sessions.length} on horizon` : 'No scheduled sessions'}
+              {sessions.length > 0 ? `${sessions.length} scheduled` : 'No scheduled sessions'}
             </p>
           </div>
         </div>
@@ -64,7 +64,7 @@ export const UpcomingSessionsCard: React.FC<UpcomingSessionsCardProps> = ({
           type="button"
           data-testid="view-calendar-btn"
           onClick={() => navigate('/calendar')}
-          className="text-xs font-semibold text-primary-text cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-md px-2 py-1"
+          className="text-sm font-medium text-primary-text cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-md px-2 py-1"
           style={{ transition: `color var(--duration-fast)` }}
         >
           Calendar →
@@ -102,7 +102,7 @@ export const UpcomingSessionsCard: React.FC<UpcomingSessionsCardProps> = ({
                     navigate(`/projects/${s.project_id}`);
                   }
                 }}
-                className="group flex items-center justify-between gap-3 py-3 -mx-2 px-2.5 rounded-lg cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="group flex items-center justify-between gap-3 py-3 -mx-2 px-2 rounded-lg cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 style={{ transition: `background-color var(--duration-fast) var(--ease-standard)` }}
                 onMouseEnter={(e) =>
                   (e.currentTarget.style.backgroundColor = 'var(--color-surface-muted)')
@@ -111,38 +111,38 @@ export const UpcomingSessionsCard: React.FC<UpcomingSessionsCardProps> = ({
               >
                 <div className="flex items-start gap-3 min-w-0 flex-1">
                   {/* Mini date tile */}
-                  <div className="flex flex-col items-center justify-center h-10 w-10 shrink-0 rounded-lg border border-border-subtle bg-surface-muted text-center">
-                    <span className="text-[9px] font-bold text-primary-text uppercase leading-tight">
+                  <div className="flex flex-col items-center justify-center h-12 w-12 shrink-0 rounded-md border border-border-subtle bg-surface text-center">
+                    <span className="text-xs font-medium text-text-secondary leading-tight">
                       {month || weekday}
                     </span>
-                    <span className="text-sm font-bold text-text-primary tabular-nums leading-tight">
+                    <span className="text-lg font-semibold text-text-primary tabular-nums leading-tight">
                       {day}
                     </span>
                   </div>
 
                   <div className="min-w-0 flex-1 space-y-0.5">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-xs font-semibold text-text-primary truncate">
+                      <span className="text-sm font-medium text-text-primary break-words">
                         {s.title}
                       </span>
                       <SessionTypeBadge type={s.type} customLabel={s.custom_type_label} />
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-xs text-text-secondary">
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-text-secondary">
                       {s.project?.title && (
-                        <span className="truncate max-w-[130px] font-medium text-text-primary">
+                        <span className="break-words min-w-0 font-medium text-text-primary">
                           {s.project.title}
                         </span>
                       )}
                       {s.start_time && (
                         <span className="inline-flex items-center gap-1 font-semibold text-primary-text">
-                          <Clock className="h-3 w-3" strokeWidth={1.75} />
+                          <Clock className="h-3 w-3" strokeWidth={1.5} />
                           {s.start_time.slice(0, 5)}
                         </span>
                       )}
                       {s.location && (
-                        <span className="inline-flex items-center gap-1 text-text-secondary truncate max-w-[120px]">
-                          <MapPin className="h-3 w-3 text-text-muted shrink-0" strokeWidth={1.75} />
+                        <span className="inline-flex items-center gap-1 text-text-secondary break-words min-w-0">
+                          <MapPin className="h-3 w-3 text-text-muted shrink-0" strokeWidth={1.5} />
                           {s.location}
                         </span>
                       )}
@@ -151,8 +151,8 @@ export const UpcomingSessionsCard: React.FC<UpcomingSessionsCardProps> = ({
                 </div>
 
                 <ArrowRight
-                  className="h-3.5 w-3.5 text-text-muted shrink-0"
-                  strokeWidth={1.75}
+                  className="h-4 w-4 text-text-muted shrink-0"
+                  strokeWidth={1.5}
                   aria-hidden="true"
                 />
               </div>

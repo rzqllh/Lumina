@@ -1,7 +1,8 @@
+import type { z } from 'zod';
 import React from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { briefSectionFormSchema, type BriefSectionFormValues } from '../schemas/briefSchemas';
+import { briefSectionFormSchema, type BriefSectionFormValues } from '../schemas/brief.schema';
 import type { BriefSection } from '../types';
 import { X, FolderPlus } from 'lucide-react';
 
@@ -25,7 +26,7 @@ export const BriefSectionFormModal: React.FC<BriefSectionFormModalProps> = ({
     handleSubmit,
     formState: { errors },
     reset,
-  } = useForm<BriefSectionFormValues>({
+  } = useForm<z.input<typeof briefSectionFormSchema>, unknown, BriefSectionFormValues>({
     resolver: zodResolver(briefSectionFormSchema),
     defaultValues: {
       label: sectionToEdit?.label || '',
@@ -76,7 +77,7 @@ export const BriefSectionFormModal: React.FC<BriefSectionFormModalProps> = ({
 
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1.5">
+            <label className="block text-xs font-semibold text-text-muted mb-1.5">
               Section Title <span className="text-status-danger-text">*</span>
             </label>
             <input
@@ -92,7 +93,7 @@ export const BriefSectionFormModal: React.FC<BriefSectionFormModalProps> = ({
           </div>
 
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1.5">
+            <label className="block text-xs font-semibold text-text-muted mb-1.5">
               Section Instructions (Optional)
             </label>
             <textarea

@@ -1,0 +1,319 @@
+@import 'tailwindcss';
+
+/* ─────────────────────────────────────────────────────────────────────────
+   LUMINA CANONICAL DESIGN TOKENS — Phase 1 Light-Only
+   Source of truth: LUMINA_UI_REDESIGN_TRACKER.md §2.1–2.6
+   G-009: OKLCH color primitives + semantic color tokens
+   G-010: Typography, numerics, spacing tokens
+   G-011: Radii, elevation/shadows, motion, icon contract
+   ─────────────────────────────────────────────────────────────────────── */
+
+/* ── G-009: Canonical Color Tokens ──────────────────────────────────────
+   All colors in OKLCH for perceptual uniformity and WCAG 2.2 AA compliance.
+   Phase 1: light-only. No dark: overrides. No speculative dark values.
+   ─────────────────────────────────────────────────────────────────────── */
+@layer base {
+  :root {
+    /* A. Neutral & Canvas (Near-neutral graphite with a slight cool tint, Hue 280) */
+    --color-canvas-bg: oklch(0.974 0.004 280); /* app canvas */
+    --color-surface: oklch(0.997 0.001 280); /* cards, panels */
+    --color-surface-muted: oklch(0.951 0.004 280); /* inset, disabled */
+    --color-surface-elevated: oklch(1 0 0); /* popovers, sheets */
+    --color-text-primary: oklch(0.2 0.009 280); /* headings */
+    --color-text-secondary: oklch(0.42 0.008 280); /* labels */
+    --color-text-muted: oklch(0.49 0.008 280); /* helper */
+    --color-border-subtle: oklch(0.925 0.004 280); /* dividers */
+    --color-border-default: oklch(0.89 0.005 280); /* card borders */
+    --color-border-interactive: oklch(0.64 0.009 280); /* interactive boundaries */
+
+    /* B. Brand Primary — Lumina Violet (Hue 272) */
+    --color-primary: oklch(0.52 0.2 272); /* CTA, active nav */
+    --color-primary-hover: oklch(0.46 0.2 272); /* hover/press */
+    --color-primary-foreground: oklch(0.997 0.001 280); /* on primary solid */
+    --color-primary-subtle: oklch(0.973 0.018 272); /* selected row tint */
+    --color-primary-border: oklch(0.91 0.035 272); /* focus container */
+    --color-primary-text: oklch(0.48 0.2 272); /* link on light */
+    --color-ring: oklch(0.52 0.2 272); /* focus ring */
+
+    /* C. Status Semantics — Danger / Overdue */
+    --color-status-danger: oklch(0.52 0.2 25);
+    --color-status-danger-text: oklch(0.48 0.21 25);
+    --color-status-danger-subtle: oklch(0.96 0.03 25);
+    --color-status-danger-border: oklch(0.88 0.06 25);
+
+    /* C. Status Semantics — Warning / Attention */
+    --color-status-warning: oklch(0.62 0.16 75);
+    --color-status-warning-text: oklch(0.46 0.15 75);
+    --color-status-warning-subtle: oklch(0.96 0.04 75);
+    --color-status-warning-border: oklch(0.87 0.07 75);
+
+    /* C. Status Semantics — Success / Approved */
+    --color-status-success: oklch(0.54 0.16 148);
+    --color-status-success-text: oklch(0.42 0.14 148);
+    --color-status-success-subtle: oklch(0.96 0.03 148);
+    --color-status-success-border: oklch(0.88 0.05 148);
+
+    /* C. Status Semantics — Info / Scheduled */
+    --color-status-info: oklch(0.55 0.14 240);
+    --color-status-info-text: oklch(0.44 0.13 240);
+    --color-status-info-subtle: oklch(0.96 0.025 240);
+    --color-status-info-border: oklch(0.88 0.04 240);
+
+    /* ── G-010: Spacing Scale (4px/8px linear rhythm) ──────────────────── */
+    --space-0-5: 0.125rem; /* 2px  — hairline micro-gap */
+    --space-xs: 0.25rem; /* 4px  — badge pad, icon-label gap */
+    --space-sm: 0.5rem; /* 8px  — button internal, compact card */
+    --space-md: 0.75rem; /* 12px — list row, card internal, input */
+    --space-lg: 1rem; /* 16px — standard card, mobile gutter */
+    --space-xl: 1.5rem; /* 24px — section gap desktop, tablet gutter */
+    --space-2xl: 2rem; /* 32px — major group separation */
+    --space-3xl: 3rem; /* 48px — top-level breathing room */
+
+    /* ── G-011: Radii Scale ─────────────────────────────────────────────── */
+    --radius-xs: 0.25rem; /* 4px  — micro tags, dots */
+    --radius-sm: 0.375rem; /* 6px  — badges, chips */
+    --radius-md: 0.5rem; /* 8px  — buttons, inputs, segmented control */
+    --radius-lg: 0.625rem; /* 10px — list rows, sub-cards */
+    --radius-xl: 0.75rem; /* 12px — primary modules, cards, dialogs */
+    --radius-2xl: 1rem; /* 16px — floating nav, popover sheets */
+    --radius-full: 9999px; /* avatars, pill indicators, circular buttons */
+
+    /* ── G-011: Quiet neutral shadows ──── */
+    --shadow-none: none;
+    --shadow-subtle: 0 1px 2px rgb(0 0 0 / 0.035);
+    --shadow-elevated: 0 4px 12px rgb(0 0 0 / 0.06);
+    --shadow-sheet: 0 12px 32px rgb(0 0 0 / 0.10);
+
+    /* ── G-011: Motion Tokens ───────────────────────────────────────────── */
+    --duration-instant: 80ms;
+    --duration-fast: 140ms;
+    --duration-normal: 200ms;
+    --duration-deliberate: 320ms;
+    --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-out: var(--ease-standard);
+
+    /* ── G-010: Control Heights (Apple HIG + operational density) ────────── */
+    --control-height-desktop: 2.5rem; /* 40px — standard button/input */
+    --control-height-mobile: 2.75rem; /* 44px — touch-safe mobile */
+    --control-height-compact: 2rem; /* 32px — filter pills, segmented */
+    --control-height-badge: 1.5rem; /* 24px — status badges */
+  }
+}
+
+/* ── Tailwind @theme: Expose canonical tokens as Tailwind utilities ──────
+   Wires OKLCH custom properties into Tailwind's color system so classes like
+   `bg-canvas`, `text-primary`, `border-border-subtle`, `bg-status-danger-subtle`
+   are available throughout all components.
+   ─────────────────────────────────────────────────────────────────────── */
+@theme {
+  /* Canvas & Surfaces */
+  --color-canvas: var(--color-canvas-bg);
+  --color-background: var(--color-canvas-bg);
+  --color-foreground: var(--color-text-primary);
+  --color-surface: var(--color-surface);
+  --color-surface-muted: var(--color-surface-muted);
+  --color-surface-elevated: var(--color-surface-elevated);
+
+  /* Text */
+  --color-text-primary: var(--color-text-primary);
+  --color-text-secondary: var(--color-text-secondary);
+  --color-text-muted: var(--color-text-muted);
+
+  /* Borders */
+  --color-border: var(--color-border-default);
+  --color-border-subtle: var(--color-border-subtle);
+  --color-border-interactive: var(--color-border-interactive);
+
+  /* Brand */
+  --color-primary: var(--color-primary);
+  --color-primary-hover: var(--color-primary-hover);
+  --color-primary-foreground: var(--color-primary-foreground);
+  --color-primary-subtle: var(--color-primary-subtle);
+  --color-primary-border: var(--color-primary-border);
+  --color-primary-text: var(--color-primary-text);
+  --color-ring: var(--color-ring);
+
+  /* Status — solid */
+  --color-status-danger: var(--color-status-danger);
+  --color-status-warning: var(--color-status-warning);
+  --color-status-success: var(--color-status-success);
+  --color-status-info: var(--color-status-info);
+
+  /* Status — text (WCAG AA) */
+  --color-status-danger-text: var(--color-status-danger-text);
+  --color-status-warning-text: var(--color-status-warning-text);
+  --color-status-success-text: var(--color-status-success-text);
+  --color-status-info-text: var(--color-status-info-text);
+
+  /* Status — subtle background */
+  --color-status-danger-subtle: var(--color-status-danger-subtle);
+  --color-status-warning-subtle: var(--color-status-warning-subtle);
+  --color-status-success-subtle: var(--color-status-success-subtle);
+  --color-status-info-subtle: var(--color-status-info-subtle);
+
+  /* Status — subtle border */
+  --color-status-danger-border: var(--color-status-danger-border);
+  --color-status-warning-border: var(--color-status-warning-border);
+  --color-status-success-border: var(--color-status-success-border);
+  --color-status-info-border: var(--color-status-info-border);
+
+  /* Radius scale */
+  --radius-xs: var(--radius-xs);
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+  --radius-2xl: var(--radius-2xl);
+  --radius-full: var(--radius-full);
+
+  /* Shadow scale */
+  --shadow-subtle: var(--shadow-subtle);
+  --shadow-elevated: var(--shadow-elevated);
+  --shadow-sheet: var(--shadow-sheet);
+
+  /* Motion */
+  --duration-instant: var(--duration-instant);
+  --duration-fast: var(--duration-fast);
+  --duration-normal: var(--duration-normal);
+  --duration-deliberate: var(--duration-deliberate);
+  --ease-standard: var(--ease-standard);
+  --ease-out: var(--ease-out);
+}
+
+/* ── G-010: Base Typography ─────────────────────────────────────────────
+   UI sans system font stack — no Google Fonts dependency, instant rendering.
+   Matches Apple HIG clarity and cross-platform OS legibility.
+   ─────────────────────────────────────────────────────────────────────── */
+body {
+  background-color: var(--color-canvas-bg);
+  color: var(--color-text-primary);
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Segoe UI', Roboto,
+    Helvetica, Arial, sans-serif;
+  font-size: 15px; /* text-base = 15px per tracker scale */
+  line-height: 1.5;
+  letter-spacing: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* ── G-010: Typography Scale Utility Classes ────────────────────────────
+   Applied via className. Exact values from tracker §2.2.
+   ─────────────────────────────────────────────────────────────────────── */
+.text-2xl {
+  font-size: 26px;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+@media (min-width: 768px) {
+  .text-2xl { font-size: 30px; }
+}
+.text-xl { font-size: 20px; line-height: 1.3; font-weight: 600; letter-spacing: 0; }
+.text-lg { font-size: 17px; line-height: 1.4; letter-spacing: 0; }
+.text-base { font-size: 15px; line-height: 1.5; letter-spacing: 0; }
+.text-sm { font-size: 14px; line-height: 1.45; letter-spacing: 0; }
+.text-xs { font-size: 12px; line-height: 1.4; letter-spacing: 0; }
+
+/* ── G-010: Tabular Numerals ─────────────────────────────────────────── */
+.tabular-nums {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Monospace (IDs, metadata) */
+.font-mono {
+  font-family: ui-monospace, 'SF Mono', 'Menlo', monospace;
+}
+
+/* ── G-011: Global Accessible Focus-Visible ─────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 2px;
+}
+
+/* ── G-011: Reduced Motion ──────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ── G-002: Surface Level Utility Classes ───────────────────────────────
+   Three semantic visual levels per tracker §3 G-002.
+   Level 1: operational focal (urgent)
+   Level 2: primary modules
+   Level 3: supporting information
+   ─────────────────────────────────────────────────────────────────────── */
+
+/* Level 1 — Operational Focal Module */
+.surface-level-1 {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-subtle);
+}
+
+/* Level 1 — Attention variant (has urgent items) */
+.surface-level-1-attention {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-default);
+  border-inline-start: 3px solid var(--color-status-danger);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-subtle);
+}
+
+/* Level 2 — Primary Module */
+.surface-level-2 {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-subtle);
+}
+
+/* Level 3 — Supporting / Inset */
+.surface-level-3 {
+  background-color: var(--color-surface-muted);
+  border-radius: var(--radius-lg);
+}
+
+/* ── Operational Row — shared pattern ───────────────────────────────── */
+.op-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-sm);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-standard);
+}
+.op-row:hover {
+  background-color: var(--color-surface-muted);
+}
+.op-row:focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 2px;
+}
+
+@keyframes lumina-menu-enter {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.lumina-menu-enter { animation: lumina-menu-enter var(--duration-normal) var(--ease-standard) both; }
+@media (prefers-reduced-motion: reduce) {
+  .lumina-menu-enter { animation: none !important; }
+}
+
+/* Form boundaries remain visible even when surrounding cards use soft hairlines. */
+:where(input:not([type="checkbox"]):not([type="radio"]), select, textarea).border-border {
+  border-color: var(--color-border-interactive);
+}

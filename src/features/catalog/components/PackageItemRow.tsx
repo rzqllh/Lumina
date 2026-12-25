@@ -2,14 +2,16 @@ import React from 'react';
 import type { UseFormRegister, UseFormWatch, UseFormSetValue } from 'react-hook-form';
 import { Trash2 } from 'lucide-react';
 import { formatIDR, parseMoneyInput } from '@/lib/money';
-import type { PackageFormValues } from '../schemas/catalogSchemas';
-import type { Service } from '../types/catalogTypes';
+import type { z } from 'zod';
+import type { packageFormSchema } from '../schemas/catalog.schema';
+type PackageFormInput = z.input<typeof packageFormSchema>;
+import type { Service } from '../types/catalog-types';
 
 interface PackageItemRowProps {
   index: number;
-  register: UseFormRegister<PackageFormValues>;
-  watch: UseFormWatch<PackageFormValues>;
-  setValue: UseFormSetValue<PackageFormValues>;
+  register: UseFormRegister<PackageFormInput>;
+  watch: UseFormWatch<PackageFormInput>;
+  setValue: UseFormSetValue<PackageFormInput>;
   onRemove: (index: number) => void;
   services: Service[];
   canRemove: boolean;
@@ -54,7 +56,7 @@ export const PackageItemRow: React.FC<PackageItemRowProps> = ({
         <div className="flex-1 max-w-xs">
           <label
             htmlFor={`items.${index}.service_id`}
-            className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1"
+            className="block text-xs font-semibold text-text-muted mb-1"
           >
             Catalog Service Template
           </label>
@@ -93,7 +95,7 @@ export const PackageItemRow: React.FC<PackageItemRowProps> = ({
         <div className="sm:col-span-6">
           <label
             htmlFor={`items.${index}.label`}
-            className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1"
+            className="block text-xs font-semibold text-text-muted mb-1"
           >
             Item Label <span className="text-status-danger-text">*</span>
           </label>
@@ -110,7 +112,7 @@ export const PackageItemRow: React.FC<PackageItemRowProps> = ({
         <div className="sm:col-span-2">
           <label
             htmlFor={`items.${index}.quantity`}
-            className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1"
+            className="block text-xs font-semibold text-text-muted mb-1"
           >
             Qty
           </label>
@@ -130,7 +132,7 @@ export const PackageItemRow: React.FC<PackageItemRowProps> = ({
           <div className="flex items-center justify-between mb-1">
             <label
               htmlFor={`items.${index}.unit_price`}
-              className="block text-xs font-semibold uppercase tracking-wider text-text-muted"
+              className="block text-xs font-semibold text-text-muted"
             >
               Unit Price (IDR)
             </label>

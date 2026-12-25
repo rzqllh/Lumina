@@ -1,4 +1,5 @@
 import React from 'react';
+import { SafeExternalLink } from '@/components/ui/safe-external-link';
 import type { FileReference } from '../types';
 import { ExternalLink, Trash2, Lock, Eye, FolderSymlink, HardDrive, Globe } from 'lucide-react';
 
@@ -40,7 +41,7 @@ export const FileReferenceCard: React.FC<FileReferenceCardProps> = ({
   return (
     <div
       data-testid={`file-reference-card-${file.id}`}
-      className="group flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-border bg-surface p-4 transition-all hover:border-border-subtle shadow-2xs"
+      className="group flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-border bg-surface p-4 transition-[background-color,color,border-color,opacity,transform] hover:border-border-subtle shadow-2xs"
     >
       <div className="flex items-start gap-3 min-w-0 flex-1">
         <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-surface-muted border border-border">
@@ -84,16 +85,14 @@ export const FileReferenceCard: React.FC<FileReferenceCardProps> = ({
       </div>
 
       <div className="flex items-center gap-2 shrink-0 self-end sm:self-center">
-        <a
+        <SafeExternalLink
           href={file.url_or_path}
-          target="_blank"
-          rel="noopener noreferrer"
           data-testid={`open-file-link-${file.id}`}
           className="flex items-center gap-1.5 rounded-lg border border-border bg-surface px-3 py-1.5 text-xs font-semibold text-primary-text hover:bg-primary-subtle transition-colors cursor-pointer shadow-subtle"
         >
           <ExternalLink className="h-3.5 w-3.5" strokeWidth={1.75} />
           <span>Open Link</span>
-        </a>
+        </SafeExternalLink>
 
         {!isForceClosed && (
           <button

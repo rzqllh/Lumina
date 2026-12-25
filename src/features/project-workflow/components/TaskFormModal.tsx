@@ -1,8 +1,9 @@
+import type { z } from 'zod';
 import React from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { X, Loader2, CheckSquare } from 'lucide-react';
-import { taskFormSchema, type TaskFormData } from '../schemas/workflowSchemas';
+import { taskFormSchema, type TaskFormData } from '../schemas/workflow.schema';
 import type { Task, ProjectWorkflowStage } from '../types';
 
 interface TaskFormModalProps {
@@ -31,7 +32,7 @@ export const TaskFormModal: React.FC<TaskFormModalProps> = ({
     handleSubmit,
     reset,
     formState: { errors },
-  } = useForm<TaskFormData>({
+  } = useForm<z.input<typeof taskFormSchema>, unknown, TaskFormData>({
     resolver: zodResolver(taskFormSchema),
     defaultValues: {
       title: initialData?.title || '',
@@ -117,7 +118,7 @@ export const TaskFormModal: React.FC<TaskFormModalProps> = ({
           <div>
             <label
               htmlFor="task-title"
-              className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1"
+              className="block text-xs font-semibold text-text-muted mb-1"
             >
               Task Title <span className="text-status-danger-text">*</span>
             </label>
@@ -138,7 +139,7 @@ export const TaskFormModal: React.FC<TaskFormModalProps> = ({
             <div>
               <label
                 htmlFor="task-stage"
-                className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1"
+                className="block text-xs font-semibold text-text-muted mb-1"
               >
                 Workflow Stage
               </label>
@@ -160,7 +161,7 @@ export const TaskFormModal: React.FC<TaskFormModalProps> = ({
             <div>
               <label
                 htmlFor="task-due-date"
-                className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1"
+                className="block text-xs font-semibold text-text-muted mb-1"
               >
                 Due Date
               </label>
@@ -180,7 +181,7 @@ export const TaskFormModal: React.FC<TaskFormModalProps> = ({
           <div>
             <label
               htmlFor="task-notes"
-              className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1"
+              className="block text-xs font-semibold text-text-muted mb-1"
             >
               Notes / Instructions{' '}
               <span className="text-text-muted font-normal lowercase">(optional)</span>

@@ -12,9 +12,11 @@ import type { Project } from '@/features/projects';
 
 interface ProjectClosureControlProps {
   project: Project;
+  workspaceRole?: string;
 }
 
-export const ProjectClosureControl: React.FC<ProjectClosureControlProps> = ({ project }) => {
+export const ProjectClosureControl: React.FC<ProjectClosureControlProps> = ({ project, workspaceRole }) => {
+  const canForceClose = workspaceRole === "owner";
   const { summary, isLoading: isSummaryLoading } = useProjectFinancialSummary(
     project.workspace_id,
     project.id
@@ -40,6 +42,7 @@ export const ProjectClosureControl: React.FC<ProjectClosureControlProps> = ({ pr
   };
 
   const handleForceCloseConfirm = async (reason: string) => {
+    if (!canForceClose) return;
     setErrorMsg(null);
     try {
       await forceCloseMutation.mutateAsync(reason);
@@ -113,14 +116,14 @@ export const ProjectClosureControl: React.FC<ProjectClosureControlProps> = ({ pr
               data-testid="normal-close-btn"
               disabled={!summary.canNormalClose || closeMutation.isPending || isSummaryLoading}
               onClick={handleNormalClose}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-status-success-text px-3.5 py-2 text-xs font-semibold text-white transition-all hover:bg-status-success-text/90 shadow-subtle disabled:cursor-not-allowed disabled:opacity-40"
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-status-success-text px-3.5 py-2 text-xs font-semibold text-white transition-[background-color,color,border-color,opacity,transform] hover:bg-status-success-text/90 shadow-subtle disabled:cursor-not-allowed disabled:opacity-40"
             >
               <CheckCircle2 className="h-3.5 w-3.5" strokeWidth={1.75} />
               <span>{closeMutation.isPending ? 'Closing...' : 'Close Project'}</span>
             </button>
 
             {/* Force Close Button */}
-            <button
+            {canForceClose && <button
               type="button"
               data-testid="open-force-close-modal-btn"
               onClick={() => setIsForceCloseModalOpen(true)}
@@ -128,7 +131,7 @@ export const ProjectClosureControl: React.FC<ProjectClosureControlProps> = ({ pr
             >
               <AlertTriangle className="h-3.5 w-3.5" strokeWidth={1.75} />
               <span>Force-Close Override</span>
-            </button>
+            </button>}
           </div>
         </div>
       )}
@@ -144,7 +147,7 @@ export const ProjectClosureControl: React.FC<ProjectClosureControlProps> = ({ pr
               <CheckCircle2 className="h-5 w-5" strokeWidth={1.75} />
             </div>
             <div>
-              <h4 className="text-xs font-semibold uppercase tracking-wider text-status-success-text">
+              <h4 className="text-xs font-semibold text-status-success-text">
                 Project Officially Closed
               </h4>
               <p className="text-xs text-status-success-text/90">
@@ -180,7 +183,7 @@ export const ProjectClosureControl: React.FC<ProjectClosureControlProps> = ({ pr
               <ShieldAlert className="h-5 w-5" strokeWidth={1.75} />
             </div>
             <div className="space-y-1">
-              <h4 className="text-xs font-semibold uppercase tracking-wider text-status-danger-text">
+              <h4 className="text-xs font-semibold text-status-danger-text">
                 Project Force-Closed (Operational Freeze Active)
               </h4>
               <p className="text-xs text-text-secondary">
@@ -214,7 +217,7 @@ export const ProjectClosureControl: React.FC<ProjectClosureControlProps> = ({ pr
 
       {/* Force-Close Modal */}
       <ForceCloseModal
-        isOpen={isForceCloseModalOpen}
+        isOpen={canForceClose && isForceCloseModalOpen}
         onClose={() => setIsForceCloseModalOpen(false)}
         onConfirm={handleForceCloseConfirm}
         isSubmitting={forceCloseMutation.isPending}

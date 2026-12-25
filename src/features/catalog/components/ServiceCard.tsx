@@ -1,9 +1,9 @@
 import React from 'react';
 import { useNavigate } from 'react-router';
-import { Sparkles, Edit2 } from 'lucide-react';
+import { Aperture, Edit2 } from 'lucide-react';
 import { formatIDR } from '@/lib/money';
 import { StatusBadge } from '@/components/ui/status-badge';
-import type { Service } from '../types/catalogTypes';
+import type { Service } from '../types/catalog-types';
 
 interface ServiceCardProps {
   service: Service;
@@ -15,13 +15,13 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({ service }) => {
   return (
     <div
       data-testid={`service-card-${service.id}`}
-      className="flex flex-col justify-between rounded-xl border border-border bg-surface p-5 shadow-subtle transition-all hover:border-border-interactive hover:bg-surface-muted/30"
+      className="flex flex-col justify-between rounded-xl border border-border bg-surface p-5 shadow-subtle transition-[background-color,color,border-color,opacity,transform] hover:border-border-interactive hover:bg-surface-muted/30"
     >
       <div>
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-2.5">
             <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary-subtle text-primary-text border border-primary-border shrink-0">
-              <Sparkles className="h-4 w-4" strokeWidth={1.75} />
+              <Aperture className="h-4 w-4" strokeWidth={1.75} />
             </div>
             <div>
               <h3 className="text-sm font-semibold text-text-primary">{service.label}</h3>

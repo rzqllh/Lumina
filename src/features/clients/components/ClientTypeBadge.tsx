@@ -1,7 +1,7 @@
 import React from 'react';
 import { StatusBadge } from '@/components/ui/status-badge';
 import type { StatusVariant } from '@/components/ui/status-badge';
-import type { ClientType } from '../types/clientTypes';
+import type { ClientType } from '../types/client-types';
 
 /**
  * ClientTypeBadge — uses canonical G-005 StatusBadge.

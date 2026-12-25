@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
 import { Plus, Search, Copy, Edit2, Trash2, Workflow, Loader2, AlertCircle } from 'lucide-react';
-import { useWorkflowTemplates } from '../hooks/useWorkflowTemplates';
-import { useWorkflowTemplateMutations } from '../hooks/useWorkflowTemplateMutations';
+import { useWorkflowTemplates } from '../hooks/use-workflow-templates';
+import { useWorkflowTemplateMutations } from '../hooks/use-workflow-template-mutations';
 import { WorkflowTemplateFormModal } from './WorkflowTemplateFormModal';
 import { EmptyState } from '@/components/ui/empty-state';
 import { StatusBadge } from '@/components/ui/status-badge';
 import { FilterSegmentedControl } from '@/components/ui/filter-segmented-control';
-import type { WorkflowTemplateWithStages } from '../types/workflowTemplateTypes';
-import type { WorkflowTemplateFormData } from '../schemas/workflowTemplateSchemas';
+import type { WorkflowTemplateWithStages } from '../types/workflow-template-types';
+import type { WorkflowTemplateFormData } from '../schemas/workflow-template.schema';
 
 interface WorkflowTemplatesListProps {
   workspaceId: string;
@@ -184,7 +184,7 @@ export const WorkflowTemplatesList: React.FC<WorkflowTemplatesListProps> = ({ wo
           {filteredTemplates.map((template) => (
             <div
               key={template.id}
-              className="flex flex-col justify-between p-5 bg-surface border border-border hover:border-border-interactive rounded-xl transition-all shadow-subtle group"
+              className="flex flex-col justify-between p-5 bg-surface border border-border hover:border-border-interactive rounded-xl transition-[background-color,color,border-color,opacity,transform] shadow-subtle group"
             >
               <div className="space-y-3">
                 <div className="flex items-start justify-between gap-3">
@@ -203,7 +203,7 @@ export const WorkflowTemplatesList: React.FC<WorkflowTemplatesListProps> = ({ wo
 
                 {/* Stage Steps Preview */}
                 <div className="space-y-1.5">
-                  <span className="text-[11px] font-semibold text-text-muted uppercase tracking-wider">
+                  <span className="text-xs font-semibold text-text-muted ">
                     Pipeline Stages:
                   </span>
                   <div className="flex flex-wrap gap-1.5">
@@ -212,7 +212,7 @@ export const WorkflowTemplatesList: React.FC<WorkflowTemplatesListProps> = ({ wo
                         key={stage.id || idx}
                         className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs text-text-primary bg-surface-muted border border-border-subtle rounded-md"
                       >
-                        <span className="w-4 h-4 rounded-full bg-surface border border-border text-[10px] font-mono flex items-center justify-center text-text-secondary">
+                        <span className="w-4 h-4 rounded-full bg-surface border border-border text-xs font-mono flex items-center justify-center text-text-secondary">
                           {idx + 1}
                         </span>
                         <span>{stage.label}</span>

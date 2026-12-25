@@ -5,7 +5,7 @@ import { EmptyState } from '@/components/ui/empty-state';
 import { formatMoney } from '@/lib/money';
 import { useProjectExpenses, useCreateExpense, useUpdateExpense, useDeleteExpense } from '../hooks';
 import type { Expense } from '../types';
-import type { ExpenseFormValues } from '../schemas/financeSchemas';
+import type { ExpenseFormValues } from '../schemas/finance.schema';
 
 interface ExpensesListProps {
   workspaceId: string;
@@ -221,7 +221,7 @@ export const ExpensesList: React.FC<ExpensesListProps> = ({
             <div
               key={e.id}
               data-testid={`expense-item-${e.id}`}
-              className="group rounded-xl border border-border bg-surface p-4 shadow-2xs transition-all hover:border-border-subtle"
+              className="group rounded-xl border border-border bg-surface p-4 shadow-2xs transition-[background-color,color,border-color,opacity,transform] hover:border-border-subtle"
             >
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                 {/* Left: Info */}

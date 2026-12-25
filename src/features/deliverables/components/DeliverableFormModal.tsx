@@ -1,8 +1,9 @@
+import type { z } from 'zod';
 import React, { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { X, Package } from 'lucide-react';
-import { deliverableFormSchema, type DeliverableFormValues } from '../schemas/deliverableSchemas';
+import { deliverableFormSchema, type DeliverableFormValues } from '../schemas/deliverable.schema';
 import type { Deliverable } from '../types';
 
 interface DeliverableFormModalProps {
@@ -27,7 +28,7 @@ export const DeliverableFormModal: React.FC<DeliverableFormModalProps> = ({
     handleSubmit,
     reset,
     formState: { errors },
-  } = useForm<DeliverableFormValues>({
+  } = useForm<z.input<typeof deliverableFormSchema>, unknown, DeliverableFormValues>({
     resolver: zodResolver(deliverableFormSchema),
     defaultValues: {
       label: initialData?.label || '',
@@ -125,7 +126,7 @@ export const DeliverableFormModal: React.FC<DeliverableFormModalProps> = ({
           <div>
             <label
               htmlFor="deliverable-label"
-              className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1.5"
+              className="block text-xs font-semibold text-text-muted mb-1.5"
             >
               Deliverable Title <span className="text-status-danger-text">*</span>
             </label>
@@ -146,7 +147,7 @@ export const DeliverableFormModal: React.FC<DeliverableFormModalProps> = ({
             <div>
               <label
                 htmlFor="deliverable-quantity"
-                className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1.5"
+                className="block text-xs font-semibold text-text-muted mb-1.5"
               >
                 Quantity (Units/Files)
               </label>
@@ -166,7 +167,7 @@ export const DeliverableFormModal: React.FC<DeliverableFormModalProps> = ({
             <div>
               <label
                 htmlFor="deliverable-type"
-                className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1.5"
+                className="block text-xs font-semibold text-text-muted mb-1.5"
               >
                 Category / Format
               </label>
@@ -185,7 +186,7 @@ export const DeliverableFormModal: React.FC<DeliverableFormModalProps> = ({
             <div>
               <label
                 htmlFor="deliverable-deadline"
-                className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1.5"
+                className="block text-xs font-semibold text-text-muted mb-1.5"
               >
                 Target Delivery Deadline
               </label>
@@ -200,7 +201,7 @@ export const DeliverableFormModal: React.FC<DeliverableFormModalProps> = ({
             <div>
               <label
                 htmlFor="deliverable-status"
-                className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1.5"
+                className="block text-xs font-semibold text-text-muted mb-1.5"
               >
                 Status
               </label>
@@ -223,7 +224,7 @@ export const DeliverableFormModal: React.FC<DeliverableFormModalProps> = ({
           <div>
             <label
               htmlFor="deliverable-notes"
-              className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1.5"
+              className="block text-xs font-semibold text-text-muted mb-1.5"
             >
               Notes & Technical Specs
             </label>

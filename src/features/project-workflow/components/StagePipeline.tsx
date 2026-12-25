@@ -54,7 +54,7 @@ export const StagePipeline: React.FC<StagePipelineProps> = ({
       {/* Progress Bar */}
       <div className="w-full h-2 bg-surface-muted border border-border-subtle rounded-full overflow-hidden">
         <div
-          className="h-full bg-status-success transition-all duration-300 rounded-full"
+          className="h-full bg-status-success transition-[background-color,color,border-color,opacity,transform] duration-300 rounded-full"
           style={{ width: `${progressPercent}%` }}
         />
       </div>

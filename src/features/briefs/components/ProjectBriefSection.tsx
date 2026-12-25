@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useProjectBrief, useBriefSubmissions } from '../hooks/useBriefs';
+import { useProjectBrief, useBriefSubmissions } from '../hooks/use-briefs';
 import {
   useCreateBriefSection,
   useUpdateBriefSection,
@@ -9,7 +9,7 @@ import {
   useDeleteBriefField,
   useApplyBriefTemplate,
   useSaveBriefAsTemplate,
-} from '../hooks/useBriefMutations';
+} from '../hooks/use-brief-mutations';
 import { BriefSectionCard } from './BriefSectionCard';
 import { BriefSectionFormModal } from './BriefSectionFormModal';
 import { BriefFieldFormModal } from './BriefFieldFormModal';
@@ -24,8 +24,8 @@ import type {
   BriefSectionFormValues,
   BriefFieldFormValues,
   BriefTemplateFormValues,
-} from '../schemas/briefSchemas';
-import { FileText, Plus, Layers, BookmarkPlus, Share2, Inbox, Sparkles } from 'lucide-react';
+} from '../schemas/brief.schema';
+import { FileText, Plus, Layers, BookmarkPlus, Share2, Inbox, ClipboardList } from 'lucide-react';
 
 interface ProjectBriefSectionProps {
   workspaceId: string;
@@ -243,7 +243,7 @@ export const ProjectBriefSection: React.FC<ProjectBriefSectionProps> = ({
       {/* Sections List */}
       {sections.length === 0 ? (
         <EmptyState
-          icon={Sparkles}
+          icon={ClipboardList}
           title="Creative Brief is Empty"
           description="Organize moodboard references, run of show timelines, and client questionnaires into structured sections."
           action={
