@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { PaymentsList } from '@/features/finance/components/PaymentsList';
@@ -65,12 +65,17 @@ describe('PaymentsList (FIN-REQ-001 / FIN-REQ-002)', () => {
 
   beforeEach(() => {
     vi.clearAllMocks();
+    // Freeze only Date; React Query/Testing Library timers continue to run normally.
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2026-08-15T12:00:00Z'));
     queryClient = new QueryClient({
       defaultOptions: {
         queries: { retry: false },
       },
     });
   });
+
+  afterEach(() => vi.useRealTimers());
 
   function renderList(isForceClosed = false) {
     return render(
@@ -94,6 +99,16 @@ describe('PaymentsList (FIN-REQ-001 / FIN-REQ-002)', () => {
     expect(screen.getByText('Final Settlement')).toBeInTheDocument();
     expect(screen.getByTestId('payment-status-paid')).toBeInTheDocument();
     expect(screen.getByTestId('payment-status-upcoming')).toBeInTheDocument();
+  });
+
+  it.each([
+    ['2026-10-15T12:00:00Z', 'due_today'],
+    ['2026-10-16T12:00:00Z', 'overdue'],
+  ])('renders the pending milestone correctly on %s', async (now, condition) => {
+    vi.setSystemTime(new Date(now));
+    vi.mocked(supabase.from).mockReturnValue(createMockQueryBuilder(mockPayments) as never);
+    renderList();
+    expect(await screen.findByTestId('payment-status-' + condition)).toBeInTheDocument();
   });
 
   it('toggles payment status from pending to paid', async () => {
