@@ -8,6 +8,7 @@ import { ServicesListRoute } from '@/app/routes/catalog/ServicesListRoute';
 import { supabase } from '@test/legacy-db-fixture';
 import { mockSession, mockWorkspaceRow } from '../../helpers/auth/auth-mocks';
 import { mockServicesList, createMockQueryBuilder } from '../../helpers/catalog/catalog-mocks';
+import { settleFixture } from '@test/settle-fixture';
 
 vi.mock('@/lib/domain-client', async () => {
   const { buildLegacyDomainMock } = await import('@test/legacy-domain-mock');
@@ -59,7 +60,7 @@ describe('ServicesListRoute (CAT-REQ-001 / CAT-REQ-003)', () => {
   });
 
   function renderServicesList() {
-    return render(
+    return settleFixture(() => render(
       <QueryClientProvider client={queryClient}>
         <AuthProvider>
           <WorkspaceProvider>
@@ -82,12 +83,23 @@ describe('ServicesListRoute (CAT-REQ-001 / CAT-REQ-003)', () => {
           </WorkspaceProvider>
         </AuthProvider>
       </QueryClientProvider>
-    );
+    ));
   }
+
+  it('settles the immediate authenticated catalogue fixture without timer polling', async () => {
+    vi.mocked(supabase.from).mockReturnValue(createMockQueryBuilder(mockServicesList) as never);
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    try {
+      await renderServicesList();
+      expect(screen.getByText('Lead Photography (Full Day)')).toBeInTheDocument();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
 
   it('renders services list with prices, descriptions, and active status pills (CAT-REQ-001)', async () => {
     vi.mocked(supabase.from).mockReturnValue(createMockQueryBuilder(mockServicesList) as never);
-    renderServicesList();
+    await renderServicesList();
 
     expect(await screen.findByText('Lead Photography (Full Day)')).toBeInTheDocument();
     expect(screen.getByText('Rp 2.500.000')).toBeInTheDocument();
@@ -104,7 +116,7 @@ describe('ServicesListRoute (CAT-REQ-001 / CAT-REQ-003)', () => {
 
   it('filters services when typing in search input', async () => {
     vi.mocked(supabase.from).mockReturnValue(createMockQueryBuilder(mockServicesList) as never);
-    renderServicesList();
+    await renderServicesList();
 
     expect(await screen.findByText('Lead Photography (Full Day)')).toBeInTheDocument();
     expect(screen.getByText('Aerial Drone Pilot')).toBeInTheDocument();
@@ -118,7 +130,7 @@ describe('ServicesListRoute (CAT-REQ-001 / CAT-REQ-003)', () => {
 
   it('renders empty state with action when no services exist', async () => {
     vi.mocked(supabase.from).mockReturnValue(createMockQueryBuilder([]) as never);
-    renderServicesList();
+    await renderServicesList();
 
     expect(await screen.findByTestId('services-empty-state')).toBeInTheDocument();
     expect(screen.getByText('No services in catalog yet')).toBeInTheDocument();

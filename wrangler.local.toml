@@ -1,6 +1,7 @@
 # Local fixture only. Never deploy this configuration.
 name = "lumina-d1-local"
 main = "backend/src/index.ts"
+tsconfig = "./tsconfig.backend.json"
 compatibility_date = "2026-08-14"
 
 [assets]

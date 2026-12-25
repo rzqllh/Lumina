@@ -1,5 +1,6 @@
 name = "lumina"
 main = "backend/src/index.ts"
+tsconfig = "./tsconfig.backend.json"
 compatibility_date = "2026-08-14"
 
 [assets]

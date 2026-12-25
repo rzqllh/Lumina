@@ -24,11 +24,11 @@ export const WorkspaceMetricsGrid: React.FC<WorkspaceMetricsGridProps> = ({
 }) => {
   if (isLoading) {
     return (
-      <div className="grid grid-cols-2 xl:grid-cols-4 gap-px rounded-xl overflow-hidden bg-border-subtle border border-border-subtle">
+      <div className="grid grid-cols-2 max-[359px]:grid-cols-1 xl:grid-cols-4 gap-px rounded-xl overflow-hidden bg-border-subtle border border-border-subtle">
         {[1, 2, 3, 4].map((i) => (
           <div
             key={i}
-            className="h-24 bg-surface-muted animate-pulse"
+            className="h-24 max-[359px]:h-16 bg-surface-muted animate-pulse"
           />
         ))}
       </div>
@@ -70,7 +70,7 @@ export const WorkspaceMetricsGrid: React.FC<WorkspaceMetricsGridProps> = ({
   ];
 
   return (
-    <div data-testid="workspace-metrics-grid" className="grid grid-cols-2 xl:grid-cols-4 gap-px rounded-xl overflow-hidden bg-border-subtle border border-border-subtle">
+    <div data-testid="workspace-metrics-grid" className="grid grid-cols-2 max-[359px]:grid-cols-1 xl:grid-cols-4 gap-px rounded-xl overflow-hidden bg-border-subtle border border-border-subtle">
       {tiles.map((tile) => (
         <MetricTile
           key={tile.testId}

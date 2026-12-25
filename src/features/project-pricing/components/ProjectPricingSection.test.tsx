@@ -8,6 +8,7 @@ import { ProjectDetailRoute } from '@/app/routes/projects/ProjectDetailRoute';
 import { supabase } from '@test/legacy-db-fixture';
 import { mockSession, mockWorkspaceRow } from '../../../../tests/helpers/auth/auth-mocks';
 import { mockProjectServices, mockProjectId } from '../../../../tests/helpers/pricing/pricing-mocks';
+import { settleFixture } from '@test/settle-fixture';
 
 vi.mock('@/lib/domain-client', async () => {
   const { buildLegacyDomainMock } = await import('@test/legacy-domain-mock');
@@ -93,7 +94,7 @@ describe('ProjectPricingSection (F-PRICING-001)', () => {
   }
 
   async function renderProjectDetail() {
-    const utils = render(
+    const utils = await settleFixture(() => render(
       <QueryClientProvider client={queryClient}>
         <AuthProvider>
           <WorkspaceProvider>
@@ -114,10 +115,10 @@ describe('ProjectPricingSection (F-PRICING-001)', () => {
           </WorkspaceProvider>
         </AuthProvider>
       </QueryClientProvider>
-    );
+    ));
 
     const financeTab = await screen.findByTestId('tab-finance');
-    fireEvent.click(financeTab);
+    await settleFixture(() => fireEvent.click(financeTab));
 
     return utils;
   }

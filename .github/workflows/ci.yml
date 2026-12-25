@@ -45,6 +45,9 @@ jobs:
       - name: Build production bundle
         run: pnpm build
 
+      - name: Verify actual Worker bundle without deployment
+        run: pnpm exec wrangler deploy --dry-run --config wrangler.local.toml --outdir "$RUNNER_TEMP/lumina-worker-dry-run"
+
       - name: Apply and verify migrations against a disposable local D1
         run: pnpm d1:migrate:local
 

@@ -152,7 +152,10 @@ def verify_screens(browser, browser_name, origin, output, width, height, reduced
         page.on('pageerror', lambda e: errors.append(str(e)))
         page.goto(origin + '/', wait_until='domcontentloaded')
         expect(page.get_by_role('heading', name='Overview', exact=True)).to_be_visible()
-        expect(page.get_by_test_id('metric-unpaid-receivables')).to_have_text('Rp 123.456.789.012')
+        receivables = page.get_by_test_id('metric-unpaid-receivables')
+        expect(receivables).to_have_text('Rp 123.456.789.012')
+        if width <= 359:
+            assert receivables.evaluate('el => el.getBoundingClientRect().height <= 2 * parseFloat(getComputedStyle(el).lineHeight) + 1'), 'Large currency amount breaks into more than two lines at 320px'
         expect(page.get_by_text('Second instalment', exact=True)).to_be_visible()
         expect(page.get_by_text('Autumn campaign lighting test', exact=True)).to_be_visible()
         check_fit(page, name + ' overview')
