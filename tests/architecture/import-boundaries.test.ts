@@ -42,6 +42,21 @@ describe('frontend dependency direction', () => {
     }
     expect(failures).toEqual([]);
   });
+  it('validates domain API inputs as the first statement of each exported adapter', () => {
+    const failures: string[] = [];
+    for (const file of sourceFiles(path.join(sourceRoot, 'features')).filter((file) => path.basename(path.dirname(file)) === 'api' && file.endsWith('-api.ts'))) {
+      const source = ts.createSourceFile(file, readFileSync(file, 'utf8'), ts.ScriptTarget.Latest, true);
+      for (const statement of source.statements) {
+        if (!ts.isFunctionDeclaration(statement) || !statement.name ||
+          !statement.modifiers?.some((m) => m.kind === ts.SyntaxKind.ExportKeyword)) continue;
+        const first = statement.body?.statements[0]?.getText(source) ?? '';
+        if (!first.includes('apiArguments.' + statement.name.text + '.parse(')) {
+          failures.push(path.relative(sourceRoot, file) + ':' + statement.name.text);
+        }
+      }
+    }
+    expect(failures).toEqual([]);
+  });
   it('keeps TypeScript non-component filenames in kebab-case', () => {
     const failures = sourceFiles(sourceRoot)
       .filter((file) => file.endsWith('.ts') && !/^[a-z][a-z0-9.-]*\.ts$/.test(path.basename(file)))

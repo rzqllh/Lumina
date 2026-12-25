@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { requestIdSchema } from '@/lib/request.schema';
 
 export const fileProviderEnum = z.enum(['google_drive', 'external_url', 'app_storage']);
 
@@ -14,4 +15,4 @@ export const fileReferenceFormSchema = z.object({
 export type FileReferenceFormValues = z.infer<typeof fileReferenceFormSchema>;
 
 // Share tokens are opaque; entitlement and expiry remain server-owned.
-export const publicProjectStatusTokenSchema = z.string().min(1);
+export const publicProjectStatusTokenSchema = requestIdSchema;

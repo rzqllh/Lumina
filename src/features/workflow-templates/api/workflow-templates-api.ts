@@ -1,3 +1,4 @@
+import { apiArguments } from '../schemas/api.schema';
 import { supabase } from '@/lib/supabase';
 import type {
   WorkflowTemplateStage,
@@ -10,6 +11,7 @@ export async function fetchWorkflowTemplates(
   workspaceId: string,
   activeOnly: boolean = false
 ): Promise<WorkflowTemplateWithStages[]> {
+  apiArguments.fetchWorkflowTemplates.parse([workspaceId, activeOnly]);
   let query = supabase
     .from('workflow_templates')
     .select('*, workflow_template_stages(*)')
@@ -38,6 +40,7 @@ export async function fetchWorkflowTemplateById(
   workspaceId: string,
   templateId: string
 ): Promise<WorkflowTemplateWithStages> {
+  apiArguments.fetchWorkflowTemplateById.parse([workspaceId, templateId]);
   const { data, error } = await supabase
     .from('workflow_templates')
     .select('*, workflow_template_stages(*)')
@@ -59,6 +62,7 @@ export async function fetchWorkflowTemplateById(
 export async function createWorkflowTemplate(
   input: CreateWorkflowTemplateInput
 ): Promise<WorkflowTemplateWithStages> {
+  apiArguments.createWorkflowTemplate.parse([input]);
   const { data: template, error: templateError } = await supabase
     .from('workflow_templates')
     .insert({
@@ -106,6 +110,7 @@ export async function updateWorkflowTemplate(
   templateId: string,
   input: UpdateWorkflowTemplateInput
 ): Promise<WorkflowTemplateWithStages> {
+  apiArguments.updateWorkflowTemplate.parse([workspaceId, templateId, input]);
   const updatePayload: Record<string, unknown> = {
     updated_at: new Date().toISOString(),
   };
@@ -163,6 +168,7 @@ export async function deleteWorkflowTemplate(
   workspaceId: string,
   templateId: string
 ): Promise<void> {
+  apiArguments.deleteWorkflowTemplate.parse([workspaceId, templateId]);
   const { error } = await supabase
     .from('workflow_templates')
     .delete()
@@ -176,6 +182,7 @@ export async function duplicateWorkflowTemplate(
   workspaceId: string,
   templateId: string
 ): Promise<WorkflowTemplateWithStages> {
+  apiArguments.duplicateWorkflowTemplate.parse([workspaceId, templateId]);
   const source = await fetchWorkflowTemplateById(workspaceId, templateId);
 
   return createWorkflowTemplate({

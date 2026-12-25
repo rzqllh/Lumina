@@ -1,11 +1,5 @@
+import { apiArguments } from '../schemas/api.schema';
 import { supabase } from '@/lib/supabase';
-import {
-  createClientInputSchema,
-  updateClientInputSchema,
-  createContactInputSchema,
-  updateContactInputSchema,
-  entityIdSchema,
-} from '../schemas/client.schema';
 import type {
   Client,
   ClientListItem,
@@ -21,7 +15,7 @@ export async function fetchClients(
   workspaceId: string,
   includeArchived = false
 ): Promise<ClientListItem[]> {
-  entityIdSchema.parse(workspaceId);
+  apiArguments.fetchClients.parse([workspaceId, includeArchived]);
   let query = supabase
     .from('clients')
     .select('*, contacts:client_contacts(id, is_primary)')
@@ -42,8 +36,7 @@ export async function fetchClientById(
   workspaceId: string,
   clientId: string
 ): Promise<ClientWithContacts> {
-  entityIdSchema.parse(workspaceId);
-  entityIdSchema.parse(clientId);
+  apiArguments.fetchClientById.parse([workspaceId, clientId]);
   const { data: client, error: clientError } = await supabase
     .from('clients')
     .select('*')
@@ -70,7 +63,7 @@ export async function fetchClientById(
 }
 
 export async function createClient(input: CreateClientInput): Promise<Client> {
-  input = createClientInputSchema.parse(input);
+  [input] = apiArguments.createClient.parse([input]);
   const { data, error } = await supabase
     .from('clients')
     .insert({
@@ -94,9 +87,7 @@ export async function updateClient(
   clientId: string,
   input: UpdateClientInput
 ): Promise<Client> {
-  entityIdSchema.parse(workspaceId);
-  entityIdSchema.parse(clientId);
-  input = updateClientInputSchema.parse(input);
+  [workspaceId, clientId, input] = apiArguments.updateClient.parse([workspaceId, clientId, input]);
   const { data, error } = await supabase
     .from('clients')
     .update({
@@ -113,8 +104,7 @@ export async function updateClient(
 }
 
 export async function deleteClient(workspaceId: string, clientId: string): Promise<void> {
-  entityIdSchema.parse(workspaceId);
-  entityIdSchema.parse(clientId);
+  apiArguments.deleteClient.parse([workspaceId, clientId]);
   const { error } = await supabase
     .from('clients')
     .delete()
@@ -125,7 +115,7 @@ export async function deleteClient(workspaceId: string, clientId: string): Promi
 }
 
 export async function createContact(input: CreateContactInput): Promise<ClientContact> {
-  input = createContactInputSchema.parse(input);
+  [input] = apiArguments.createContact.parse([input]);
   // If marked as primary, reset existing primary contacts for this client first
   if (input.is_primary) {
     await supabase
@@ -161,10 +151,7 @@ export async function updateContact(
   contactId: string,
   input: UpdateContactInput
 ): Promise<ClientContact> {
-  entityIdSchema.parse(workspaceId);
-  entityIdSchema.parse(clientId);
-  entityIdSchema.parse(contactId);
-  input = updateContactInputSchema.parse(input);
+  [workspaceId, clientId, contactId, input] = apiArguments.updateContact.parse([workspaceId, clientId, contactId, input]);
   // If marked as primary, reset other primary contacts
   if (input.is_primary) {
     await supabase
@@ -192,8 +179,7 @@ export async function updateContact(
 }
 
 export async function deleteContact(workspaceId: string, contactId: string): Promise<void> {
-  entityIdSchema.parse(workspaceId);
-  entityIdSchema.parse(contactId);
+  apiArguments.deleteContact.parse([workspaceId, contactId]);
   const { error } = await supabase
     .from('client_contacts')
     .delete()

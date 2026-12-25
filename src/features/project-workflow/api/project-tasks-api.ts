@@ -1,7 +1,9 @@
+import { apiArguments } from '../schemas/api.schema';
 import { supabase } from '@/lib/supabase';
 import type { Task, CreateTaskInput, UpdateTaskInput, TaskStatus } from '../types';
 
 export async function fetchProjectTasks(workspaceId: string, projectId: string): Promise<Task[]> {
+  apiArguments.fetchProjectTasks.parse([workspaceId, projectId]);
   const { data, error } = await supabase
     .from('tasks')
     .select('*, stage:project_workflow_stages(id, label, position, status)')
@@ -14,6 +16,7 @@ export async function fetchProjectTasks(workspaceId: string, projectId: string):
 }
 
 export async function createTask(input: CreateTaskInput): Promise<Task> {
+  apiArguments.createTask.parse([input]);
   const { data, error } = await supabase
     .from('tasks')
     .insert({
@@ -38,6 +41,7 @@ export async function updateTask(
   taskId: string,
   input: UpdateTaskInput
 ): Promise<Task> {
+  apiArguments.updateTask.parse([workspaceId, projectId, taskId, input]);
   const updatePayload: Record<string, unknown> = {
     updated_at: new Date().toISOString(),
   };
@@ -66,6 +70,7 @@ export async function toggleTaskStatus(
   taskId: string,
   currentStatus: TaskStatus
 ): Promise<Task> {
+  apiArguments.toggleTaskStatus.parse([workspaceId, projectId, taskId, currentStatus]);
   const newStatus: TaskStatus = currentStatus === 'open' ? 'done' : 'open';
   return updateTask(workspaceId, projectId, taskId, { status: newStatus });
 }
@@ -75,6 +80,7 @@ export async function deleteTask(
   projectId: string,
   taskId: string
 ): Promise<void> {
+  apiArguments.deleteTask.parse([workspaceId, projectId, taskId]);
   const { error } = await supabase
     .from('tasks')
     .delete()

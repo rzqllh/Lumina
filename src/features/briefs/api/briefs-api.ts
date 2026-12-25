@@ -1,4 +1,4 @@
-import { publicBriefTokenSchema, publicBriefAnswersSchema } from '../schemas/brief.schema';
+import { apiArguments } from '../schemas/api.schema';
 import { supabase } from '@/lib/supabase';
 import type {
   Brief,
@@ -19,6 +19,7 @@ export async function fetchProjectBrief(
   workspaceId: string,
   projectId: string
 ): Promise<Brief | null> {
+  apiArguments.fetchProjectBrief.parse([workspaceId, projectId]);
   const { data, error } = await supabase
     .from('briefs')
     .select(
@@ -54,6 +55,7 @@ export async function fetchProjectBrief(
 // ── Brief Sections CRUD ──────────────────────────────────────────────────────
 
 export async function createBriefSection(input: CreateBriefSectionInput): Promise<BriefSection> {
+  apiArguments.createBriefSection.parse([input]);
   const { data, error } = await supabase
     .from('brief_sections')
     .insert({
@@ -73,6 +75,7 @@ export async function updateBriefSection(
   sectionId: string,
   input: UpdateBriefSectionInput
 ): Promise<BriefSection> {
+  apiArguments.updateBriefSection.parse([sectionId, input]);
   const updatePayload: Record<string, unknown> = {};
   if (input.label !== undefined) updatePayload.label = input.label;
   if (input.instruction_text !== undefined)
@@ -91,6 +94,7 @@ export async function updateBriefSection(
 }
 
 export async function deleteBriefSection(sectionId: string): Promise<void> {
+  apiArguments.deleteBriefSection.parse([sectionId]);
   const { error } = await supabase.from('brief_sections').delete().eq('id', sectionId);
   if (error) throw error;
 }
@@ -98,6 +102,7 @@ export async function deleteBriefSection(sectionId: string): Promise<void> {
 // ── Brief Fields CRUD ────────────────────────────────────────────────────────
 
 export async function createBriefField(input: CreateBriefFieldInput): Promise<BriefField> {
+  apiArguments.createBriefField.parse([input]);
   const { data, error } = await supabase
     .from('brief_fields')
     .insert({
@@ -121,6 +126,7 @@ export async function updateBriefField(
   fieldId: string,
   input: UpdateBriefFieldInput
 ): Promise<BriefField> {
+  apiArguments.updateBriefField.parse([fieldId, input]);
   const updatePayload: Record<string, unknown> = {
     updated_at: new Date().toISOString(),
   };
@@ -145,6 +151,7 @@ export async function updateBriefField(
 }
 
 export async function deleteBriefField(fieldId: string): Promise<void> {
+  apiArguments.deleteBriefField.parse([fieldId]);
   const { error } = await supabase.from('brief_fields').delete().eq('id', fieldId);
   if (error) throw error;
 }
@@ -152,6 +159,7 @@ export async function deleteBriefField(fieldId: string): Promise<void> {
 // ── Brief Submissions ────────────────────────────────────────────────────────
 
 export async function fetchBriefSubmissions(briefId: string): Promise<BriefSubmission[]> {
+  apiArguments.fetchBriefSubmissions.parse([briefId]);
   const { data, error } = await supabase
     .from('brief_submissions')
     .select('*')
@@ -165,6 +173,7 @@ export async function fetchBriefSubmissions(briefId: string): Promise<BriefSubmi
 // ── Brief Templates ──────────────────────────────────────────────────────────
 
 export async function fetchWorkspaceBriefTemplates(workspaceId: string): Promise<BriefTemplate[]> {
+  apiArguments.fetchWorkspaceBriefTemplates.parse([workspaceId]);
   const { data, error } = await supabase
     .from('brief_templates')
     .select(
@@ -189,6 +198,7 @@ export async function saveBriefAsTemplate(
   templateName: string,
   description?: string
 ): Promise<BriefTemplate> {
+  apiArguments.saveBriefAsTemplate.parse([workspaceId, briefId, templateName, description]);
   // 1. Create Template
   const { data: newTmpl, error: tmplErr } = await supabase
     .from('brief_templates')
@@ -246,6 +256,7 @@ export async function saveBriefAsTemplate(
 // ── RPC Procedures ───────────────────────────────────────────────────────────
 
 export async function applyBriefTemplateRpc(briefId: string, templateId: string): Promise<void> {
+  apiArguments.applyBriefTemplateRpc.parse([briefId, templateId]);
   const { error } = await supabase.rpc('apply_brief_template', {
     p_brief_id: briefId,
     p_template_id: templateId,
@@ -257,6 +268,7 @@ export async function applyBriefTemplateRpc(briefId: string, templateId: string)
 export async function generateBriefShareLinkRpc(
   projectId: string
 ): Promise<{ link_id: string; raw_token?: string; is_existing: boolean; expires_at: string }> {
+  apiArguments.generateBriefShareLinkRpc.parse([projectId]);
   const { data, error } = await supabase.rpc('generate_brief_share_link', {
     p_project_id: projectId,
   });
@@ -266,8 +278,9 @@ export async function generateBriefShareLinkRpc(
 }
 
 export async function getPublicBriefIntakeRpc(token: string): Promise<PublicBriefIntakeData> {
+  apiArguments.getPublicBriefIntakeRpc.parse([token]);
   const { data, error } = await supabase.rpc('get_public_brief_intake', {
-    p_token: publicBriefTokenSchema.parse(token),
+    p_token: token,
   });
 
   if (error) throw error;
@@ -278,9 +291,10 @@ export async function submitPublicBriefRpc(
   token: string,
   answers: Record<string, unknown>
 ): Promise<{ success: boolean; submission_id: string; submitted_at: string }> {
+  apiArguments.submitPublicBriefRpc.parse([token, answers]);
   const { data, error } = await supabase.rpc('submit_public_brief', {
-    p_token: publicBriefTokenSchema.parse(token),
-    p_answers: publicBriefAnswersSchema.parse(answers),
+    p_token: token,
+    p_answers: answers,
   });
 
   if (error) throw error;
@@ -291,6 +305,7 @@ export async function applyBriefSubmissionReviewRpc(
   submissionId: string,
   acceptedFields: Array<{ field_id: string; value: unknown }>
 ): Promise<void> {
+  apiArguments.applyBriefSubmissionReviewRpc.parse([submissionId, acceptedFields]);
   const { error } = await supabase.rpc('apply_brief_submission_review', {
     p_submission_id: submissionId,
     p_accepted_fields: acceptedFields,

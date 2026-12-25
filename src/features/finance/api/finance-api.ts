@@ -1,3 +1,4 @@
+import { apiArguments } from '../schemas/api.schema';
 import { supabase } from '@/lib/supabase';
 import type {
   Payment,
@@ -22,6 +23,7 @@ export async function fetchProjectPayments(
   workspaceId: string,
   projectId: string
 ): Promise<Payment[]> {
+  apiArguments.fetchProjectPayments.parse([workspaceId, projectId]);
   const { data, error } = await supabase
     .from('payments')
     .select('*')
@@ -35,6 +37,7 @@ export async function fetchProjectPayments(
 }
 
 export async function createPayment(input: CreatePaymentInput): Promise<Payment> {
+  apiArguments.createPayment.parse([input]);
   const { data, error } = await supabase
     .from('payments')
     .insert({
@@ -62,6 +65,7 @@ export async function updatePayment(
   paymentId: string,
   input: UpdatePaymentInput
 ): Promise<Payment> {
+  apiArguments.updatePayment.parse([workspaceId, projectId, paymentId, input]);
   const updatePayload: Record<string, unknown> = {
     updated_at: new Date().toISOString(),
   };
@@ -94,6 +98,7 @@ export async function deletePayment(
   projectId: string,
   paymentId: string
 ): Promise<void> {
+  apiArguments.deletePayment.parse([workspaceId, projectId, paymentId]);
   const { error } = await supabase
     .from('payments')
     .delete()
@@ -110,6 +115,7 @@ export async function fetchProjectExpenses(
   workspaceId: string,
   projectId: string
 ): Promise<Expense[]> {
+  apiArguments.fetchProjectExpenses.parse([workspaceId, projectId]);
   const { data, error } = await supabase
     .from('expenses')
     .select('*')
@@ -122,6 +128,7 @@ export async function fetchProjectExpenses(
 }
 
 export async function createExpense(input: CreateExpenseInput): Promise<Expense> {
+  apiArguments.createExpense.parse([input]);
   const { data, error } = await supabase
     .from('expenses')
     .insert({
@@ -146,6 +153,7 @@ export async function updateExpense(
   expenseId: string,
   input: UpdateExpenseInput
 ): Promise<Expense> {
+  apiArguments.updateExpense.parse([workspaceId, projectId, expenseId, input]);
   const updatePayload: Record<string, unknown> = {
     updated_at: new Date().toISOString(),
   };
@@ -174,6 +182,7 @@ export async function deleteExpense(
   projectId: string,
   expenseId: string
 ): Promise<void> {
+  apiArguments.deleteExpense.parse([workspaceId, projectId, expenseId]);
   const { error } = await supabase
     .from('expenses')
     .delete()
@@ -187,6 +196,7 @@ export async function deleteExpense(
 // ── Collaborators & Engagements ──────────────────────────────────────────────
 
 export async function fetchWorkspaceCollaborators(workspaceId: string): Promise<Collaborator[]> {
+  apiArguments.fetchWorkspaceCollaborators.parse([workspaceId]);
   const { data, error } = await supabase
     .from('collaborators')
     .select('*')
@@ -198,6 +208,7 @@ export async function fetchWorkspaceCollaborators(workspaceId: string): Promise<
 }
 
 export async function createCollaborator(input: CreateCollaboratorInput): Promise<Collaborator> {
+  apiArguments.createCollaborator.parse([input]);
   const { data, error } = await supabase
     .from('collaborators')
     .insert({
@@ -220,6 +231,7 @@ export async function updateCollaborator(
   collaboratorId: string,
   input: UpdateCollaboratorInput
 ): Promise<Collaborator> {
+  apiArguments.updateCollaborator.parse([workspaceId, collaboratorId, input]);
   const { data, error } = await supabase
     .from('collaborators')
     .update({
@@ -243,6 +255,7 @@ export async function deleteCollaborator(
   workspaceId: string,
   collaboratorId: string
 ): Promise<void> {
+  apiArguments.deleteCollaborator.parse([workspaceId, collaboratorId]);
   // Check if collaborator is engaged in any projects (historical accounting safety)
   const { data: engagements, error: checkError } = await supabase
     .from('collaborator_engagements')
@@ -279,6 +292,7 @@ export async function fetchProjectCollaboratorEngagements(
   workspaceId: string,
   projectId: string
 ): Promise<CollaboratorEngagement[]> {
+  apiArguments.fetchProjectCollaboratorEngagements.parse([workspaceId, projectId]);
   const { data, error } = await supabase
     .from('collaborator_engagements')
     .select('*, collaborator:collaborators(*)')
@@ -293,6 +307,7 @@ export async function fetchProjectCollaboratorEngagements(
 export async function createCollaboratorEngagement(
   input: CreateCollaboratorEngagementInput
 ): Promise<CollaboratorEngagement> {
+  apiArguments.createCollaboratorEngagement.parse([input]);
   const { data, error } = await supabase
     .from('collaborator_engagements')
     .insert({
@@ -318,6 +333,7 @@ export async function updateCollaboratorEngagement(
   engagementId: string,
   input: UpdateCollaboratorEngagementInput
 ): Promise<CollaboratorEngagement> {
+  apiArguments.updateCollaboratorEngagement.parse([workspaceId, projectId, engagementId, input]);
   const updatePayload: Record<string, unknown> = {
     updated_at: new Date().toISOString(),
   };
@@ -346,6 +362,7 @@ export async function deleteCollaboratorEngagement(
   projectId: string,
   engagementId: string
 ): Promise<void> {
+  apiArguments.deleteCollaboratorEngagement.parse([workspaceId, projectId, engagementId]);
   const { error } = await supabase
     .from('collaborator_engagements')
     .delete()
@@ -359,6 +376,7 @@ export async function deleteCollaboratorEngagement(
 // ── Project Closure RPCs ─────────────────────────────────────────────────────
 
 export async function closeProjectRpc(projectId: string): Promise<Project> {
+  apiArguments.closeProjectRpc.parse([projectId]);
   const { data, error } = await supabase.rpc('close_project', {
     p_project_id: projectId,
   });
@@ -368,6 +386,7 @@ export async function closeProjectRpc(projectId: string): Promise<Project> {
 }
 
 export async function forceCloseProjectRpc(projectId: string, reason: string): Promise<Project> {
+  apiArguments.forceCloseProjectRpc.parse([projectId, reason]);
   const { data, error } = await supabase.rpc('force_close_project', {
     p_project_id: projectId,
     p_reason: reason,
@@ -378,6 +397,7 @@ export async function forceCloseProjectRpc(projectId: string, reason: string): P
 }
 
 export async function reopenProjectRpc(projectId: string): Promise<Project> {
+  apiArguments.reopenProjectRpc.parse([projectId]);
   const { data, error } = await supabase.rpc('reopen_project', {
     p_project_id: projectId,
   });

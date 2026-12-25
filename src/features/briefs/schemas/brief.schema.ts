@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { jsonValueSchema, requestIdSchema } from '@/lib/request.schema';
 
 export const briefFieldTypeEnum = z.enum([
   'short_text',
@@ -53,5 +54,5 @@ export type BriefTemplateFormValues = z.infer<typeof briefTemplateFormSchema>;
 
 // Share tokens are opaque. Server SQL validates expiry, ownership, field choices,
 // and mandatory answers; the browser must send only a nonempty token and a record.
-export const publicBriefTokenSchema = z.string().min(1);
-export const publicBriefAnswersSchema = z.record(z.unknown());
+export const publicBriefTokenSchema = requestIdSchema;
+export const publicBriefAnswersSchema = z.record(jsonValueSchema);

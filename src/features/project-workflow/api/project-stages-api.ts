@@ -1,3 +1,4 @@
+import { apiArguments } from '../schemas/api.schema';
 import { supabase } from '@/lib/supabase';
 import type {
   ProjectWorkflowStage,
@@ -10,6 +11,7 @@ export async function fetchProjectStages(
   workspaceId: string,
   projectId: string
 ): Promise<ProjectWorkflowStage[]> {
+  apiArguments.fetchProjectStages.parse([workspaceId, projectId]);
   const { data, error } = await supabase
     .from('project_workflow_stages')
     .select('*')
@@ -24,6 +26,7 @@ export async function fetchProjectStages(
 export async function createProjectStage(
   input: CreateProjectStageInput
 ): Promise<ProjectWorkflowStage> {
+  apiArguments.createProjectStage.parse([input]);
   // If position is not provided, find the max position
   let pos = input.position;
   if (pos === undefined) {
@@ -59,6 +62,7 @@ export async function updateProjectStage(
   stageId: string,
   input: UpdateProjectStageInput
 ): Promise<ProjectWorkflowStage> {
+  apiArguments.updateProjectStage.parse([workspaceId, projectId, stageId, input]);
   const updatePayload: Record<string, unknown> = {
     updated_at: new Date().toISOString(),
   };
@@ -85,6 +89,7 @@ export async function updateStageStatus(
   stageId: string,
   status: StageStatus
 ): Promise<ProjectWorkflowStage> {
+  apiArguments.updateStageStatus.parse([workspaceId, projectId, stageId, status]);
   return updateProjectStage(workspaceId, projectId, stageId, { status });
 }
 
@@ -93,6 +98,7 @@ export async function reorderProjectStages(
   projectId: string,
   stageOrders: { id: string; position: number }[]
 ): Promise<void> {
+  apiArguments.reorderProjectStages.parse([workspaceId, projectId, stageOrders]);
   const updates = stageOrders.map((item) =>
     supabase
       .from('project_workflow_stages')
@@ -113,6 +119,7 @@ export async function deleteProjectStage(
   projectId: string,
   stageId: string
 ): Promise<void> {
+  apiArguments.deleteProjectStage.parse([workspaceId, projectId, stageId]);
   const { error } = await supabase
     .from('project_workflow_stages')
     .delete()
@@ -128,6 +135,7 @@ export async function applyWorkflowTemplate(
   templateId: string,
   mode: 'replace' | 'append' = 'append'
 ): Promise<ProjectWorkflowStage[]> {
+  apiArguments.applyWorkflowTemplate.parse([projectId, templateId, mode]);
   const { data, error } = await supabase.rpc('apply_workflow_template_to_project', {
     p_project_id: projectId,
     p_template_id: templateId,

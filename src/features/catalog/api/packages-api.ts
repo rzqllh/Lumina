@@ -1,3 +1,4 @@
+import { apiArguments } from '../schemas/api.schema';
 import { supabase } from '@/lib/supabase';
 import type {
   Package,
@@ -11,6 +12,7 @@ export async function fetchPackages(
   workspaceId: string,
   activeOnly: boolean = false
 ): Promise<PackageWithItems[]> {
+  apiArguments.fetchPackages.parse([workspaceId, activeOnly]);
   let query = supabase
     .from('packages')
     .select('*, package_items(*, service:services(id, label, default_unit_price, is_active))')
@@ -45,6 +47,7 @@ export async function fetchPackageById(
   workspaceId: string,
   packageId: string
 ): Promise<PackageWithItems> {
+  apiArguments.fetchPackageById.parse([workspaceId, packageId]);
   const { data, error } = await supabase
     .from('packages')
     .select('*, package_items(*, service:services(id, label, default_unit_price, is_active))')
@@ -69,6 +72,7 @@ export async function fetchPackageById(
 }
 
 export async function createPackage(input: CreatePackageInput): Promise<Package> {
+  apiArguments.createPackage.parse([input]);
   // 1. Insert package header
   const { data: newPkg, error: pkgError } = await supabase
     .from('packages')
@@ -108,6 +112,7 @@ export async function updatePackage(
   packageId: string,
   input: UpdatePackageInput
 ): Promise<Package> {
+  apiArguments.updatePackage.parse([workspaceId, packageId, input]);
   // 1. Update package header
   const { data: updatedPkg, error: pkgError } = await supabase
     .from('packages')
@@ -158,6 +163,7 @@ export async function duplicatePackage(
   packageId: string,
   newName?: string
 ): Promise<string> {
+  apiArguments.duplicatePackage.parse([workspaceId, packageId, newName]);
   // Try atomic RPC first
   const { data, error } = await supabase.rpc('duplicate_package', {
     p_workspace_id: workspaceId,
@@ -190,6 +196,7 @@ export async function duplicatePackage(
 }
 
 export async function deletePackage(workspaceId: string, packageId: string): Promise<void> {
+  apiArguments.deletePackage.parse([workspaceId, packageId]);
   const { error } = await supabase
     .from('packages')
     .delete()

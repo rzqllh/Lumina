@@ -1,3 +1,4 @@
+import { apiArguments } from '../schemas/api.schema';
 import { supabase } from '@/lib/supabase';
 import type { Session, CreateSessionInput, UpdateSessionInput, SessionStatus } from '../types';
 
@@ -5,6 +6,7 @@ export async function fetchProjectSessions(
   workspaceId: string,
   projectId: string
 ): Promise<Session[]> {
+  apiArguments.fetchProjectSessions.parse([workspaceId, projectId]);
   const { data, error } = await supabase
     .from('sessions')
     .select('*')
@@ -18,6 +20,7 @@ export async function fetchProjectSessions(
 }
 
 export async function createSession(input: CreateSessionInput): Promise<Session> {
+  apiArguments.createSession.parse([input]);
   const { data, error } = await supabase
     .from('sessions')
     .insert({
@@ -46,6 +49,7 @@ export async function updateSession(
   sessionId: string,
   input: UpdateSessionInput
 ): Promise<Session> {
+  apiArguments.updateSession.parse([workspaceId, projectId, sessionId, input]);
   const updatePayload: Record<string, unknown> = {
     updated_at: new Date().toISOString(),
   };
@@ -80,6 +84,7 @@ export async function updateSessionStatus(
   sessionId: string,
   status: SessionStatus
 ): Promise<Session> {
+  apiArguments.updateSessionStatus.parse([workspaceId, projectId, sessionId, status]);
   return updateSession(workspaceId, projectId, sessionId, { status });
 }
 
@@ -88,6 +93,7 @@ export async function deleteSession(
   projectId: string,
   sessionId: string
 ): Promise<void> {
+  apiArguments.deleteSession.parse([workspaceId, projectId, sessionId]);
   const { error } = await supabase
     .from('sessions')
     .delete()

@@ -1,3 +1,4 @@
+import { apiArguments } from '../schemas/api.schema';
 import { supabase } from '@/lib/supabase';
 import type { Service, CreateServiceInput, UpdateServiceInput } from '../types/catalog-types';
 
@@ -5,6 +6,7 @@ export async function fetchServices(
   workspaceId: string,
   activeOnly: boolean = false
 ): Promise<Service[]> {
+  apiArguments.fetchServices.parse([workspaceId, activeOnly]);
   let query = supabase.from('services').select('*').eq('workspace_id', workspaceId);
 
   if (activeOnly) {
@@ -19,6 +21,7 @@ export async function fetchServices(
 }
 
 export async function fetchServiceById(workspaceId: string, serviceId: string): Promise<Service> {
+  apiArguments.fetchServiceById.parse([workspaceId, serviceId]);
   const { data, error } = await supabase
     .from('services')
     .select('*')
@@ -31,6 +34,7 @@ export async function fetchServiceById(workspaceId: string, serviceId: string): 
 }
 
 export async function createService(input: CreateServiceInput): Promise<Service> {
+  apiArguments.createService.parse([input]);
   const { data, error } = await supabase
     .from('services')
     .insert({
@@ -52,6 +56,7 @@ export async function updateService(
   serviceId: string,
   input: UpdateServiceInput
 ): Promise<Service> {
+  apiArguments.updateService.parse([workspaceId, serviceId, input]);
   const { data, error } = await supabase
     .from('services')
     .update({
@@ -68,6 +73,7 @@ export async function updateService(
 }
 
 export async function deleteService(workspaceId: string, serviceId: string): Promise<void> {
+  apiArguments.deleteService.parse([workspaceId, serviceId]);
   const { error } = await supabase
     .from('services')
     .delete()

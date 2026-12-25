@@ -1,3 +1,4 @@
+import { apiArguments } from '../schemas/api.schema';
 import { supabase } from '@/lib/supabase';
 import type {
   ProjectService,
@@ -12,6 +13,7 @@ export async function fetchProjectServices(
   workspaceId: string,
   projectId: string
 ): Promise<ProjectService[]> {
+  apiArguments.fetchProjectServices.parse([workspaceId, projectId]);
   const { data, error } = await supabase
     .from('project_services')
     .select('*')
@@ -27,6 +29,7 @@ export async function fetchProjectServices(
 // ─── Add Service Snapshot (from catalog Service) ──────────────────────────────
 
 export async function addServiceSnapshot(input: AddServiceSnapshotInput): Promise<ProjectService> {
+  apiArguments.addServiceSnapshot.parse([input]);
   const subtotal = input.quantity * input.unit_price;
 
   const { data, error } = await supabase
@@ -55,6 +58,7 @@ export async function addServiceSnapshot(input: AddServiceSnapshotInput): Promis
 // ─── Add Custom Line (no catalog source) ─────────────────────────────────────
 
 export async function addCustomLine(input: AddCustomLineInput): Promise<ProjectService> {
+  apiArguments.addCustomLine.parse([input]);
   const subtotal = input.quantity * input.unit_price;
 
   const { data, error } = await supabase
@@ -87,6 +91,7 @@ export async function updateProjectService(
   workspaceId: string,
   input: UpdateProjectServiceInput
 ): Promise<ProjectService> {
+  apiArguments.updateProjectService.parse([id, workspaceId, input]);
   const updates: Record<string, unknown> = { ...input };
 
   // Recompute subtotal whenever quantity or unit_price changes
@@ -113,6 +118,7 @@ export async function updateProjectService(
 // ─── Remove Project Service ───────────────────────────────────────────────────
 
 export async function removeProjectService(id: string, workspaceId: string): Promise<void> {
+  apiArguments.removeProjectService.parse([id, workspaceId]);
   const { error } = await supabase
     .from('project_services')
     .delete()
@@ -129,6 +135,7 @@ export async function applyPackageToProject(
   projectId: string,
   packageId: string
 ): Promise<number> {
+  apiArguments.applyPackageToProject.parse([workspaceId, projectId, packageId]);
   const { data, error } = await supabase.rpc('apply_package_to_project', {
     p_workspace_id: workspaceId,
     p_project_id: projectId,

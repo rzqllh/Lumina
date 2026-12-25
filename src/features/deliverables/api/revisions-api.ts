@@ -1,3 +1,4 @@
+import { apiArguments } from '../schemas/api.schema';
 import { supabase } from '@/lib/supabase';
 import type { Revision, CreateRevisionInput, UpdateRevisionInput } from '../types';
 
@@ -5,6 +6,7 @@ export async function fetchDeliverableRevisions(
   workspaceId: string,
   deliverableId: string
 ): Promise<Revision[]> {
+  apiArguments.fetchDeliverableRevisions.parse([workspaceId, deliverableId]);
   const { data, error } = await supabase
     .from('revisions')
     .select('*')
@@ -17,6 +19,7 @@ export async function fetchDeliverableRevisions(
 }
 
 export async function createDeliverableRevision(input: CreateRevisionInput): Promise<Revision> {
+  apiArguments.createDeliverableRevision.parse([input]);
   const { data, error } = await supabase.rpc('create_deliverable_revision', {
     p_deliverable_id: input.deliverable_id,
     p_feedback: input.feedback,
@@ -33,6 +36,7 @@ export async function updateRevision(
   revisionId: string,
   input: UpdateRevisionInput
 ): Promise<Revision> {
+  apiArguments.updateRevision.parse([workspaceId, deliverableId, revisionId, input]);
   const updatePayload: Record<string, unknown> = {
     updated_at: new Date().toISOString(),
   };

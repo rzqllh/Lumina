@@ -1,3 +1,4 @@
+import { apiArguments } from '../schemas/api.schema';
 import { supabase } from '@/lib/supabase';
 import type {
   Project,
@@ -10,6 +11,7 @@ export async function fetchProjects(
   workspaceId: string,
   statusFilter?: string
 ): Promise<ProjectWithClient[]> {
+  apiArguments.fetchProjects.parse([workspaceId, statusFilter]);
   let query = supabase
     .from('projects')
     .select('*, client:clients(id, display_name, client_type, custom_type_label, email, phone)')
@@ -30,6 +32,7 @@ export async function fetchProjectById(
   workspaceId: string,
   projectId: string
 ): Promise<ProjectWithClient> {
+  apiArguments.fetchProjectById.parse([workspaceId, projectId]);
   const { data, error } = await supabase
     .from('projects')
     .select('*, client:clients(id, display_name, client_type, custom_type_label, email, phone)')
@@ -42,6 +45,7 @@ export async function fetchProjectById(
 }
 
 export async function createProject(input: CreateProjectInput): Promise<Project> {
+  apiArguments.createProject.parse([input]);
   const { data, error } = await supabase
     .from('projects')
     .insert({
@@ -64,6 +68,7 @@ export async function updateProject(
   projectId: string,
   input: UpdateProjectInput
 ): Promise<Project> {
+  apiArguments.updateProject.parse([workspaceId, projectId, input]);
   const { data, error } = await supabase
     .from('projects')
     .update({
@@ -80,6 +85,7 @@ export async function updateProject(
 }
 
 export async function deleteProject(workspaceId: string, projectId: string): Promise<void> {
+  apiArguments.deleteProject.parse([workspaceId, projectId]);
   const { error } = await supabase
     .from('projects')
     .delete()

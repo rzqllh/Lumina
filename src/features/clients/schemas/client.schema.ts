@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { requestIdSchema } from '@/lib/request.schema';
 
 export const clientFormSchema = z.object({
   display_name: z
@@ -56,7 +57,7 @@ export type ContactFormValues = z.infer<typeof contactFormSchema>;
 
 // Validate every client/contact record before the browser starts a Supabase mutation.
 // The database still owns authorization, foreign keys, and RLS.
-export const entityIdSchema = z.string().min(1);
+export const entityIdSchema = requestIdSchema;
 
 export const createClientInputSchema = clientFormSchema
   .omit({ is_archived: true })

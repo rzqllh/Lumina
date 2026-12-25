@@ -1,3 +1,4 @@
+import { apiArguments } from '../schemas/api.schema';
 import { supabase } from '@/lib/supabase';
 import type { AttentionItem, TodayItem, WorkspaceSummaryMetrics, CalendarEvent } from '../types';
 import type { Project } from '@/features/projects';
@@ -15,6 +16,7 @@ export async function fetchWorkspaceDashboardData(workspaceId: string): Promise<
   upcomingSessions: Session[];
   metrics: WorkspaceSummaryMetrics;
 }> {
+  apiArguments.fetchWorkspaceDashboardData.parse([workspaceId]);
   const todayStr = new Date().toISOString().split('T')[0];
 
   // 1. Fetch active & draft projects
@@ -245,6 +247,7 @@ export async function fetchWorkspaceDashboardData(workspaceId: string): Promise<
 }
 
 export async function fetchWorkspaceCalendarEvents(workspaceId: string): Promise<CalendarEvent[]> {
+  apiArguments.fetchWorkspaceCalendarEvents.parse([workspaceId]);
   const [sessionsRes, deliverablesRes, paymentsRes] = await Promise.all([
     supabase.from('sessions').select('*, project:projects(title)').eq('workspace_id', workspaceId),
     supabase

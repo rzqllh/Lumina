@@ -1,4 +1,4 @@
-import { publicProjectStatusTokenSchema } from '../schemas/file.schema';
+import { apiArguments } from '../schemas/api.schema';
 import { supabase } from '@/lib/supabase';
 import type {
   FileReference,
@@ -11,6 +11,7 @@ export async function fetchProjectFileReferences(
   workspaceId: string,
   projectId: string
 ): Promise<FileReference[]> {
+  apiArguments.fetchProjectFileReferences.parse([workspaceId, projectId]);
   const { data, error } = await supabase
     .from('file_references')
     .select('*')
@@ -23,6 +24,7 @@ export async function fetchProjectFileReferences(
 }
 
 export async function createFileReference(input: CreateFileReferenceInput): Promise<FileReference> {
+  apiArguments.createFileReference.parse([input]);
   const { data, error } = await supabase
     .from('file_references')
     .insert({
@@ -49,6 +51,7 @@ export async function updateFileReference(
   fileId: string,
   input: UpdateFileReferenceInput
 ): Promise<FileReference> {
+  apiArguments.updateFileReference.parse([fileId, input]);
   const updatePayload: Record<string, unknown> = {
     updated_at: new Date().toISOString(),
   };
@@ -73,6 +76,7 @@ export async function updateFileReference(
 }
 
 export async function deleteFileReference(fileId: string): Promise<void> {
+  apiArguments.deleteFileReference.parse([fileId]);
   const { error } = await supabase.from('file_references').delete().eq('id', fileId);
   if (error) throw error;
 }
@@ -82,6 +86,7 @@ export async function deleteFileReference(fileId: string): Promise<void> {
 export async function generateProjectStatusShareLinkRpc(
   projectId: string
 ): Promise<{ link_id: string; raw_token?: string; is_existing: boolean; expires_at: string }> {
+  apiArguments.generateProjectStatusShareLinkRpc.parse([projectId]);
   const { data, error } = await supabase.rpc('generate_project_status_share_link', {
     p_project_id: projectId,
   });
@@ -91,6 +96,7 @@ export async function generateProjectStatusShareLinkRpc(
 }
 
 export async function revokeProjectShareLinkRpc(linkId: string): Promise<void> {
+  apiArguments.revokeProjectShareLinkRpc.parse([linkId]);
   const { error } = await supabase.rpc('revoke_project_share_link', {
     p_link_id: linkId,
   });
@@ -99,8 +105,9 @@ export async function revokeProjectShareLinkRpc(linkId: string): Promise<void> {
 }
 
 export async function getPublicProjectStatusRpc(token: string): Promise<PublicStatusPortalData> {
+  apiArguments.getPublicProjectStatusRpc.parse([token]);
   const { data, error } = await supabase.rpc('get_public_project_status', {
-    p_token: publicProjectStatusTokenSchema.parse(token),
+    p_token: token,
   });
 
   if (error) throw error;

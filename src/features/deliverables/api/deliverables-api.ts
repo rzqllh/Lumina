@@ -1,3 +1,4 @@
+import { apiArguments } from '../schemas/api.schema';
 import { supabase } from '@/lib/supabase';
 import type {
   Deliverable,
@@ -10,6 +11,7 @@ export async function fetchProjectDeliverables(
   workspaceId: string,
   projectId: string
 ): Promise<Deliverable[]> {
+  apiArguments.fetchProjectDeliverables.parse([workspaceId, projectId]);
   const { data, error } = await supabase
     .from('deliverables')
     .select('*, revisions(*)')
@@ -23,6 +25,7 @@ export async function fetchProjectDeliverables(
 }
 
 export async function createDeliverable(input: CreateDeliverableInput): Promise<Deliverable> {
+  apiArguments.createDeliverable.parse([input]);
   const { data, error } = await supabase
     .from('deliverables')
     .insert({
@@ -48,6 +51,7 @@ export async function updateDeliverable(
   deliverableId: string,
   input: UpdateDeliverableInput
 ): Promise<Deliverable> {
+  apiArguments.updateDeliverable.parse([workspaceId, projectId, deliverableId, input]);
   const updatePayload: Record<string, unknown> = {
     updated_at: new Date().toISOString(),
   };
@@ -78,6 +82,7 @@ export async function updateDeliverableStatus(
   deliverableId: string,
   status: DeliverableStatus
 ): Promise<Deliverable> {
+  apiArguments.updateDeliverableStatus.parse([workspaceId, projectId, deliverableId, status]);
   return updateDeliverable(workspaceId, projectId, deliverableId, { status });
 }
 
@@ -86,6 +91,7 @@ export async function deleteDeliverable(
   projectId: string,
   deliverableId: string
 ): Promise<void> {
+  apiArguments.deleteDeliverable.parse([workspaceId, projectId, deliverableId]);
   const { error } = await supabase
     .from('deliverables')
     .delete()
