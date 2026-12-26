@@ -45,28 +45,28 @@ export const WorkspaceMetricsGrid: React.FC<WorkspaceMetricsGridProps> = ({
 
   const tiles = [
     {
-      label: 'Active Projects',
+      label: 'Projects in pipeline',
       value: String(activeProjectsCount),
       icon: Briefcase,
       accent: 'primary' as const,
       testId: 'metric-active-projects',
     },
     {
-      label: 'Receivables',
+      label: 'Pipeline receivables',
       value: formatMoney(unpaidReceivablesTotal, currency),
       icon: ArrowDownToLine,
       accent: 'warning' as const,
       testId: 'metric-unpaid-receivables',
     },
     {
-      label: 'Revenue',
+      label: 'Pipeline payments received',
       value: formatMoney(receivedRevenueTotal, currency),
       icon: TrendingUp,
       accent: 'success' as const,
       testId: 'metric-received-revenue',
     },
     {
-      label: 'Shoots This Month',
+      label: 'Pipeline sessions this month',
       value: String(sessionsScheduledThisMonth),
       icon: Camera,
       accent: 'info' as const,

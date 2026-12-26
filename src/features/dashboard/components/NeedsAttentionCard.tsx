@@ -111,7 +111,7 @@ export const NeedsAttentionCard: React.FC<NeedsAttentionCardProps> = ({
           <EmptyState
             icon={CheckCircle2}
             title="All caught up"
-            description="No overdue deliverables, unpaid receivables, or revision requests."
+            description="No overdue payments, deliverables, tasks, or open revision requests in the pipeline."
             variant="section"
             testId="attention-empty-state"
           />

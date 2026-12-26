@@ -1,3 +1,5 @@
+import { useModalFocus } from '@/components/ui/use-modal-focus';
+import { localCalendarDate } from '@/lib/calendar-date';
 import React, { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -36,7 +38,7 @@ export const PaymentFormModal: React.FC<PaymentFormModalProps> = ({
       type: initialData?.type || 'installment',
       label: initialData?.label || '',
       amount: initialData?.amount || 0,
-      due_date: initialData?.due_date || new Date().toISOString().split('T')[0],
+      due_date: initialData?.due_date || localCalendarDate(),
       status: initialData?.status || 'pending',
       paid_date: initialData?.paid_date || '',
       payment_method: initialData?.payment_method || '',
@@ -64,7 +66,7 @@ export const PaymentFormModal: React.FC<PaymentFormModalProps> = ({
           type: 'installment',
           label: '',
           amount: 0,
-          due_date: new Date().toISOString().split('T')[0],
+          due_date: localCalendarDate(),
           status: 'pending',
           paid_date: '',
           payment_method: '',
@@ -74,6 +76,7 @@ export const PaymentFormModal: React.FC<PaymentFormModalProps> = ({
     }
   }, [isOpen, initialData, reset]);
 
+  const modalRef = useModalFocus(isOpen, onClose);
   if (!isOpen) return null;
 
   const handleFormSubmit = async (values: PaymentFormValues) => {
@@ -95,6 +98,8 @@ export const PaymentFormModal: React.FC<PaymentFormModalProps> = ({
 
   return (
     <div
+      ref={modalRef}
+      tabIndex={-1}
       role="dialog"
       aria-modal="true"
       aria-labelledby="payment-modal-title"

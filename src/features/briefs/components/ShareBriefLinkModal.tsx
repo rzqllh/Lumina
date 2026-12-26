@@ -1,3 +1,4 @@
+import { useModalFocus } from '@/components/ui/use-modal-focus';
 import React, { useState } from 'react';
 import { useGenerateBriefShareLink } from '../hooks/useBriefMutations';
 import { X, Share2, Copy, Check, ExternalLink, ShieldCheck } from 'lucide-react';
@@ -44,6 +45,7 @@ export const ShareBriefLinkModal: React.FC<ShareBriefLinkModalProps> = ({
     }
   }, [isOpen, projectId]);
 
+  const modalRef = useModalFocus(isOpen, onClose);
   if (!isOpen) return null;
 
   async function handleCopy() {
@@ -57,6 +59,11 @@ export const ShareBriefLinkModal: React.FC<ShareBriefLinkModalProps> = ({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-xs animate-in fade-in">
       <div
+        ref={modalRef}
+        tabIndex={-1}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Client Intake Form Link"
         data-testid="share-brief-link-modal"
         className="w-full max-w-md rounded-xl border border-border bg-surface p-6 shadow-sheet space-y-5 animate-in fade-in zoom-in-95 duration-150 overflow-hidden"
       >

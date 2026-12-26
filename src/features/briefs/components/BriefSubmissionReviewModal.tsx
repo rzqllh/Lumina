@@ -1,3 +1,4 @@
+import { useModalFocus } from '@/components/ui/use-modal-focus';
 import React, { useState } from 'react';
 import type { Brief, BriefSubmission } from '../types';
 import { useApplyBriefSubmissionReview } from '../hooks/useBriefMutations';
@@ -63,6 +64,7 @@ export const BriefSubmissionReviewModal: React.FC<BriefSubmissionReviewModalProp
     }
   }, [currentSubmission, allFields]);
 
+  const modalRef = useModalFocus(isOpen, onClose);
   if (!isOpen) return null;
 
   function toggleFieldAcceptance(fieldId: string) {
@@ -107,6 +109,11 @@ export const BriefSubmissionReviewModal: React.FC<BriefSubmissionReviewModalProp
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-xs animate-in fade-in">
       <div
+        ref={modalRef}
+        tabIndex={-1}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Client Brief Submissions Review"
         data-testid="brief-submission-review-modal"
         className="w-full max-w-2xl rounded-xl border border-border bg-surface p-6 shadow-sheet space-y-5 animate-in fade-in zoom-in-95 duration-150 overflow-hidden"
       >

@@ -1,3 +1,4 @@
+import { useModalFocus } from '@/components/ui/use-modal-focus';
 import React from 'react';
 import { useNavigate } from 'react-router';
 import { X, Calendar, Clock, MapPin, ArrowRight } from 'lucide-react';
@@ -21,6 +22,7 @@ export const DayDetailModal: React.FC<DayDetailModalProps> = ({
 }) => {
   const navigate = useNavigate();
 
+  const modalRef = useModalFocus(isOpen, onClose);
   if (!isOpen) return null;
 
   const formattedDate = (() => {
@@ -65,6 +67,8 @@ export const DayDetailModal: React.FC<DayDetailModalProps> = ({
 
   return (
     <div
+      ref={modalRef}
+      tabIndex={-1}
       role="dialog"
       aria-modal="true"
       aria-labelledby="day-detail-title"

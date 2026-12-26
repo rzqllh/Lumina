@@ -1,3 +1,4 @@
+import { useModalFocus } from '@/components/ui/use-modal-focus';
 import React, { useState } from 'react';
 import { X, Sparkles, Loader2, Workflow, Check } from 'lucide-react';
 import { useWorkflowTemplates } from '@/features/workflow-templates';
@@ -35,6 +36,7 @@ export const ApplyWorkflowTemplateModal: React.FC<ApplyWorkflowTemplateModalProp
     }
   }, [isOpen, templates, hasExistingStages, selectedTemplateId]);
 
+  const modalRef = useModalFocus(isOpen, onClose);
   if (!isOpen) return null;
 
   const selectedTemplate = templates.find((t) => t.id === selectedTemplateId);
@@ -48,6 +50,8 @@ export const ApplyWorkflowTemplateModal: React.FC<ApplyWorkflowTemplateModalProp
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs animate-in fade-in duration-200"
+      ref={modalRef}
+      tabIndex={-1}
       role="dialog"
       aria-modal="true"
       aria-labelledby="apply-template-title"

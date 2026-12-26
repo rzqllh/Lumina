@@ -39,7 +39,7 @@ export const ActiveProjectsGrid: React.FC<ActiveProjectsGridProps> = ({
           </div>
           <div>
             <h2 className="text-sm font-semibold text-text-primary tracking-tight">
-              Active Projects
+              Projects in pipeline
             </h2>
             <p className="text-xs text-text-secondary">{projects.length} in pipeline</p>
           </div>
@@ -61,7 +61,7 @@ export const ActiveProjectsGrid: React.FC<ActiveProjectsGridProps> = ({
         <div className="mt-4">
           <EmptyState
             icon={Briefcase}
-            title="No active projects"
+            title="No projects in pipeline"
             description="Create a project to start tracking production milestones."
             variant="section"
             testId="active-projects-empty-state"

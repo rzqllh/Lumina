@@ -20,7 +20,7 @@ export function DashboardRoute() {
   const { workspaceId } = useWorkspace();
 
   const wsId = workspaceId ?? '';
-  const { data, isLoading, error, refetch } = useDashboardData(wsId);
+  const { data, isLoading, isFetching, error, refetch } = useDashboardData(wsId);
 
   const todayLabel = new Date().toLocaleDateString(undefined, {
     weekday: 'long',
@@ -45,7 +45,11 @@ export function DashboardRoute() {
 
           {/* Operational Attention Summary (Factual only, no cheerleading) */}
           <p className="mt-1 text-xs text-text-secondary">
-            {attentionCount > 0 ? (
+            {error ? (
+              'Attention status unavailable'
+            ) : !data ? (
+              'Checking workspace…'
+            ) : attentionCount > 0 ? (
               <span className="font-medium text-text-primary">
                 <span className="text-status-danger-text font-semibold">
                   {attentionCount} {attentionCount === 1 ? 'item requires' : 'items require'}
@@ -75,52 +79,66 @@ export function DashboardRoute() {
           <button
             type="button"
             onClick={() => refetch()}
+            disabled={isFetching}
             className="flex items-center gap-1.5 text-[11px] font-bold underline cursor-pointer"
           >
             <RefreshCw className="h-3 w-3" strokeWidth={2} />
-            Retry
+            {isFetching ? 'Retrying…' : 'Retry'}
           </button>
         </div>
       )}
 
-      {/* DASH-004 — Workspace Metrics (Level 3: supporting) */}
-      <WorkspaceMetricsGrid
-        metrics={
-          data?.metrics || {
-            activeProjectsCount: 0,
-            unpaidReceivablesTotal: 0,
-            receivedRevenueTotal: 0,
-            sessionsScheduledThisMonth: 0,
-          }
-        }
-        isLoading={isLoading}
-      />
+      {!error && (
+        <>
+          {/* DASH-004 — Workspace Metrics (Level 3: supporting) */}
+          <WorkspaceMetricsGrid
+            metrics={
+              data?.metrics || {
+                activeProjectsCount: 0,
+                unpaidReceivablesTotal: 0,
+                receivedRevenueTotal: 0,
+                sessionsScheduledThisMonth: 0,
+              }
+            }
+            isLoading={isLoading || !data}
+          />
 
-      {/*
+          {/*
         DASH-007 — Desktop Composition
         Mobile: single column (natural stack)
         Tablet+: 2-column operational cockpit — left 2/3 primary urgency, right 1/3 horizon
         Desktop: uses available width intentionally — not a stretched mobile column
       */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Left — Primary operational urgency + workflow focus (2/3) */}
-        <div className="lg:col-span-2 space-y-5">
-          {/* DASH-002 — Needs Attention (Level 1: focal) */}
-          <NeedsAttentionCard items={data?.attentionItems || []} isLoading={isLoading} />
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            {/* Left — Primary operational urgency + workflow focus (2/3) */}
+            <div className="lg:col-span-2 space-y-5">
+              {/* DASH-002 — Needs Attention (Level 1: focal) */}
+              <NeedsAttentionCard
+                items={data?.attentionItems || []}
+                isLoading={isLoading || !data}
+              />
 
-          {/* DASH-003 — Today's Schedule (Level 1/2) */}
-          <TodayAgendaCard items={data?.todayItems || []} isLoading={isLoading} />
+              {/* DASH-003 — Today's Schedule (Level 1/2) */}
+              <TodayAgendaCard items={data?.todayItems || []} isLoading={isLoading || !data} />
 
-          {/* DASH-005 — Active Projects (Level 2) */}
-          <ActiveProjectsGrid projects={data?.activeProjects || []} isLoading={isLoading} />
-        </div>
+              {/* DASH-005 — Active Projects (Level 2) */}
+              <ActiveProjectsGrid
+                projects={data?.activeProjects || []}
+                isLoading={isLoading || !data}
+              />
+            </div>
 
-        {/* Right — Operational horizon + upcoming shoots (1/3) */}
-        <div className="space-y-5">
-          {/* DASH-006 — Upcoming Sessions */}
-          <UpcomingSessionsCard sessions={data?.upcomingSessions || []} isLoading={isLoading} />
-        </div>
-      </div>
+            {/* Right — Operational horizon + upcoming shoots (1/3) */}
+            <div className="space-y-5">
+              {/* DASH-006 — Upcoming Sessions */}
+              <UpcomingSessionsCard
+                sessions={data?.upcomingSessions || []}
+                isLoading={isLoading || !data}
+              />
+            </div>
+          </div>
+        </>
+      )}
     </div>
   );
 }

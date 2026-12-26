@@ -55,7 +55,9 @@ export const UpcomingSessionsCard: React.FC<UpcomingSessionsCardProps> = ({
               Upcoming Shoots
             </h2>
             <p className="text-xs text-text-secondary">
-              {sessions.length > 0 ? `${sessions.length} on horizon` : 'No scheduled sessions'}
+              {sessions.length > 0
+                ? `${sessions.length} in the next 14 days`
+                : 'No scheduled sessions'}
             </p>
           </div>
         </div>

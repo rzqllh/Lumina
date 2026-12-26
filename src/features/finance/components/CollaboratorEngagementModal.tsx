@@ -1,3 +1,4 @@
+import { useModalFocus } from '@/components/ui/use-modal-focus';
 import React, { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -87,6 +88,7 @@ export const CollaboratorEngagementModal: React.FC<CollaboratorEngagementModalPr
     }
   }, [isOpen, initialData, reset, firstCollaboratorId]);
 
+  const modalRef = useModalFocus(isOpen, onClose);
   if (!isOpen) return null;
 
   const handleFormSubmit = async (values: CollaboratorEngagementFormValues) => {
@@ -98,6 +100,8 @@ export const CollaboratorEngagementModal: React.FC<CollaboratorEngagementModalPr
 
   return (
     <div
+      ref={modalRef}
+      tabIndex={-1}
       role="dialog"
       aria-modal="true"
       aria-labelledby="collaborator-modal-title"

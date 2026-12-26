@@ -1,3 +1,5 @@
+import { useModalFocus } from '@/components/ui/use-modal-focus';
+import { localCalendarDate } from '@/lib/calendar-date';
 import React, { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -34,7 +36,7 @@ export const ExpenseFormModal: React.FC<ExpenseFormModalProps> = ({
     defaultValues: {
       label: initialData?.label || '',
       amount: initialData?.amount || 0,
-      date: initialData?.date || new Date().toISOString().split('T')[0],
+      date: initialData?.date || localCalendarDate(),
       category: initialData?.category || '',
       notes: initialData?.notes || '',
     },
@@ -54,7 +56,7 @@ export const ExpenseFormModal: React.FC<ExpenseFormModalProps> = ({
         reset({
           label: '',
           amount: 0,
-          date: new Date().toISOString().split('T')[0],
+          date: localCalendarDate(),
           category: '',
           notes: '',
         });
@@ -62,6 +64,7 @@ export const ExpenseFormModal: React.FC<ExpenseFormModalProps> = ({
     }
   }, [isOpen, initialData, reset]);
 
+  const modalRef = useModalFocus(isOpen, onClose);
   if (!isOpen) return null;
 
   const handleFormSubmit = async (values: ExpenseFormValues) => {
@@ -85,6 +88,8 @@ export const ExpenseFormModal: React.FC<ExpenseFormModalProps> = ({
 
   return (
     <div
+      ref={modalRef}
+      tabIndex={-1}
       role="dialog"
       aria-modal="true"
       aria-labelledby="expense-modal-title"

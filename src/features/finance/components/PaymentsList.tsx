@@ -1,3 +1,4 @@
+import { localCalendarDate } from '@/lib/calendar-date';
 import React, { useState } from 'react';
 import {
   Calendar,
@@ -101,8 +102,7 @@ export const PaymentsList: React.FC<PaymentsListProps> = ({
   const handleTogglePaidStatus = async (payment: Payment) => {
     setActionError(null);
     const newStatus = payment.status === 'paid' ? 'pending' : 'paid';
-    const paidDate =
-      newStatus === 'paid' ? payment.paid_date || new Date().toISOString().split('T')[0] : null;
+    const paidDate = newStatus === 'paid' ? payment.paid_date || localCalendarDate() : null;
 
     try {
       await updateMutation.mutateAsync({

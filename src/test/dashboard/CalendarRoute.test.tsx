@@ -24,7 +24,7 @@ const mockSessions = [
     type: 'shoot',
     custom_type_label: null,
     title: 'Sunset Beach Portrait Session',
-    date: '2026-08-14',
+    date: `${new Date().getFullYear()}-${String(new Date().getMonth() + 1).padStart(2, '0')}-14`,
     start_time: '17:00:00',
     end_time: '19:00:00',
     location: 'Canggu Beach',
@@ -104,5 +104,27 @@ describe('CalendarRoute (DASH-REQ-005)', () => {
 
     expect(screen.getByTestId('calendar-agenda-view')).toBeInTheDocument();
     expect(screen.getByText('Sunset Beach Portrait Session')).toBeInTheDocument();
+  });
+  it('reports failed calendar dependencies instead of a false empty schedule', async () => {
+    vi.mocked(supabase.from).mockImplementation((table: string) => {
+      if (table === 'payments')
+        return createMockQueryBuilder(null, { message: 'Payment data unavailable' }) as never;
+      return createMockQueryBuilder([]) as never;
+    });
+    renderCalendar();
+    expect(await screen.findByTestId('calendar-error')).toBeInTheDocument();
+    expect(screen.queryByTestId('calendar-month-view')).not.toBeInTheDocument();
+  });
+  it('keeps agenda in the selected month', async () => {
+    vi.mocked(supabase.from).mockImplementation(
+      (table: string) => createMockQueryBuilder(table === 'sessions' ? mockSessions : []) as never
+    );
+    renderCalendar();
+    await screen.findByTestId('calendar-month-view');
+    fireEvent.click(screen.getByTestId('view-agenda-btn'));
+    expect(screen.getByText('Sunset Beach Portrait Session')).toBeInTheDocument();
+    fireEvent.click(screen.getByTestId('next-month-btn'));
+    expect(screen.queryByText('Sunset Beach Portrait Session')).not.toBeInTheDocument();
+    expect(screen.getByTestId('calendar-agenda-empty')).toBeInTheDocument();
   });
 });

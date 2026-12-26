@@ -1,3 +1,4 @@
+import { useModalFocus } from '@/components/ui/use-modal-focus';
 import React, { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -63,6 +64,7 @@ export const DeliverableFormModal: React.FC<DeliverableFormModalProps> = ({
     }
   }, [isOpen, initialData, reset]);
 
+  const modalRef = useModalFocus(isOpen, onClose);
   if (!isOpen) return null;
 
   const handleFormSubmit = async (values: DeliverableFormValues) => {
@@ -80,6 +82,8 @@ export const DeliverableFormModal: React.FC<DeliverableFormModalProps> = ({
 
   return (
     <div
+      ref={modalRef}
+      tabIndex={-1}
       role="dialog"
       aria-modal="true"
       aria-labelledby="deliverable-modal-title"

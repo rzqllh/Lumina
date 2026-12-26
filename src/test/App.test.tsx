@@ -193,11 +193,13 @@ describe('Lumina Application Integration & Auth Workflows', () => {
 
     expect(await screen.findByText("Alex Visuals's Workspace")).toBeInTheDocument();
 
+    queryClient.setQueryData(['fixture-session-data'], { synthetic: true });
     const signOutBtn = screen.getByTestId('header-signout-button');
     fireEvent.click(signOutBtn);
 
     await waitFor(() => {
       expect(supabase.auth.signOut).toHaveBeenCalledTimes(1);
+      expect(queryClient.getQueryData(['fixture-session-data'])).toBeUndefined();
     });
   });
 });
