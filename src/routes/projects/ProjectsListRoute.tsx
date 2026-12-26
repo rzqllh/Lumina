@@ -5,6 +5,7 @@ import { useProjects, ProjectCard } from '@/features/projects';
 import { PageHeader } from '@/components/ui/page-header';
 import { FilterSegmentedControl } from '@/components/ui/filter-segmented-control';
 import { EmptyState } from '@/components/ui/empty-state';
+import { useListMotion } from '@/lib/workspace-motion';
 
 /**
  * PROJ-001 — Page Header: title + description + Create Project action
@@ -17,7 +18,7 @@ export function ProjectsListRoute() {
   const [statusFilter, setStatusFilter] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
 
-  const { data: projects = [], isLoading, error, refetch } = useProjects(statusFilter);
+  const { data: projects = [], isLoading, isFetching, error, refetch } = useProjects(statusFilter);
 
   const filteredProjects = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
@@ -35,6 +36,8 @@ export function ProjectsListRoute() {
       return matchTitle || matchClient || matchNumber;
     });
   }, [projects, searchQuery]);
+
+  const listRef = useListMotion(filteredProjects.map((item) => item.id));
 
   const filterOptions = [
     { id: 'all', label: 'All' },
@@ -54,11 +57,11 @@ export function ProjectsListRoute() {
             type="button"
             data-testid="create-project-btn"
             onClick={() => navigate('/projects/new')}
-            className="inline-flex cursor-pointer items-center gap-2 rounded-md bg-primary px-4 text-xs font-semibold text-primary-foreground border border-transparent hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="motion-press inline-flex cursor-pointer items-center gap-2 rounded-md bg-primary px-4 text-xs font-semibold text-primary-foreground border border-transparent hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             style={{
               height: 'var(--control-height-mobile)',
               borderRadius: 'var(--radius-md)',
-              transition: `background-color var(--duration-fast)`,
+              transition: `background-color var(--duration-fast), scale var(--duration-fast)`,
             }}
           >
             <Plus className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
@@ -106,6 +109,9 @@ export function ProjectsListRoute() {
       {isLoading ? (
         <div
           data-testid="projects-loading-skeleton"
+          role="status"
+          aria-label="Loading projects"
+          aria-live="polite"
           className="grid grid-cols-1 gap-3 sm:grid-cols-2"
         >
           {[1, 2, 3, 4].map((i) => (
@@ -120,6 +126,7 @@ export function ProjectsListRoute() {
         <div
           role="alert"
           data-testid="projects-error-state"
+          aria-busy={isFetching}
           className="flex flex-col items-center justify-center rounded-xl border p-8 text-center bg-surface border-border"
         >
           <AlertCircle className="h-7 w-7 text-status-danger-text mb-2" strokeWidth={1.5} />
@@ -128,11 +135,16 @@ export function ProjectsListRoute() {
           <button
             type="button"
             onClick={() => refetch()}
-            className="mt-4 inline-flex cursor-pointer items-center gap-1.5 rounded-md bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground"
+            disabled={isFetching}
+            className="motion-press mt-4 inline-flex cursor-pointer items-center gap-1.5 rounded-md bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground"
             style={{ borderRadius: 'var(--radius-md)' }}
           >
-            <RefreshCw className="h-3.5 w-3.5" strokeWidth={2} />
-            Retry
+            <RefreshCw
+              className={`h-3.5 w-3.5 ${isFetching ? 'animate-spin' : ''}`}
+              strokeWidth={2}
+              aria-hidden="true"
+            />
+            {isFetching ? 'Retrying…' : 'Retry'}
           </button>
         </div>
       ) : filteredProjects.length === 0 ? (
@@ -150,7 +162,12 @@ export function ProjectsListRoute() {
         />
       ) : (
         /* PROJ-003 — Project grid */
-        <div data-testid="projects-grid" className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <div
+          ref={listRef}
+          data-testid="projects-grid"
+          aria-busy={isFetching}
+          className="grid grid-cols-1 gap-3 sm:grid-cols-2"
+        >
           {filteredProjects.map((project) => (
             <ProjectCard key={project.id} project={project} />
           ))}

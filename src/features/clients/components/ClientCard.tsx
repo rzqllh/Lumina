@@ -25,6 +25,7 @@ export const ClientCard: React.FC<ClientCardProps> = ({ client }) => {
       role="button"
       tabIndex={0}
       data-testid={`client-card-${client.id}`}
+      data-motion-key={client.id}
       onClick={() => navigate(`/clients/${client.id}`)}
       onKeyDown={(e) => {
         if (e.key === 'Enter' || e.key === ' ') {
@@ -32,10 +33,11 @@ export const ClientCard: React.FC<ClientCardProps> = ({ client }) => {
           navigate(`/clients/${client.id}`);
         }
       }}
-      className="group flex flex-col justify-between rounded-xl border border-border bg-surface p-4 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      className="motion-press group flex flex-col justify-between rounded-xl border border-border bg-surface p-4 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       style={{
         transition: `border-color var(--duration-fast) var(--ease-standard),
-                     background-color var(--duration-fast) var(--ease-standard)`,
+                     background-color var(--duration-fast) var(--ease-standard),
+                     scale var(--duration-fast) var(--ease-standard)`,
         borderRadius: 'var(--radius-xl)',
       }}
       onMouseEnter={(e) => {

@@ -126,4 +126,16 @@ describe('ProjectsListRoute (PROJ-REQ-001 / PROJ-REQ-008)', () => {
       expect(screen.getByTestId('new-project-page')).toBeInTheDocument();
     });
   });
+  it('announces real fetch failure and recovers through Retry', async () => {
+    vi.mocked(supabase.from)
+      .mockReturnValueOnce(
+        createMockQueryBuilder(null, { message: 'Synthetic request failed' }) as never
+      )
+      .mockReturnValue(createMockQueryBuilder([mockProjectList[0]]) as never);
+    renderProjectsList();
+    expect(await screen.findByRole('alert')).toHaveTextContent('Synthetic request failed');
+    fireEvent.click(screen.getByRole('button', { name: 'Retry' }));
+    expect(await screen.findByTestId(`project-card-${mockProjectList[0].id}`)).toBeInTheDocument();
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  });
 });

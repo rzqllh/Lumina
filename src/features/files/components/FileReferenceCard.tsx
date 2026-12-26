@@ -40,6 +40,7 @@ export const FileReferenceCard: React.FC<FileReferenceCardProps> = ({
   return (
     <div
       data-testid={`file-reference-card-${file.id}`}
+      data-motion-key={file.id}
       className="group flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-border bg-surface p-4 transition-all hover:border-border-subtle shadow-2xs"
     >
       <div className="flex items-start gap-3 min-w-0 flex-1">
@@ -89,7 +90,7 @@ export const FileReferenceCard: React.FC<FileReferenceCardProps> = ({
           target="_blank"
           rel="noopener noreferrer"
           data-testid={`open-file-link-${file.id}`}
-          className="flex items-center gap-1.5 rounded-lg border border-border bg-surface px-3 py-1.5 text-xs font-semibold text-primary-text hover:bg-primary-subtle transition-colors cursor-pointer shadow-subtle"
+          className="flex items-center gap-1.5 rounded-lg border border-border bg-surface px-3 py-1.5 text-xs font-semibold text-primary-text hover:bg-primary-subtle motion-press cursor-pointer shadow-subtle"
         >
           <ExternalLink className="h-3.5 w-3.5" strokeWidth={1.75} />
           <span>Open Link</span>
@@ -100,7 +101,7 @@ export const FileReferenceCard: React.FC<FileReferenceCardProps> = ({
             type="button"
             data-testid={`delete-file-btn-${file.id}`}
             onClick={() => onDelete(file.id)}
-            className="flex h-8 w-8 items-center justify-center rounded-lg border border-status-danger-border bg-surface text-status-danger-text hover:bg-status-danger-subtle transition-colors cursor-pointer"
+            className="flex h-8 w-8 items-center justify-center rounded-lg border border-status-danger-border bg-surface text-status-danger-text hover:bg-status-danger-subtle motion-press cursor-pointer"
           >
             <Trash2 className="h-4 w-4" strokeWidth={1.75} />
           </button>

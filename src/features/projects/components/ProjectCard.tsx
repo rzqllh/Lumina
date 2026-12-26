@@ -23,6 +23,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
       role="button"
       tabIndex={0}
       data-testid={`project-card-${project.id}`}
+      data-motion-key={project.id}
       onClick={() => navigate(`/projects/${project.id}`)}
       onKeyDown={(e) => {
         if (e.key === 'Enter' || e.key === ' ') {
@@ -30,10 +31,11 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
           navigate(`/projects/${project.id}`);
         }
       }}
-      className="group flex flex-col justify-between rounded-xl border border-border bg-surface p-4 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      className="motion-press group flex flex-col justify-between rounded-xl border border-border bg-surface p-4 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       style={{
         transition: `border-color var(--duration-fast) var(--ease-standard),
-                     background-color var(--duration-fast) var(--ease-standard)`,
+                     background-color var(--duration-fast) var(--ease-standard),
+                     scale var(--duration-fast) var(--ease-standard)`,
         borderRadius: 'var(--radius-xl)',
       }}
       onMouseEnter={(e) => {
