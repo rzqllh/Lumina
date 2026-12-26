@@ -1,3 +1,4 @@
+import { useModalFocus } from '@/components/ui/use-modal-focus';
 import React, { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -46,6 +47,9 @@ export const RevisionModal: React.FC<RevisionModalProps> = ({
     }
   }, [isOpen, reset]);
 
+  const modalRef = useModalFocus(isOpen && Boolean(deliverable), () => {
+    if (!isSubmitting) onClose();
+  });
   if (!isOpen || !deliverable) return null;
 
   const handleFormSubmit = async (values: RevisionFormValues) => {
@@ -58,6 +62,8 @@ export const RevisionModal: React.FC<RevisionModalProps> = ({
 
   return (
     <div
+      ref={modalRef}
+      tabIndex={-1}
       role="dialog"
       aria-modal="true"
       aria-labelledby="revision-modal-title"

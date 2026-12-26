@@ -143,7 +143,7 @@ export function CalendarRoute() {
       <CalendarFilterBar
         currentFilter={categoryFilter}
         onFilterChange={setCategoryFilter}
-        counts={counts}
+        counts={isLoading || error ? undefined : counts}
       />
 
       {/* Error alert */}

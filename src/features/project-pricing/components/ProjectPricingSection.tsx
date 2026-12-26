@@ -1,3 +1,4 @@
+import { useModalFocus } from '@/components/ui/use-modal-focus';
 import { useState } from 'react';
 import { useServices } from '@/features/catalog';
 import { useProjectServices } from '../hooks/useProjectServices';
@@ -107,6 +108,12 @@ export function ProjectPricingSection({ projectId }: ProjectPricingSectionProps)
     removeMutation.isPending ||
     applyPackageMutation.isPending;
 
+  const showList =
+    view.mode === 'list' || view.mode === 'confirm-remove' || view.mode === 'pick-package';
+  const removeDialogRef = useModalFocus(view.mode === 'confirm-remove', () => {
+    if (!isMutating) setView({ mode: 'list' });
+  });
+
   const mutationError =
     addServiceSnapshotMutation.error?.message ||
     addCustomLineMutation.error?.message ||
@@ -130,7 +137,7 @@ export function ProjectPricingSection({ projectId }: ProjectPricingSectionProps)
           </h2>
         </div>
 
-        {view.mode === 'list' && (
+        {showList && (
           <div className="flex items-center gap-2">
             <button
               type="button"
@@ -166,7 +173,7 @@ export function ProjectPricingSection({ projectId }: ProjectPricingSectionProps)
       )}
 
       {/* Main list view */}
-      {view.mode === 'list' && (
+      {showList && (
         <>
           {isLoading && (
             <div
@@ -264,36 +271,42 @@ export function ProjectPricingSection({ projectId }: ProjectPricingSectionProps)
       {/* Remove confirmation */}
       {view.mode === 'confirm-remove' && (
         <div
-          role="dialog"
+          ref={removeDialogRef}
+          tabIndex={-1}
+          role="alertdialog"
           aria-modal="true"
+          aria-describedby="remove-confirm-desc"
           aria-labelledby="remove-confirm-title"
-          className="rounded-2xl border border-status-danger/25 bg-surface p-5 shadow-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4 animate-in fade-in"
         >
-          <h3 id="remove-confirm-title" className="text-sm font-bold text-text-primary mb-1">
-            Remove service?
-          </h3>
-          <p className="text-xs text-text-secondary mb-4">
-            <strong>{view.projectService.label}</strong> will be permanently removed from this
-            project. No catalog items will be affected.
-          </p>
-          <div className="flex gap-2">
-            <button
-              type="button"
-              onClick={() => setView({ mode: 'list' })}
-              disabled={isMutating}
-              className="flex-1 cursor-pointer rounded-xl border border-border bg-surface px-4 py-2.5 text-xs font-semibold text-text-secondary hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
-            >
-              Cancel
-            </button>
-            <button
-              type="button"
-              data-testid="confirm-remove-btn"
-              onClick={handleConfirmRemove}
-              disabled={isMutating}
-              className="flex-1 cursor-pointer rounded-xl bg-status-danger px-4 py-2.5 text-xs font-semibold text-white shadow-xs hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.99] disabled:opacity-50"
-            >
-              {isMutating ? 'Removing…' : 'Remove Service'}
-            </button>
+          <div className="w-full max-w-md rounded-xl border border-status-danger/25 bg-surface p-5 shadow-sheet">
+            <h3 id="remove-confirm-title" className="text-sm font-bold text-text-primary mb-1">
+              Remove service?
+            </h3>
+            <p id="remove-confirm-desc" className="text-xs text-text-secondary mb-4">
+              <strong>{view.projectService.label}</strong> will be permanently removed from this
+              project. No catalog items will be affected.
+            </p>
+            <div className="flex gap-2">
+              <button
+                type="button"
+                data-modal-initial-focus
+                onClick={() => setView({ mode: 'list' })}
+                disabled={isMutating}
+                className="flex-1 cursor-pointer rounded-xl border border-border bg-surface px-4 py-2.5 text-xs font-semibold text-text-secondary hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                data-testid="confirm-remove-btn"
+                onClick={handleConfirmRemove}
+                disabled={isMutating}
+                className="flex-1 cursor-pointer rounded-xl bg-status-danger px-4 py-2.5 text-xs font-semibold text-white shadow-xs hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.99] disabled:opacity-50"
+              >
+                {isMutating ? 'Removing…' : 'Remove Service'}
+              </button>
+            </div>
           </div>
         </div>
       )}

@@ -114,6 +114,8 @@ describe('CalendarRoute (DASH-REQ-005)', () => {
     renderCalendar();
     expect(await screen.findByTestId('calendar-error')).toBeInTheDocument();
     expect(screen.queryByTestId('calendar-month-view')).not.toBeInTheDocument();
+    expect(screen.getByTestId('filter-all')).toHaveTextContent(/^All$/);
+    expect(screen.getByTestId('filter-payments')).toHaveTextContent(/^Payments$/);
   });
   it('keeps agenda in the selected month', async () => {
     vi.mocked(supabase.from).mockImplementation(

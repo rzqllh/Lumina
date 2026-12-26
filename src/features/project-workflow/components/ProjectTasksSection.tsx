@@ -1,3 +1,4 @@
+import { useModalFocus } from '@/components/ui/use-modal-focus';
 import React, { useState } from 'react';
 import { CheckSquare, Plus, Loader2, AlertTriangle } from 'lucide-react';
 import { useProjectTasks } from '../hooks/useProjectTasks';
@@ -122,6 +123,10 @@ export const ProjectTasksSection: React.FC<ProjectTasksSectionProps> = ({
     });
     setDeletingTaskId(null);
   };
+
+  const deleteDialogRef = useModalFocus(Boolean(deletingTaskId), () => {
+    if (!isDeletingTask) setDeletingTaskId(null);
+  });
 
   return (
     <section
@@ -313,20 +318,26 @@ export const ProjectTasksSection: React.FC<ProjectTasksSectionProps> = ({
       {deletingTaskId && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs"
-          role="dialog"
+          ref={deleteDialogRef}
+          tabIndex={-1}
+          role="alertdialog"
           aria-modal="true"
+          aria-describedby="delete-task-desc"
+          aria-label="Delete action item?"
         >
           <div className="w-full max-w-sm p-5 bg-surface border border-border rounded-xl shadow-sheet space-y-3">
             <div className="flex items-center gap-2 text-status-danger-text">
               <AlertTriangle className="w-4 h-4" strokeWidth={1.75} />
               <h3 className="text-sm font-semibold text-text-primary">Delete Action Item?</h3>
             </div>
-            <p className="text-xs text-text-secondary leading-relaxed">
+            <p id="delete-task-desc" className="text-xs text-text-secondary leading-relaxed">
               Are you sure you want to delete this task? This action cannot be undone.
             </p>
             <div className="flex items-center justify-end gap-2 pt-2">
               <button
                 type="button"
+                data-modal-initial-focus
+                disabled={isDeletingTask}
                 onClick={() => setDeletingTaskId(null)}
                 className="px-3 py-1.5 text-xs text-text-secondary hover:text-text-primary cursor-pointer"
               >

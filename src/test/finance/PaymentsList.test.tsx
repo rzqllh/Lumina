@@ -129,4 +129,23 @@ describe('PaymentsList (FIN-REQ-001 / FIN-REQ-002)', () => {
     expect(screen.queryByTestId('add-payment-btn')).not.toBeInTheDocument();
     expect(screen.queryByTestId('delete-payment-pay-1-btn')).not.toBeInTheDocument();
   });
+  it('keeps destructive confirmation keyboard-contained and cancels without mutation', async () => {
+    const builder = createMockQueryBuilder(mockPayments);
+    vi.mocked(supabase.from).mockReturnValue(builder as never);
+    renderList();
+    const trigger = await screen.findByTestId('delete-payment-pay-1-btn');
+    trigger.focus();
+    fireEvent.click(trigger);
+    const dialog = screen.getByRole('alertdialog', { name: 'Delete Payment Milestone?' });
+    const cancel = screen.getByRole('button', { name: 'Cancel' });
+    expect(cancel).toHaveFocus();
+    fireEvent.keyDown(document, { key: 'Tab', shiftKey: true });
+    expect(screen.getByTestId('confirm-delete-payment-btn')).toHaveFocus();
+    fireEvent.keyDown(document, { key: 'Tab' });
+    expect(cancel).toHaveFocus();
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(dialog).not.toBeInTheDocument();
+    expect(trigger).toHaveFocus();
+    expect(builder.delete).not.toHaveBeenCalled();
+  });
 });

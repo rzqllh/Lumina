@@ -1,3 +1,4 @@
+import { useModalFocus } from '@/components/ui/use-modal-focus';
 import React, { useState } from 'react';
 import { Calendar, Plus, Clock, AlertCircle } from 'lucide-react';
 import { useProjectSessions } from '../hooks/useSessions';
@@ -114,6 +115,10 @@ export const ProjectSessionsSection: React.FC<ProjectSessionsSectionProps> = ({
       setActionError(err instanceof Error ? err.message : 'Failed to delete session');
     }
   };
+
+  const deleteDialogRef = useModalFocus(Boolean(sessionToDelete), () => {
+    if (!deleteMutation.isPending) setSessionToDelete(null);
+  });
 
   return (
     <div data-testid="project-sessions-section" className="space-y-4">
@@ -253,8 +258,11 @@ export const ProjectSessionsSection: React.FC<ProjectSessionsSectionProps> = ({
       {/* Delete Confirmation Dialog */}
       {sessionToDelete && (
         <div
-          role="dialog"
+          ref={deleteDialogRef}
+          tabIndex={-1}
+          role="alertdialog"
           aria-modal="true"
+          aria-describedby="delete-session-desc"
           aria-labelledby="delete-session-title"
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-xs animate-in fade-in"
         >
@@ -262,12 +270,14 @@ export const ProjectSessionsSection: React.FC<ProjectSessionsSectionProps> = ({
             <h3 id="delete-session-title" className="text-base font-semibold text-text-primary">
               Delete Session?
             </h3>
-            <p className="text-xs text-text-secondary">
+            <p id="delete-session-desc" className="text-xs text-text-secondary">
               Are you sure you want to remove this session? This action cannot be undone.
             </p>
             <div className="flex items-center justify-end gap-2 pt-2">
               <button
                 type="button"
+                data-modal-initial-focus
+                disabled={deleteMutation.isPending}
                 onClick={() => setSessionToDelete(null)}
                 className="cursor-pointer rounded-lg border border-border bg-surface px-3 py-1.5 text-xs font-semibold text-text-secondary hover:bg-surface-muted transition-colors"
               >

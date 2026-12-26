@@ -1,3 +1,4 @@
+import { useModalFocus } from '@/components/ui/use-modal-focus';
 import React, { useState } from 'react';
 import { Calendar, Tag, Edit2, Trash2, Plus, AlertCircle, Receipt } from 'lucide-react';
 import { ExpenseFormModal } from './ExpenseFormModal';
@@ -109,6 +110,10 @@ export const ExpensesList: React.FC<ExpensesListProps> = ({
       return dateStr;
     }
   };
+
+  const deleteDialogRef = useModalFocus(Boolean(expenseToDelete), () => {
+    if (!deleteMutation.isPending) setExpenseToDelete(null);
+  });
 
   return (
     <div data-testid="expenses-list-container" className="space-y-4">
@@ -304,8 +309,11 @@ export const ExpensesList: React.FC<ExpensesListProps> = ({
       {/* Delete Confirmation Dialog */}
       {expenseToDelete && (
         <div
-          role="dialog"
+          ref={deleteDialogRef}
+          tabIndex={-1}
+          role="alertdialog"
           aria-modal="true"
+          aria-describedby="delete-expense-desc"
           aria-labelledby="delete-expense-title"
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-xs animate-in fade-in"
         >
@@ -313,12 +321,14 @@ export const ExpensesList: React.FC<ExpensesListProps> = ({
             <h3 id="delete-expense-title" className="text-base font-semibold text-text-primary">
               Delete Project Expense?
             </h3>
-            <p className="text-xs text-text-secondary">
+            <p id="delete-expense-desc" className="text-xs text-text-secondary">
               Are you sure you want to remove this expense record?
             </p>
             <div className="flex items-center justify-end gap-2 pt-2">
               <button
                 type="button"
+                data-modal-initial-focus
+                disabled={deleteMutation.isPending}
                 onClick={() => setExpenseToDelete(null)}
                 className="cursor-pointer rounded-lg border border-border bg-surface px-3 py-1.5 text-xs font-semibold text-text-secondary hover:bg-surface-muted transition-colors"
               >

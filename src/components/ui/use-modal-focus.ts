@@ -23,7 +23,8 @@ export function useModalFocus(open: boolean, onClose: () => void) {
           item.tabIndex >= 0 &&
           getComputedStyle(item).visibility !== 'hidden'
       );
-    panel.focus({ preventScroll: true });
+    const initial = panel.querySelector<HTMLElement>('[data-modal-initial-focus]:not([disabled])');
+    (initial ?? panel).focus({ preventScroll: true });
     const handleKey = (event: KeyboardEvent) => {
       if (!active()) return;
       if (event.key === 'Escape') {

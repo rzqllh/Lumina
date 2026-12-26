@@ -200,13 +200,19 @@ describe('ProjectPricingSection (F-PRICING-001)', () => {
     const removeBtn = await screen.findByTestId(
       `remove-project-service-${mockProjectServices[0].id}`
     );
+    removeBtn.focus();
     fireEvent.click(removeBtn);
 
     await waitFor(() => {
       expect(screen.getByTestId('confirm-remove-btn')).toBeInTheDocument();
     });
 
-    expect(screen.getByText('Remove service?')).toBeInTheDocument();
+    const confirmation = screen.getByRole('alertdialog', { name: 'Remove service?' });
+    expect(confirmation).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Cancel' })).toHaveFocus();
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(confirmation).not.toBeInTheDocument();
+    expect(removeBtn).toHaveFocus();
   });
 
   it('PRICE-REQ-002: opens Add Service form from header CTA', async () => {
