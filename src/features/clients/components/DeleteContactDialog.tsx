@@ -1,3 +1,4 @@
+import { useModalFocus } from '@/components/ui/use-modal-focus';
 import React from 'react';
 import { AlertTriangle } from 'lucide-react';
 
@@ -16,10 +17,15 @@ export const DeleteContactDialog: React.FC<DeleteContactDialogProps> = ({
   onCancel,
   isDeleting = false,
 }) => {
+  const modalRef = useModalFocus(isOpen, () => {
+    if (!isDeleting) onCancel();
+  });
   if (!isOpen) return null;
 
   return (
     <div
+      ref={modalRef}
+      tabIndex={-1}
       role="alertdialog"
       aria-modal="true"
       aria-labelledby="delete-dialog-title"
@@ -47,6 +53,7 @@ export const DeleteContactDialog: React.FC<DeleteContactDialogProps> = ({
         <div className="mt-6 flex items-center justify-end gap-2.5">
           <button
             type="button"
+            data-modal-initial-focus
             onClick={onCancel}
             disabled={isDeleting}
             className="cursor-pointer rounded-lg border border-border bg-surface px-4 py-2 text-xs font-semibold text-text-secondary transition-colors hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"

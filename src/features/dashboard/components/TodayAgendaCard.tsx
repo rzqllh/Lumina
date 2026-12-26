@@ -102,7 +102,7 @@ export const TodayAgendaCard: React.FC<TodayAgendaCardProps> = ({
           <EmptyState
             icon={Calendar}
             title="Nothing scheduled today"
-            description="Enjoy your focus time for editing or pre-production planning."
+            description="No scheduled sessions, due tasks or expected payments in the active and draft pipeline."
             variant="section"
             testId="today-empty-state"
           />

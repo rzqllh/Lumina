@@ -15,7 +15,7 @@ export const AppShell: React.FC = () => {
       <Header />
       <main
         ref={motionRef}
-        className="flex-1 mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 md:px-8 md:py-8"
+        className="flex-1 mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 md:py-8"
         style={{
           paddingBottom: 'calc(5.5rem + env(safe-area-inset-bottom))',
         }}

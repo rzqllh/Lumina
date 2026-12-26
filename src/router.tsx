@@ -4,29 +4,15 @@ import { ProtectedRoute } from '@/components/auth/ProtectedRoute';
 import { PublicOnlyRoute } from '@/components/auth/PublicOnlyRoute';
 import { LoginRoute } from '@/routes/auth/LoginRoute';
 import { AuthCallbackRoute } from '@/routes/auth/AuthCallbackRoute';
-import { DashboardRoute } from '@/routes/dashboard/DashboardRoute';
-import { CalendarRoute } from '@/routes/calendar/CalendarRoute';
-import { ClientsListRoute } from '@/routes/clients/ClientsListRoute';
-import { ClientNewRoute } from '@/routes/clients/ClientNewRoute';
-import { ClientDetailRoute } from '@/routes/clients/ClientDetailRoute';
-import { ClientEditRoute } from '@/routes/clients/ClientEditRoute';
-import { ProjectsListRoute } from '@/routes/projects/ProjectsListRoute';
-import { ProjectNewRoute } from '@/routes/projects/ProjectNewRoute';
-import { ProjectDetailRoute } from '@/routes/projects/ProjectDetailRoute';
-import { ProjectEditRoute } from '@/routes/projects/ProjectEditRoute';
-import { ServicesListRoute } from '@/routes/catalog/ServicesListRoute';
-import { ServiceNewRoute } from '@/routes/catalog/ServiceNewRoute';
-import { ServiceEditRoute } from '@/routes/catalog/ServiceEditRoute';
-import { PackagesListRoute } from '@/routes/catalog/PackagesListRoute';
-import { PackageNewRoute } from '@/routes/catalog/PackageNewRoute';
-import { PackageEditRoute } from '@/routes/catalog/PackageEditRoute';
-import { WorkflowTemplatesRoute } from '@/routes/catalog/WorkflowTemplatesRoute';
-import { SettingsRoute } from '@/routes/settings/SettingsRoute';
-import { GuideRoute } from '@/routes/settings/GuideRoute';
-import { CollaboratorsRoute } from '@/routes/settings/CollaboratorsRoute';
-import { PublicBriefIntakeRoute } from '@/routes/briefs/PublicBriefIntakeRoute';
 
-import { PublicProjectStatusRoute } from '@/routes/portal/PublicProjectStatusRoute';
+const routeLoading = (
+  <div
+    className="min-h-[100dvh] grid place-items-center bg-background text-sm text-text-muted"
+    role="status"
+  >
+    Loading Lumina…
+  </div>
+);
 
 export const router = createBrowserRouter([
   // Public-only Authentication Routes
@@ -46,6 +32,7 @@ export const router = createBrowserRouter([
   // Authenticated Owner Shell Routes (Protected by ProtectedRoute)
   {
     path: '/',
+    hydrateFallbackElement: routeLoading,
     element: (
       <ProtectedRoute>
         <AppShell />
@@ -55,98 +42,143 @@ export const router = createBrowserRouter([
       // Real Daily Operating Dashboard (Feature #10)
       {
         index: true,
-        element: <DashboardRoute />,
+        lazy: async () => ({
+          Component: (await import('@/routes/dashboard/DashboardRoute')).DashboardRoute,
+        }),
       },
       // Real Projects & Engagements Module
       {
         path: 'projects',
-        element: <ProjectsListRoute />,
+        lazy: async () => ({
+          Component: (await import('@/routes/projects/ProjectsListRoute')).ProjectsListRoute,
+        }),
       },
       {
         path: 'projects/new',
-        element: <ProjectNewRoute />,
+        lazy: async () => ({
+          Component: (await import('@/routes/projects/ProjectNewRoute')).ProjectNewRoute,
+        }),
       },
       {
         path: 'projects/:projectId',
-        element: <ProjectDetailRoute />,
+        lazy: async () => ({
+          Component: (await import('@/routes/projects/ProjectDetailRoute')).ProjectDetailRoute,
+        }),
       },
       {
         path: 'projects/:projectId/edit',
-        element: <ProjectEditRoute />,
+        lazy: async () => ({
+          Component: (await import('@/routes/projects/ProjectEditRoute')).ProjectEditRoute,
+        }),
       },
       // Real Production Calendar Module (Feature #10)
       {
         path: 'calendar',
-        element: <CalendarRoute />,
+        lazy: async () => ({
+          Component: (await import('@/routes/calendar/CalendarRoute')).CalendarRoute,
+        }),
       },
       // Real Clients & Contacts Module
       {
         path: 'clients',
-        element: <ClientsListRoute />,
+        lazy: async () => ({
+          Component: (await import('@/routes/clients/ClientsListRoute')).ClientsListRoute,
+        }),
       },
       {
         path: 'clients/new',
-        element: <ClientNewRoute />,
+        lazy: async () => ({
+          Component: (await import('@/routes/clients/ClientNewRoute')).ClientNewRoute,
+        }),
       },
       {
         path: 'clients/:clientId',
-        element: <ClientDetailRoute />,
+        lazy: async () => ({
+          Component: (await import('@/routes/clients/ClientDetailRoute')).ClientDetailRoute,
+        }),
       },
       {
         path: 'clients/:clientId/edit',
-        element: <ClientEditRoute />,
+        lazy: async () => ({
+          Component: (await import('@/routes/clients/ClientEditRoute')).ClientEditRoute,
+        }),
       },
       // Real Services & Packages Catalog Module
       {
         path: 'services',
-        element: <ServicesListRoute />,
+        lazy: async () => ({
+          Component: (await import('@/routes/catalog/ServicesListRoute')).ServicesListRoute,
+        }),
       },
       {
         path: 'services/new',
-        element: <ServiceNewRoute />,
+        lazy: async () => ({
+          Component: (await import('@/routes/catalog/ServiceNewRoute')).ServiceNewRoute,
+        }),
       },
       {
         path: 'services/:serviceId/edit',
-        element: <ServiceEditRoute />,
+        lazy: async () => ({
+          Component: (await import('@/routes/catalog/ServiceEditRoute')).ServiceEditRoute,
+        }),
       },
       {
         path: 'packages',
-        element: <PackagesListRoute />,
+        lazy: async () => ({
+          Component: (await import('@/routes/catalog/PackagesListRoute')).PackagesListRoute,
+        }),
       },
       {
         path: 'packages/new',
-        element: <PackageNewRoute />,
+        lazy: async () => ({
+          Component: (await import('@/routes/catalog/PackageNewRoute')).PackageNewRoute,
+        }),
       },
       {
         path: 'packages/:packageId/edit',
-        element: <PackageEditRoute />,
+        lazy: async () => ({
+          Component: (await import('@/routes/catalog/PackageEditRoute')).PackageEditRoute,
+        }),
       },
       // Real Workflow Templates Catalog Module
       {
         path: 'workflows',
-        element: <WorkflowTemplatesRoute />,
+        lazy: async () => ({
+          Component: (await import('@/routes/catalog/WorkflowTemplatesRoute'))
+            .WorkflowTemplatesRoute,
+        }),
       },
       // Real Crew & Collaborators Catalog Module (STAB-P1-001)
       {
         path: 'collaborators',
-        element: <CollaboratorsRoute />,
+        lazy: async () => ({
+          Component: (await import('@/routes/settings/CollaboratorsRoute')).CollaboratorsRoute,
+        }),
       },
       {
         path: 'settings/collaborators',
-        element: <CollaboratorsRoute />,
+        lazy: async () => ({
+          Component: (await import('@/routes/settings/CollaboratorsRoute')).CollaboratorsRoute,
+        }),
       },
       // Workspace Settings Hub & Guide
       {
         path: 'settings',
-        element: <SettingsRoute />,
+        lazy: async () => ({
+          Component: (await import('@/routes/settings/SettingsRoute')).SettingsRoute,
+        }),
       },
       {
         path: 'settings/guide',
-        element: <GuideRoute />,
+        lazy: async () => ({
+          Component: (await import('@/routes/settings/GuideRoute')).GuideRoute,
+        }),
       },
       {
         path: 'guide',
-        element: <GuideRoute />,
+        lazy: async () => ({
+          Component: (await import('@/routes/settings/GuideRoute')).GuideRoute,
+        }),
       },
     ],
   },
@@ -154,11 +186,18 @@ export const router = createBrowserRouter([
   // Public Anonymous Projection Routes (Isolated Shell, No Auth Required)
   {
     path: '/share/:token',
-    element: <PublicProjectStatusRoute />,
+    hydrateFallbackElement: routeLoading,
+    lazy: async () => ({
+      Component: (await import('@/routes/portal/PublicProjectStatusRoute'))
+        .PublicProjectStatusRoute,
+    }),
   },
   {
     path: '/brief/:token',
-    element: <PublicBriefIntakeRoute />,
+    hydrateFallbackElement: routeLoading,
+    lazy: async () => ({
+      Component: (await import('@/routes/briefs/PublicBriefIntakeRoute')).PublicBriefIntakeRoute,
+    }),
   },
 
   // Catch-all route

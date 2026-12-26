@@ -1,3 +1,4 @@
+import { localCalendarDate } from '@/lib/calendar-date';
 import React, { useState } from 'react';
 import { DayDetailModal } from './DayDetailModal';
 import type { CalendarEvent } from '../types';
@@ -24,7 +25,7 @@ export const CalendarMonthView: React.FC<CalendarMonthViewProps> = ({
   const startingDayOfWeek = firstDayOfMonth.getDay(); // 0 = Sun, 1 = Mon ...
   const daysInMonth = lastDayOfMonth.getDate();
 
-  const todayStr = new Date().toISOString().split('T')[0];
+  const todayStr = localCalendarDate();
 
   // Group events by date string "YYYY-MM-DD"
   const eventsByDate = events.reduce<Record<string, CalendarEvent[]>>((acc, event) => {

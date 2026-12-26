@@ -1,3 +1,4 @@
+import { useModalFocus } from '@/components/ui/use-modal-focus';
 import React, { useState } from 'react';
 import {
   useGenerateProjectStatusShareLink,
@@ -53,6 +54,7 @@ export const ShareProjectStatusModal: React.FC<ShareProjectStatusModalProps> = (
     }
   }, [isOpen, projectId]);
 
+  const modalRef = useModalFocus(isOpen, onClose);
   if (!isOpen) return null;
 
   async function handleCopy() {
@@ -73,6 +75,11 @@ export const ShareProjectStatusModal: React.FC<ShareProjectStatusModalProps> = (
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-xs">
       <div
+        ref={modalRef}
+        tabIndex={-1}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Share Project Status"
         data-testid="share-project-status-modal"
         className="w-full max-w-lg rounded-xl border border-border bg-surface p-6 shadow-sheet space-y-5 animate-in fade-in zoom-in-95 duration-150 overflow-hidden"
       >

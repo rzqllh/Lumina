@@ -19,7 +19,7 @@ export function CalendarRoute() {
   const { workspaceId } = useWorkspace();
   const wsId = workspaceId ?? '';
 
-  const { data: events = [], isLoading, error, refetch } = useCalendarEvents(wsId);
+  const { data: events = [], isLoading, isFetching, error, refetch } = useCalendarEvents(wsId);
 
   const [currentDate, setCurrentDate] = useState(new Date());
   const [viewMode, setViewMode] = useState<'month' | 'agenda'>('month');
@@ -38,7 +38,9 @@ export function CalendarRoute() {
     year: 'numeric',
   });
 
-  const filteredEvents = events.filter((e) => {
+  const monthPrefix = `${currentDate.getFullYear()}-${String(currentDate.getMonth() + 1).padStart(2, '0')}`;
+  const monthEvents = events.filter((event) => event.date.startsWith(monthPrefix));
+  const filteredEvents = monthEvents.filter((e) => {
     if (categoryFilter === 'sessions') return e.type === 'session';
     if (categoryFilter === 'deadlines') return e.type === 'deliverable' || e.type === 'revision';
     if (categoryFilter === 'payments') return e.type === 'payment';
@@ -46,10 +48,10 @@ export function CalendarRoute() {
   });
 
   const counts = {
-    all: events.length,
-    sessions: events.filter((e) => e.type === 'session').length,
-    deadlines: events.filter((e) => e.type === 'deliverable' || e.type === 'revision').length,
-    payments: events.filter((e) => e.type === 'payment').length,
+    all: monthEvents.length,
+    sessions: monthEvents.filter((e) => e.type === 'session').length,
+    deadlines: monthEvents.filter((e) => e.type === 'deliverable' || e.type === 'revision').length,
+    payments: monthEvents.filter((e) => e.type === 'payment').length,
   };
 
   const viewOptions = [
@@ -141,7 +143,7 @@ export function CalendarRoute() {
       <CalendarFilterBar
         currentFilter={categoryFilter}
         onFilterChange={setCategoryFilter}
-        counts={counts}
+        counts={isLoading || error ? undefined : counts}
       />
 
       {/* Error alert */}
@@ -161,10 +163,11 @@ export function CalendarRoute() {
           <button
             type="button"
             onClick={() => refetch()}
+            disabled={isFetching}
             className="flex items-center gap-1 text-[11px] font-bold underline cursor-pointer"
           >
             <RefreshCw className="h-3 w-3" strokeWidth={2} />
-            Retry
+            {isFetching ? 'Retrying…' : 'Retry'}
           </button>
         </div>
       )}

@@ -1,3 +1,4 @@
+import { localCalendarDate } from '@/lib/calendar-date';
 import React from 'react';
 import { useNavigate } from 'react-router';
 import { Calendar, Clock, MapPin, ArrowRight } from 'lucide-react';
@@ -15,7 +16,7 @@ export const CalendarAgendaView: React.FC<CalendarAgendaViewProps> = ({
 }) => {
   const navigate = useNavigate();
 
-  const todayStr = new Date().toISOString().split('T')[0];
+  const todayStr = localCalendarDate();
 
   const getEventBadge = (type: CalendarEvent['type']) => {
     switch (type) {

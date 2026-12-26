@@ -1,3 +1,5 @@
+import { useModalFocus } from '@/components/ui/use-modal-focus';
+import { localCalendarDate } from '@/lib/calendar-date';
 import React, { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -35,7 +37,7 @@ export const SessionFormModal: React.FC<SessionFormModalProps> = ({
       type: initialData?.type || 'shoot',
       custom_type_label: initialData?.custom_type_label || '',
       title: initialData?.title || '',
-      date: initialData?.date || new Date().toISOString().split('T')[0],
+      date: initialData?.date || localCalendarDate(),
       start_time: initialData?.start_time ? initialData.start_time.slice(0, 5) : '',
       end_time: initialData?.end_time ? initialData.end_time.slice(0, 5) : '',
       location: initialData?.location || '',
@@ -65,7 +67,7 @@ export const SessionFormModal: React.FC<SessionFormModalProps> = ({
           type: 'shoot',
           custom_type_label: '',
           title: '',
-          date: new Date().toISOString().split('T')[0],
+          date: localCalendarDate(),
           start_time: '',
           end_time: '',
           location: '',
@@ -76,6 +78,7 @@ export const SessionFormModal: React.FC<SessionFormModalProps> = ({
     }
   }, [isOpen, initialData, reset]);
 
+  const modalRef = useModalFocus(isOpen, onClose);
   if (!isOpen) return null;
 
   const sessionTypeOptions: { value: SessionType; label: string }[] = [
@@ -99,6 +102,8 @@ export const SessionFormModal: React.FC<SessionFormModalProps> = ({
 
   return (
     <div
+      ref={modalRef}
+      tabIndex={-1}
       role="dialog"
       aria-modal="true"
       aria-labelledby="session-modal-title"

@@ -1,3 +1,4 @@
+import { localCalendarDate } from '@/lib/calendar-date';
 import { supabase } from '@/lib/supabase';
 import type { AttentionItem, TodayItem, WorkspaceSummaryMetrics, CalendarEvent } from '../types';
 import type { Project } from '@/features/projects';
@@ -15,7 +16,7 @@ export async function fetchWorkspaceDashboardData(workspaceId: string): Promise<
   upcomingSessions: Session[];
   metrics: WorkspaceSummaryMetrics;
 }> {
-  const todayStr = new Date().toISOString().split('T')[0];
+  const todayStr = localCalendarDate();
 
   // 1. Fetch active & draft projects
   const { data: rawProjects, error: projError } = await supabase
@@ -76,6 +77,10 @@ export async function fetchWorkspaceDashboardData(workspaceId: string): Promise<
       .eq('workspace_id', workspaceId)
       .in('project_id', activeProjectIds),
   ]);
+
+  for (const response of [paymentsRes, sessionsRes, deliverablesRes, tasksRes, servicesRes]) {
+    if (response.error) throw new Error('Workspace overview data is unavailable. Please retry.');
+  }
 
   const payments = (paymentsRes.data || []) as (Payment & { project?: { title?: string } })[];
   const sessions = (sessionsRes.data || []) as (Session & { project?: { title?: string } })[];
@@ -206,7 +211,12 @@ export async function fetchWorkspaceDashboardData(workspaceId: string): Promise<
   }
 
   // 5. Compute Upcoming Sessions (Next 14 Days)
-  const upcomingSessions = sessions.filter((s) => s.date >= todayStr && s.status === 'scheduled');
+  const horizon = new Date();
+  horizon.setDate(horizon.getDate() + 14);
+  const endDate = localCalendarDate(horizon);
+  const upcomingSessions = sessions.filter(
+    (s) => s.date >= todayStr && s.date < endDate && s.status === 'scheduled'
+  );
 
   // 6. Compute Metrics using canonical finance calculations
   let unpaidReceivablesTotal = 0;
@@ -254,6 +264,10 @@ export async function fetchWorkspaceCalendarEvents(workspaceId: string): Promise
       .not('deadline', 'is', null),
     supabase.from('payments').select('*, project:projects(title)').eq('workspace_id', workspaceId),
   ]);
+
+  for (const response of [sessionsRes, deliverablesRes, paymentsRes]) {
+    if (response.error) throw new Error('Calendar data is unavailable. Please retry.');
+  }
 
   const events: CalendarEvent[] = [];
 

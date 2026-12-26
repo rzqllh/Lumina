@@ -1,3 +1,4 @@
+import { useModalFocus } from '@/components/ui/use-modal-focus';
 import React, { useState } from 'react';
 import {
   X,
@@ -39,6 +40,8 @@ export const StageManagerModal: React.FC<StageManagerModalProps> = ({
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
+  const modalRef = useModalFocus(isOpen, onClose);
+  const confirmRef = useModalFocus(isOpen && Boolean(deletingId), () => setDeletingId(null));
   if (!isOpen) return null;
 
   const handleAddSubmit = async (e: React.FormEvent) => {
@@ -101,6 +104,8 @@ export const StageManagerModal: React.FC<StageManagerModalProps> = ({
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs animate-in fade-in duration-200"
+      ref={modalRef}
+      tabIndex={-1}
       role="dialog"
       aria-modal="true"
       aria-labelledby="stage-manager-title"
@@ -267,7 +272,10 @@ export const StageManagerModal: React.FC<StageManagerModalProps> = ({
       {deletingId && (
         <div
           className="fixed inset-0 z-60 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs"
+          ref={confirmRef}
+          tabIndex={-1}
           role="dialog"
+          aria-label="Remove workflow stage?"
           aria-modal="true"
         >
           <div className="w-full max-w-sm p-5 bg-surface border border-border rounded-xl shadow-sheet space-y-3">

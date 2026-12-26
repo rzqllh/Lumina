@@ -1,3 +1,4 @@
+import { useModalFocus } from '@/components/ui/use-modal-focus';
 import React, { useState } from 'react';
 import { Users, User, Edit2, Trash2, Plus, AlertCircle, CheckCircle2 } from 'lucide-react';
 import { CollaboratorEngagementModal } from './CollaboratorEngagementModal';
@@ -117,6 +118,10 @@ export const CollaboratorEngagementsList: React.FC<CollaboratorEngagementsListPr
       setActionError(err instanceof Error ? err.message : 'Failed to remove crew engagement');
     }
   };
+
+  const deleteDialogRef = useModalFocus(Boolean(engagementToDelete), () => {
+    if (!deleteMutation.isPending) setEngagementToDelete(null);
+  });
 
   return (
     <div data-testid="collaborators-list-container" className="space-y-4">
@@ -360,8 +365,11 @@ export const CollaboratorEngagementsList: React.FC<CollaboratorEngagementsListPr
       {/* Delete Confirmation Dialog */}
       {engagementToDelete && (
         <div
-          role="dialog"
+          ref={deleteDialogRef}
+          tabIndex={-1}
+          role="alertdialog"
           aria-modal="true"
+          aria-describedby="delete-engagement-desc"
           aria-labelledby="delete-engagement-title"
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-xs animate-in fade-in"
         >
@@ -369,12 +377,14 @@ export const CollaboratorEngagementsList: React.FC<CollaboratorEngagementsListPr
             <h3 id="delete-engagement-title" className="text-base font-semibold text-text-primary">
               Remove Crew Member?
             </h3>
-            <p className="text-xs text-text-secondary">
+            <p id="delete-engagement-desc" className="text-xs text-text-secondary">
               Are you sure you want to remove this collaborator engagement from the project?
             </p>
             <div className="flex items-center justify-end gap-2 pt-2">
               <button
                 type="button"
+                data-modal-initial-focus
+                disabled={deleteMutation.isPending}
                 onClick={() => setEngagementToDelete(null)}
                 className="cursor-pointer rounded-lg border border-border bg-surface px-3 py-1.5 text-xs font-semibold text-text-secondary hover:bg-surface-muted transition-colors"
               >

@@ -13,7 +13,7 @@ import type { CalendarCategoryFilter } from '../types';
 interface CalendarFilterBarProps {
   currentFilter: CalendarCategoryFilter;
   onFilterChange: (filter: CalendarCategoryFilter) => void;
-  counts: {
+  counts?: {
     all: number;
     sessions: number;
     deadlines: number;
@@ -27,10 +27,10 @@ export const CalendarFilterBar: React.FC<CalendarFilterBarProps> = ({
   counts,
 }) => {
   const options = [
-    { id: 'all', label: 'All', icon: Layers, count: counts.all },
-    { id: 'sessions', label: 'Shoots', icon: Camera, count: counts.sessions },
-    { id: 'deadlines', label: 'Deliverables', icon: FileBox, count: counts.deadlines },
-    { id: 'payments', label: 'Payments', icon: Receipt, count: counts.payments },
+    { id: 'all', label: 'All', icon: Layers, count: counts?.all },
+    { id: 'sessions', label: 'Shoots', icon: Camera, count: counts?.sessions },
+    { id: 'deadlines', label: 'Deliverables', icon: FileBox, count: counts?.deadlines },
+    { id: 'payments', label: 'Payments', icon: Receipt, count: counts?.payments },
   ];
 
   return (

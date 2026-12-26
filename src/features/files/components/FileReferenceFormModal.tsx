@@ -1,3 +1,4 @@
+import { useModalFocus } from '@/components/ui/use-modal-focus';
 import React from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -41,51 +42,7 @@ export const FileReferenceFormModal: React.FC<FileReferenceFormModalProps> = ({
   });
 
   const selectedProvider = watch('provider');
-  const panelRef = React.useRef<HTMLDivElement>(null);
-  const closeRef = React.useRef(onClose);
-  React.useEffect(() => {
-    closeRef.current = onClose;
-  }, [onClose]);
-
-  React.useEffect(() => {
-    if (!isOpen || !panelRef.current) return;
-    const panel = panelRef.current;
-    const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    const focusable = () =>
-      Array.from(
-        panel.querySelectorAll<HTMLElement>(
-          'button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href], [tabindex="0"]'
-        )
-      );
-    panel.focus({ preventScroll: true });
-    const keydown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        event.preventDefault();
-        closeRef.current();
-      } else if (event.key === 'Tab') {
-        const items = focusable();
-        const first = items[0];
-        const last = items[items.length - 1];
-        if (!first || !last) {
-          event.preventDefault();
-          return;
-        }
-        const active = document.activeElement;
-        if (event.shiftKey && (active === first || active === panel || !panel.contains(active))) {
-          event.preventDefault();
-          last.focus();
-        } else if (!event.shiftKey && (active === last || !panel.contains(active))) {
-          event.preventDefault();
-          first.focus();
-        }
-      }
-    };
-    document.addEventListener('keydown', keydown);
-    return () => {
-      document.removeEventListener('keydown', keydown);
-      if (previous?.isConnected) previous.focus({ preventScroll: true });
-    };
-  }, [isOpen]);
+  const panelRef = useModalFocus(isOpen, onClose);
 
   React.useEffect(() => {
     if (isOpen) {

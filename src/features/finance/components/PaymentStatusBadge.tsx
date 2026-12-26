@@ -1,3 +1,4 @@
+import { localCalendarDate } from '@/lib/calendar-date';
 import React from 'react';
 import type { PaymentStatus, TemporalPaymentCondition } from '../types';
 
@@ -13,7 +14,7 @@ function computeTemporalCondition(
 ): TemporalPaymentCondition {
   if (status === 'paid') return 'paid';
 
-  const today = new Date().toISOString().split('T')[0];
+  const today = localCalendarDate();
   if (dueDateStr < today) return 'overdue';
   if (dueDateStr === today) return 'due_today';
   return 'upcoming';

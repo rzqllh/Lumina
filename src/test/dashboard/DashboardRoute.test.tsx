@@ -138,6 +138,18 @@ describe('DashboardRoute (DASH-REQ-001 / DASH-REQ-002 / DASH-REQ-003 / DASH-REQ-
     renderDashboard();
 
     expect(await screen.findByRole('heading', { name: /Overview/i, level: 1 })).toBeInTheDocument();
-    expect(screen.getByText('No items require attention')).toBeInTheDocument();
+    expect(await screen.findByText('No items require attention')).toBeInTheDocument();
+  });
+  it('never presents zero metrics or no attention when a dependent query fails', async () => {
+    vi.mocked(supabase.from).mockImplementation((table: string) => {
+      if (table === 'projects') return createMockQueryBuilder(mockActiveProjects) as never;
+      if (table === 'payments')
+        return createMockQueryBuilder(null, { message: 'Payment data unavailable' }) as never;
+      return createMockQueryBuilder([]) as never;
+    });
+    renderDashboard();
+    expect(await screen.findByTestId('dashboard-error')).toBeInTheDocument();
+    expect(screen.queryByTestId('workspace-metrics-grid')).not.toBeInTheDocument();
+    expect(screen.queryByText('No items require attention')).not.toBeInTheDocument();
   });
 });

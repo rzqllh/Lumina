@@ -29,16 +29,22 @@ export const ContextHelp: React.FC<ContextHelpProps> = ({
   useEffect(() => {
     if (!isOpen) return;
 
+    dialogRef.current?.focus({ preventScroll: true });
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
+      const focused = document.activeElement;
+      if (
+        e.key === 'Escape' &&
+        (dialogRef.current?.contains(focused) || focused === triggerRef.current)
+      ) {
         e.preventDefault();
+        e.stopPropagation();
         setIsOpen(false);
         triggerRef.current?.focus();
       }
     };
 
-    document.addEventListener('keydown', handleKeyDown);
-    return () => document.removeEventListener('keydown', handleKeyDown);
+    document.addEventListener('keydown', handleKeyDown, true);
+    return () => document.removeEventListener('keydown', handleKeyDown, true);
   }, [isOpen]);
 
   // Close on click outside
@@ -87,7 +93,7 @@ export const ContextHelp: React.FC<ContextHelpProps> = ({
         <div
           ref={dialogRef}
           role="dialog"
-          aria-modal="true"
+          tabIndex={-1}
           aria-label={title}
           data-testid={testId ? `${testId}-popover` : 'context-help-popover'}
           className="fixed inset-x-4 top-1/2 -translate-y-1/2 sm:absolute sm:inset-auto sm:top-full sm:left-0 sm:translate-y-2 z-50 w-auto sm:w-80 rounded-xl border border-border bg-surface p-4 shadow-sheet space-y-3 animate-in fade-in zoom-in-95 duration-150"

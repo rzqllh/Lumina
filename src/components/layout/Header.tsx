@@ -127,10 +127,10 @@ export const Header: React.FC = () => {
               type="button"
               data-testid="header-create-trigger"
               ref={createTriggerRef}
-              aria-haspopup="menu"
+              aria-controls={isCreateOpen ? 'header-create-menu' : undefined}
               aria-expanded={isCreateOpen}
               onClick={() => setIsCreateOpen((prev) => !prev)}
-              className="motion-press inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-primary-border bg-primary-subtle text-primary-text px-2.5 py-1.5 text-xs font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring hover:bg-primary/10 transition-colors"
+              className="motion-press inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-primary-border bg-primary-subtle text-primary-text min-h-11 md:min-h-8 px-2.5 py-1.5 text-xs font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring hover:bg-primary/10 transition-colors"
               title="Create new project or client"
               aria-label="Create new"
             >
@@ -144,33 +144,32 @@ export const Header: React.FC = () => {
 
             {isCreateOpen && (
               <div
-                role="menu"
-                aria-orientation="vertical"
+                id="header-create-menu"
+                role="group"
+                aria-label="Create new"
                 data-testid="header-create-menu"
                 className="absolute right-0 top-full mt-1.5 w-44 rounded-xl border border-border-subtle bg-surface-elevated p-1 shadow-lg z-50 animate-in fade-in zoom-in-95 duration-100 origin-top-right"
               >
                 <button
                   type="button"
-                  role="menuitem"
                   data-testid="header-new-project-item"
                   onClick={() => {
                     setIsCreateOpen(false);
                     navigate('/projects/new');
                   }}
-                  className="flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-xs font-medium text-text-primary hover:bg-surface-muted transition-colors text-left"
+                  className="flex w-full cursor-pointer items-center gap-2.5 min-h-11 rounded-lg px-2.5 py-2 text-xs font-medium text-text-primary hover:bg-surface-muted transition-colors text-left"
                 >
                   <FolderKanban className="h-3.5 w-3.5 text-text-secondary" strokeWidth={1.75} />
                   <span>New Project</span>
                 </button>
                 <button
                   type="button"
-                  role="menuitem"
                   data-testid="header-new-client-item"
                   onClick={() => {
                     setIsCreateOpen(false);
                     navigate('/clients/new');
                   }}
-                  className="flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-xs font-medium text-text-primary hover:bg-surface-muted transition-colors text-left"
+                  className="flex w-full cursor-pointer items-center gap-2.5 min-h-11 rounded-lg px-2.5 py-2 text-xs font-medium text-text-primary hover:bg-surface-muted transition-colors text-left"
                 >
                   <UserPlus className="h-3.5 w-3.5 text-text-secondary" strokeWidth={1.75} />
                   <span>Add Client</span>
@@ -201,7 +200,7 @@ export const Header: React.FC = () => {
               onClick={() => signOut()}
               aria-label="Sign out of Lumina"
               title="Sign out"
-              className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-md text-text-muted border border-transparent hover:border-status-danger-border hover:bg-status-danger-subtle hover:text-status-danger-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="flex h-11 w-11 md:h-8 md:w-8 cursor-pointer items-center justify-center rounded-md text-text-muted border border-transparent hover:border-status-danger-border hover:bg-status-danger-subtle hover:text-status-danger-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               style={{ transitionDuration: 'var(--duration-fast)' }}
             >
               <LogOut className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />

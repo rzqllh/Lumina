@@ -1,3 +1,4 @@
+import { useModalFocus } from '@/components/ui/use-modal-focus';
 import React, { useState } from 'react';
 import { Package, Plus, AlertCircle } from 'lucide-react';
 import { useProjectDeliverables } from '../hooks/useDeliverables';
@@ -167,6 +168,10 @@ export const ProjectDeliverablesSection: React.FC<ProjectDeliverablesSectionProp
     }
   };
 
+  const deleteDialogRef = useModalFocus(Boolean(deliverableToDelete), () => {
+    if (!deleteMutation.isPending) setDeliverableToDelete(null);
+  });
+
   return (
     <div data-testid="project-deliverables-section" className="space-y-4">
       {/* Section Header */}
@@ -328,8 +333,11 @@ export const ProjectDeliverablesSection: React.FC<ProjectDeliverablesSectionProp
       {/* Delete Confirmation Dialog */}
       {deliverableToDelete && (
         <div
-          role="dialog"
+          ref={deleteDialogRef}
+          tabIndex={-1}
+          role="alertdialog"
           aria-modal="true"
+          aria-describedby="delete-deliverable-desc"
           aria-labelledby="delete-deliverable-title"
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-xs animate-in fade-in"
         >
@@ -337,13 +345,15 @@ export const ProjectDeliverablesSection: React.FC<ProjectDeliverablesSectionProp
             <h3 id="delete-deliverable-title" className="text-base font-semibold text-text-primary">
               Delete Deliverable?
             </h3>
-            <p className="text-xs text-text-secondary">
+            <p id="delete-deliverable-desc" className="text-xs text-text-secondary">
               Are you sure you want to remove this deliverable? All associated revision cycles will
               also be removed.
             </p>
             <div className="flex items-center justify-end gap-2 pt-2">
               <button
                 type="button"
+                data-modal-initial-focus
+                disabled={deleteMutation.isPending}
                 onClick={() => setDeliverableToDelete(null)}
                 className="cursor-pointer rounded-lg border border-border bg-surface px-3 py-1.5 text-xs font-semibold text-text-secondary hover:bg-surface-muted transition-colors"
               >

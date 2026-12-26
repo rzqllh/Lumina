@@ -1,3 +1,4 @@
+import { useModalFocus } from '@/components/ui/use-modal-focus';
 import { useState } from 'react';
 import { formatIDR } from '@/lib/money';
 import { usePackages } from '@/features/catalog';
@@ -17,6 +18,7 @@ export function PackagePickerModal({ onApply, onClose, isApplying }: PackagePick
 
   const [selectedPackageId, setSelectedPackageId] = useState<string | null>(null);
 
+  const modalRef = useModalFocus(true, onClose);
   const selectedPackage = activePackages.find((p) => p.id === selectedPackageId);
 
   // Compute catalog total from package items
@@ -29,6 +31,8 @@ export function PackagePickerModal({ onApply, onClose, isApplying }: PackagePick
 
   return (
     <div
+      ref={modalRef}
+      tabIndex={-1}
       role="dialog"
       aria-modal="true"
       aria-label="Apply package to project"

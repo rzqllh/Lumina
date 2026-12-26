@@ -1,3 +1,5 @@
+import { useModalFocus } from '@/components/ui/use-modal-focus';
+import { localCalendarDate } from '@/lib/calendar-date';
 import React, { useState } from 'react';
 import {
   Calendar,
@@ -101,8 +103,7 @@ export const PaymentsList: React.FC<PaymentsListProps> = ({
   const handleTogglePaidStatus = async (payment: Payment) => {
     setActionError(null);
     const newStatus = payment.status === 'paid' ? 'pending' : 'paid';
-    const paidDate =
-      newStatus === 'paid' ? payment.paid_date || new Date().toISOString().split('T')[0] : null;
+    const paidDate = newStatus === 'paid' ? payment.paid_date || localCalendarDate() : null;
 
     try {
       await updateMutation.mutateAsync({
@@ -142,6 +143,10 @@ export const PaymentsList: React.FC<PaymentsListProps> = ({
       return dateStr;
     }
   };
+
+  const deleteDialogRef = useModalFocus(Boolean(paymentToDelete), () => {
+    if (!deleteMutation.isPending) setPaymentToDelete(null);
+  });
 
   return (
     <div data-testid="payments-list-container" className="space-y-4">
@@ -376,8 +381,11 @@ export const PaymentsList: React.FC<PaymentsListProps> = ({
       {/* Delete Confirmation Dialog */}
       {paymentToDelete && (
         <div
-          role="dialog"
+          ref={deleteDialogRef}
+          tabIndex={-1}
+          role="alertdialog"
           aria-modal="true"
+          aria-describedby="delete-payment-desc"
           aria-labelledby="delete-payment-title"
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-xs animate-in fade-in"
         >
@@ -385,12 +393,14 @@ export const PaymentsList: React.FC<PaymentsListProps> = ({
             <h3 id="delete-payment-title" className="text-base font-semibold text-text-primary">
               Delete Payment Milestone?
             </h3>
-            <p className="text-xs text-text-secondary">
+            <p id="delete-payment-desc" className="text-xs text-text-secondary">
               Are you sure you want to remove this payment milestone from the project?
             </p>
             <div className="flex items-center justify-end gap-2 pt-2">
               <button
                 type="button"
+                data-modal-initial-focus
+                disabled={deleteMutation.isPending}
                 onClick={() => setPaymentToDelete(null)}
                 className="cursor-pointer rounded-lg border border-border bg-surface px-3 py-1.5 text-xs font-semibold text-text-secondary hover:bg-surface-muted transition-colors"
               >

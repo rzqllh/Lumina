@@ -1,3 +1,4 @@
+import { useModalFocus } from '@/components/ui/use-modal-focus';
 import React, { useState } from 'react';
 import { Plus, Search, Copy, Edit2, Trash2, Workflow, Loader2, AlertCircle } from 'lucide-react';
 import { useWorkflowTemplates } from '../hooks/useWorkflowTemplates';
@@ -80,6 +81,10 @@ export const WorkflowTemplatesList: React.FC<WorkflowTemplatesListProps> = ({ wo
     await deleteTemplate({ workspaceId, templateId });
     setDeletingId(null);
   };
+
+  const deleteDialogRef = useModalFocus(Boolean(deletingId), () => {
+    if (!isDeleting) setDeletingId(null);
+  });
 
   return (
     <div className="space-y-6">
@@ -279,12 +284,16 @@ export const WorkflowTemplatesList: React.FC<WorkflowTemplatesListProps> = ({ wo
       {deletingId && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs animate-in fade-in duration-200"
-          role="dialog"
+          ref={deleteDialogRef}
+          tabIndex={-1}
+          role="alertdialog"
           aria-modal="true"
+          aria-describedby="delete-template-desc"
+          aria-label="Delete workflow template?"
         >
           <div className="w-full max-w-md p-6 bg-surface border border-border rounded-xl shadow-sheet space-y-4">
             <h3 className="text-base font-semibold text-text-primary">Delete Workflow Template?</h3>
-            <p className="text-xs text-text-secondary leading-relaxed">
+            <p id="delete-template-desc" className="text-xs text-text-secondary leading-relaxed">
               Are you sure you want to delete this template? Historical project workflow stages
               created from this template will <strong className="text-text-primary">not</strong> be
               affected.
@@ -292,6 +301,8 @@ export const WorkflowTemplatesList: React.FC<WorkflowTemplatesListProps> = ({ wo
             <div className="flex items-center justify-end gap-3 pt-2">
               <button
                 type="button"
+                data-modal-initial-focus
+                disabled={isDeleting}
                 onClick={() => setDeletingId(null)}
                 className="px-4 py-2 text-xs font-semibold text-text-secondary hover:text-text-primary rounded-lg transition-colors cursor-pointer"
               >
