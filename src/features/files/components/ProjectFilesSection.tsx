@@ -6,6 +6,7 @@ import { FileReferenceCard } from './FileReferenceCard';
 import { FileReferenceFormModal } from './FileReferenceFormModal';
 import { ShareProjectStatusModal } from './ShareProjectStatusModal';
 import { EmptyState } from '@/components/ui/empty-state';
+import { useListMotion } from '@/lib/workspace-motion';
 import type { FileReferenceFormValues } from '../schemas/fileSchemas';
 import { FolderSymlink, Plus, Share2, HardDrive } from 'lucide-react';
 
@@ -29,9 +30,14 @@ export const ProjectFilesSection: React.FC<ProjectFilesSectionProps> = ({
   const [isFileModalOpen, setIsFileModalOpen] = useState(false);
   const [isShareModalOpen, setIsShareModalOpen] = useState(false);
 
+  const listRef = useListMotion(files.map((file) => file.id));
+
   if (isLoading) {
     return (
-      <div className="rounded-xl border border-border bg-surface p-8 text-center text-xs text-text-muted">
+      <div
+        role="status"
+        className="rounded-xl border border-border bg-surface p-8 text-center text-xs text-text-muted"
+      >
         Loading project files and media links...
       </div>
     );
@@ -80,7 +86,7 @@ export const ProjectFilesSection: React.FC<ProjectFilesSectionProps> = ({
             type="button"
             data-testid="open-status-portal-modal-btn"
             onClick={() => setIsShareModalOpen(true)}
-            className="flex items-center gap-1.5 rounded-lg border border-border bg-surface px-3 py-1.5 text-xs font-semibold text-text-primary hover:bg-surface-muted transition-colors cursor-pointer shadow-subtle"
+            className="flex items-center gap-1.5 rounded-lg border border-border bg-surface px-3 py-1.5 text-xs font-semibold text-text-primary hover:bg-surface-muted motion-press cursor-pointer shadow-subtle"
           >
             <Share2 className="h-3.5 w-3.5 text-primary-text" strokeWidth={1.75} />
             Share Client Status Portal
@@ -91,7 +97,7 @@ export const ProjectFilesSection: React.FC<ProjectFilesSectionProps> = ({
               type="button"
               data-testid="attach-file-link-btn"
               onClick={() => setIsFileModalOpen(true)}
-              className="flex items-center gap-1.5 rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground hover:bg-primary-hover transition-colors cursor-pointer shadow-subtle"
+              className="flex items-center gap-1.5 rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground hover:bg-primary-hover motion-press cursor-pointer shadow-subtle"
             >
               <Plus className="h-3.5 w-3.5" strokeWidth={1.75} />
               Attach Media Link
@@ -121,7 +127,7 @@ export const ProjectFilesSection: React.FC<ProjectFilesSectionProps> = ({
           }
         />
       ) : (
-        <div className="space-y-3">
+        <div ref={listRef} className="space-y-3">
           {files.map((file) => (
             <FileReferenceCard
               key={file.id}

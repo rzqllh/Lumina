@@ -27,6 +27,7 @@ import { ProjectDeliverablesSection } from '@/features/deliverables';
 import { ProjectFinancialsSection, ProjectClosureControl } from '@/features/finance';
 import { ProjectBriefSection } from '@/features/briefs';
 import { ProjectFilesSection } from '@/features/files';
+import { useRouteMotion } from '@/lib/workspace-motion';
 
 type SectionTab = 'all' | 'workflow' | 'sessions' | 'finance' | 'files';
 
@@ -35,13 +36,19 @@ export function ProjectDetailRoute() {
   const navigate = useNavigate();
   const [selectedStageId, setSelectedStageId] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<SectionTab>('workflow');
+  const sectionRef = useRouteMotion<HTMLDivElement>(activeTab);
 
   const { data: project, isLoading, error, refetch } = useProject(projectId);
   const { data: stages = [] } = useProjectStages(project?.workspace_id || '', project?.id || '');
 
   if (isLoading) {
     return (
-      <div data-testid="project-detail-loading" className="space-y-6">
+      <div
+        data-testid="project-detail-loading"
+        role="status"
+        aria-label="Loading project"
+        className="space-y-6"
+      >
         <div className="h-28 animate-pulse rounded-xl border border-border bg-surface-muted/50" />
         <div className="h-48 animate-pulse rounded-xl border border-border bg-surface-muted/50" />
       </div>
@@ -210,9 +217,10 @@ export function ProjectDetailRoute() {
               key={tab.id}
               type="button"
               data-testid={tab.testId}
+              aria-pressed={isActive}
               onClick={() => setActiveTab(tab.id)}
               className={[
-                'cursor-pointer inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors',
+                'cursor-pointer inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold whitespace-nowrap motion-press',
                 isActive
                   ? 'bg-primary text-primary-foreground shadow-subtle'
                   : 'text-text-secondary hover:bg-surface-muted hover:text-text-primary',
@@ -225,85 +233,87 @@ export function ProjectDetailRoute() {
         })}
       </div>
 
-      {/* Primary Operational Flow: Production Workflow & Stages */}
-      {showWorkflow && (
-        <div className="surface-level-2 p-5 space-y-5">
-          <ProjectWorkflowSection
-            workspaceId={project.workspace_id}
-            projectId={project.id}
-            isForceClosed={isForceClosed}
-            selectedStageId={selectedStageId}
-            onSelectStage={setSelectedStageId}
-          />
-          <ProjectTasksSection
-            workspaceId={project.workspace_id}
-            projectId={project.id}
-            stages={stages}
-            isForceClosed={isForceClosed}
-            selectedStageId={selectedStageId}
-            onSelectStage={setSelectedStageId}
-          />
-        </div>
-      )}
+      <div ref={sectionRef} className="space-y-6">
+        {/* Primary Operational Flow: Production Workflow & Stages */}
+        {showWorkflow && (
+          <div className="surface-level-2 p-5 space-y-5">
+            <ProjectWorkflowSection
+              workspaceId={project.workspace_id}
+              projectId={project.id}
+              isForceClosed={isForceClosed}
+              selectedStageId={selectedStageId}
+              onSelectStage={setSelectedStageId}
+            />
+            <ProjectTasksSection
+              workspaceId={project.workspace_id}
+              projectId={project.id}
+              stages={stages}
+              isForceClosed={isForceClosed}
+              selectedStageId={selectedStageId}
+              onSelectStage={setSelectedStageId}
+            />
+          </div>
+        )}
 
-      {/* Production Sessions */}
-      {showSessions && (
-        <div className="surface-level-2 p-5">
-          <ProjectSessionsSection
-            workspaceId={project.workspace_id}
-            projectId={project.id}
-            isForceClosed={isForceClosed}
-          />
-        </div>
-      )}
+        {/* Production Sessions */}
+        {showSessions && (
+          <div className="surface-level-2 p-5">
+            <ProjectSessionsSection
+              workspaceId={project.workspace_id}
+              projectId={project.id}
+              isForceClosed={isForceClosed}
+            />
+          </div>
+        )}
 
-      {/* Promised Deliverables & Revisions */}
-      {showSessions && (
-        <div className="surface-level-2 p-5">
-          <ProjectDeliverablesSection
-            workspaceId={project.workspace_id}
-            projectId={project.id}
-            isForceClosed={isForceClosed}
-          />
-        </div>
-      )}
+        {/* Promised Deliverables & Revisions */}
+        {showSessions && (
+          <div className="surface-level-2 p-5">
+            <ProjectDeliverablesSection
+              workspaceId={project.workspace_id}
+              projectId={project.id}
+              isForceClosed={isForceClosed}
+            />
+          </div>
+        )}
 
-      {/* Commercial Pricing & Services */}
-      {showFinance && (
-        <div className="surface-level-2 p-5">
-          <ProjectPricingSection projectId={project.id} />
-        </div>
-      )}
+        {/* Commercial Pricing & Services */}
+        {showFinance && (
+          <div className="surface-level-2 p-5">
+            <ProjectPricingSection projectId={project.id} />
+          </div>
+        )}
 
-      {/* Financial Health, Payments, Expenses & Crew */}
-      {showFinance && (
-        <div className="surface-level-2 p-5">
-          <ProjectFinancialsSection
-            workspaceId={project.workspace_id}
-            projectId={project.id}
-            currency={project.currency}
-            isForceClosed={isForceClosed}
-          />
-        </div>
-      )}
+        {/* Financial Health, Payments, Expenses & Crew */}
+        {showFinance && (
+          <div className="surface-level-2 p-5">
+            <ProjectFinancialsSection
+              workspaceId={project.workspace_id}
+              projectId={project.id}
+              currency={project.currency}
+              isForceClosed={isForceClosed}
+            />
+          </div>
+        )}
 
-      {/* Creative Brief & Client Intake */}
-      {showFiles && (
-        <div className="surface-level-2 p-5">
-          <ProjectBriefSection workspaceId={project.workspace_id} projectId={project.id} />
-        </div>
-      )}
+        {/* Creative Brief & Client Intake */}
+        {showFiles && (
+          <div className="surface-level-2 p-5">
+            <ProjectBriefSection workspaceId={project.workspace_id} projectId={project.id} />
+          </div>
+        )}
 
-      {/* External Files, Google Drive & Client Portal */}
-      {showFiles && (
-        <div className="surface-level-2 p-5">
-          <ProjectFilesSection
-            workspaceId={project.workspace_id}
-            projectId={project.id}
-            isForceClosed={isForceClosed}
-          />
-        </div>
-      )}
+        {/* External Files, Google Drive & Client Portal */}
+        {showFiles && (
+          <div className="surface-level-2 p-5">
+            <ProjectFilesSection
+              workspaceId={project.workspace_id}
+              projectId={project.id}
+              isForceClosed={isForceClosed}
+            />
+          </div>
+        )}
+      </div>
     </div>
   );
 }

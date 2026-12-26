@@ -50,10 +50,11 @@ export const FilterSegmentedControl: React.FC<FilterSegmentedControlProps> = ({
               key={opt.id}
               type="button"
               data-testid={testId}
+              aria-pressed={isActive}
               onClick={() => onChange(opt.id)}
               className={cn(
                 'inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-medium cursor-pointer',
-                'transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                'motion-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
                 isActive
                   ? 'bg-surface text-text-primary border-border font-semibold shadow-subtle'
                   : 'bg-transparent text-text-secondary border-transparent hover:text-text-primary hover:bg-surface-muted'
@@ -98,10 +99,11 @@ export const FilterSegmentedControl: React.FC<FilterSegmentedControlProps> = ({
             key={opt.id}
             type="button"
             data-testid={testId}
+            aria-pressed={isActive}
             onClick={() => onChange(opt.id)}
             className={cn(
               'inline-flex shrink-0 items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium cursor-pointer',
-              'transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+              'motion-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
               isActive
                 ? 'bg-surface-muted text-text-primary font-semibold'
                 : 'text-text-secondary hover:text-text-primary'

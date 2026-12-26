@@ -43,7 +43,7 @@ export const BottomNav: React.FC = () => {
                 [
                   'relative flex flex-col items-center justify-center gap-0.5',
                   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset',
-                  'transition-colors',
+                  'motion-press',
                   isActive ? 'text-primary' : 'text-text-muted hover:text-text-primary',
                 ].join(' ')
               }
@@ -56,10 +56,11 @@ export const BottomNav: React.FC = () => {
                     aria-hidden="true"
                     className="absolute top-0 left-1/2 -translate-x-1/2 h-[2px] rounded-full bg-primary"
                     style={{
-                      width: isActive ? '1.5rem' : '0',
+                      width: '1.5rem',
+                      scale: isActive ? '1 1' : '0 1',
                       opacity: isActive ? 1 : 0,
                       transition:
-                        'width var(--duration-fast) var(--ease-standard), opacity var(--duration-fast)',
+                        'scale var(--duration-fast) var(--ease-standard), opacity var(--duration-fast)',
                     }}
                   />
 

@@ -30,9 +30,8 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 
     const base =
       'inline-flex items-center justify-center font-medium rounded-md cursor-pointer ' +
-      'transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ' +
-      'disabled:opacity-50 disabled:pointer-events-none ' +
-      'active:scale-[0.985] active:translate-y-px';
+      'motion-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ' +
+      'disabled:opacity-50 disabled:pointer-events-none';
 
     const variants: Record<string, string> = {
       default:

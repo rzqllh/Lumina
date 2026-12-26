@@ -34,6 +34,7 @@ export const Header: React.FC = () => {
   const navigate = useNavigate();
   const [isCreateOpen, setIsCreateOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
+  const createTriggerRef = useRef<HTMLButtonElement>(null);
 
   const userInitial = (user?.user_metadata?.full_name || user?.email || 'U')
     .charAt(0)
@@ -50,6 +51,7 @@ export const Header: React.FC = () => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setIsCreateOpen(false);
+        createTriggerRef.current?.focus();
       }
     };
     document.addEventListener('mousedown', handleClickOutside);
@@ -124,10 +126,11 @@ export const Header: React.FC = () => {
             <button
               type="button"
               data-testid="header-create-trigger"
+              ref={createTriggerRef}
               aria-haspopup="menu"
               aria-expanded={isCreateOpen}
               onClick={() => setIsCreateOpen((prev) => !prev)}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-primary-border bg-primary-subtle text-primary-text px-2.5 py-1.5 text-xs font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring hover:bg-primary/10 transition-colors"
+              className="motion-press inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-primary-border bg-primary-subtle text-primary-text px-2.5 py-1.5 text-xs font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring hover:bg-primary/10 transition-colors"
               title="Create new project or client"
               aria-label="Create new"
             >
@@ -144,7 +147,7 @@ export const Header: React.FC = () => {
                 role="menu"
                 aria-orientation="vertical"
                 data-testid="header-create-menu"
-                className="absolute right-0 top-full mt-1.5 w-44 rounded-xl border border-border-subtle bg-surface-elevated p-1 shadow-lg z-50 animate-in fade-in zoom-in-95 duration-100"
+                className="absolute right-0 top-full mt-1.5 w-44 rounded-xl border border-border-subtle bg-surface-elevated p-1 shadow-lg z-50 animate-in fade-in zoom-in-95 duration-100 origin-top-right"
               >
                 <button
                   type="button"

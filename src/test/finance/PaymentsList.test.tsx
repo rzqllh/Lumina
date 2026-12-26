@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { PaymentsList } from '@/features/finance/components/PaymentsList';
@@ -85,7 +85,11 @@ describe('PaymentsList (FIN-REQ-001 / FIN-REQ-002)', () => {
     );
   }
 
+  afterEach(() => vi.useRealTimers());
+
   it('renders payment milestones with amounts, labels, and status badges', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2026-09-01T12:00:00Z'));
     vi.mocked(supabase.from).mockReturnValue(createMockQueryBuilder(mockPayments) as never);
 
     renderList();

@@ -124,4 +124,16 @@ describe('ClientsListRoute (CLIENT-REQ-001 / CLIENT-REQ-008)', () => {
       expect(screen.getByTestId('new-client-page')).toBeInTheDocument();
     });
   });
+  it('announces real fetch failure and recovers through Retry', async () => {
+    vi.mocked(supabase.from)
+      .mockReturnValueOnce(
+        createMockQueryBuilder(null, { message: 'Synthetic request failed' }) as never
+      )
+      .mockReturnValue(createMockQueryBuilder([mockClientList[0]]) as never);
+    renderClientsList();
+    expect(await screen.findByRole('alert')).toHaveTextContent('Synthetic request failed');
+    fireEvent.click(screen.getByRole('button', { name: 'Retry' }));
+    expect(await screen.findByTestId(`client-card-${mockClientList[0].id}`)).toBeInTheDocument();
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  });
 });

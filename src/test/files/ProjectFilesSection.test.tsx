@@ -97,6 +97,14 @@ describe('ProjectFilesSection (PORTAL-REQ-001 / INV-009)', () => {
     renderFilesSection();
 
     const attachBtn = await screen.findByTestId('attach-file-link-btn');
+    attachBtn.focus();
+    fireEvent.click(attachBtn);
+    expect(screen.getByRole('dialog', { name: 'Attach External Media Link' })).toHaveFocus();
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(
+      screen.queryByRole('dialog', { name: 'Attach External Media Link' })
+    ).not.toBeInTheDocument();
+    expect(attachBtn).toHaveFocus();
     fireEvent.click(attachBtn);
 
     expect(screen.getByTestId('file-reference-form-modal')).toBeInTheDocument();

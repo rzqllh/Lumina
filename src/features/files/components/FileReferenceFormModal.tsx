@@ -41,6 +41,51 @@ export const FileReferenceFormModal: React.FC<FileReferenceFormModalProps> = ({
   });
 
   const selectedProvider = watch('provider');
+  const panelRef = React.useRef<HTMLDivElement>(null);
+  const closeRef = React.useRef(onClose);
+  React.useEffect(() => {
+    closeRef.current = onClose;
+  }, [onClose]);
+
+  React.useEffect(() => {
+    if (!isOpen || !panelRef.current) return;
+    const panel = panelRef.current;
+    const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const focusable = () =>
+      Array.from(
+        panel.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href], [tabindex="0"]'
+        )
+      );
+    panel.focus({ preventScroll: true });
+    const keydown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeRef.current();
+      } else if (event.key === 'Tab') {
+        const items = focusable();
+        const first = items[0];
+        const last = items[items.length - 1];
+        if (!first || !last) {
+          event.preventDefault();
+          return;
+        }
+        const active = document.activeElement;
+        if (event.shiftKey && (active === first || active === panel || !panel.contains(active))) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && (active === last || !panel.contains(active))) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    };
+    document.addEventListener('keydown', keydown);
+    return () => {
+      document.removeEventListener('keydown', keydown);
+      if (previous?.isConnected) previous.focus({ preventScroll: true });
+    };
+  }, [isOpen]);
 
   React.useEffect(() => {
     if (isOpen) {
@@ -61,11 +106,19 @@ export const FileReferenceFormModal: React.FC<FileReferenceFormModalProps> = ({
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-xs">
       <div
         data-testid="file-reference-form-modal"
-        className="w-full max-w-lg rounded-xl border border-border bg-surface p-6 shadow-sheet space-y-5 animate-in fade-in zoom-in-95 duration-150 overflow-hidden"
+        ref={panelRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="file-reference-modal-title"
+        tabIndex={-1}
+        className="w-full max-w-lg rounded-xl border border-border bg-surface p-6 shadow-sheet space-y-5 animate-in fade-in zoom-in-95 duration-150 max-h-[calc(100dvh-2rem)] overflow-y-auto"
       >
         <div className="flex items-center justify-between border-b border-border pb-3">
           <div>
-            <h2 className="text-base font-semibold text-text-primary flex items-center gap-2">
+            <h2
+              id="file-reference-modal-title"
+              className="text-base font-semibold text-text-primary flex items-center gap-2"
+            >
               <Link2 className="h-4 w-4 text-primary-text" strokeWidth={1.75} />
               Attach External Media Link
             </h2>
@@ -76,7 +129,8 @@ export const FileReferenceFormModal: React.FC<FileReferenceFormModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1 text-text-muted hover:bg-surface-muted hover:text-text-primary transition-colors cursor-pointer"
+            aria-label="Close attachment dialog"
+            className="motion-press rounded-lg p-1 text-text-muted hover:bg-surface-muted hover:text-text-primary transition-colors cursor-pointer"
           >
             <X className="h-5 w-5" strokeWidth={1.75} />
           </button>
@@ -199,7 +253,7 @@ export const FileReferenceFormModal: React.FC<FileReferenceFormModalProps> = ({
               type="submit"
               disabled={isPending}
               data-testid="submit-file-btn"
-              className="rounded-lg bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground hover:bg-primary-hover shadow-subtle transition-colors cursor-pointer disabled:opacity-50"
+              className="rounded-lg bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground hover:bg-primary-hover shadow-subtle motion-press cursor-pointer disabled:opacity-50"
             >
               {isPending ? 'Attaching...' : 'Attach Link'}
             </button>
