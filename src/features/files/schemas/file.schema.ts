@@ -9,7 +9,7 @@ export const fileReferenceFormSchema = z.object({
   display_name: z.string().min(2, 'File label must be at least 2 characters').max(120),
   url_or_path: webUrlSchema,
   deliverable_id: z.string().uuid().nullable().optional(),
-  is_client_visible: z.boolean().default(true),
+  is_client_visible: z.boolean().default(false),
   notes: z.string().max(300).optional().or(z.literal('')),
 });
 

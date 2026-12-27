@@ -37,7 +37,7 @@ export const FileReferenceFormModal: React.FC<FileReferenceFormModalProps> = ({
       display_name: '',
       url_or_path: '',
       deliverable_id: defaultDeliverableId,
-      is_client_visible: true,
+      is_client_visible: false,
       notes: '',
     },
   });
@@ -52,7 +52,7 @@ export const FileReferenceFormModal: React.FC<FileReferenceFormModalProps> = ({
         display_name: '',
         url_or_path: '',
         deliverable_id: defaultDeliverableId,
-        is_client_visible: true,
+        is_client_visible: false,
         notes: '',
       });
     }
@@ -195,7 +195,7 @@ export const FileReferenceFormModal: React.FC<FileReferenceFormModalProps> = ({
               htmlFor="is_client_visible_chk"
               className="text-xs font-medium text-text-primary cursor-pointer"
             >
-              Make visible on Client Portal (`/share/:token`)
+              Allow this file to be selected for a public share
             </label>
           </div>
 

@@ -2,6 +2,8 @@ import type { D1Database } from '../db/d1';
 import { cookieToken, SESSION_COOKIE } from './cookies';
 import { tokenHash, randomToken } from './crypto';
 import type { AuthSession } from '../../../src/lib/auth/types';
+import type { AuthEnv } from './auth-config';
+import { developerEmail } from './admissions';
 
 export const SESSION_MAX_AGE = 7 * 24 * 60 * 60;
 interface SessionRow {
@@ -11,16 +13,18 @@ interface SessionRow {
   avatar_url: string | null;
   expires_at: string;
 }
-export async function readSession(request: Request, db: D1Database): Promise<AuthSession | null> {
+export async function readSession(request: Request, db: D1Database, env: AuthEnv): Promise<AuthSession | null> {
+  const developer = developerEmail(env);
   const token = cookieToken(request, SESSION_COOKIE);
   if (!token) return null;
   const row = await db.prepare(
-    'SELECT u.id, u.email, u.name, u.avatar_url, s.expires_at FROM auth_sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=? AND s.expires_at>?'
-  ).bind(await tokenHash(token), new Date().toISOString()).first<SessionRow>();
+    'SELECT u.id, u.email, u.name, u.avatar_url, s.expires_at FROM auth_sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=? AND s.expires_at>? AND (lower(u.email)=? OR EXISTS(SELECT 1 FROM auth_admissions a WHERE a.email=lower(u.email) AND a.revoked_at IS NULL AND s.created_at>=a.granted_at))'
+  ).bind(await tokenHash(token), new Date().toISOString(), developer).first<SessionRow>();
   if (!row) return null;
   return {
     user: { id: row.id, email: row.email, user_metadata: { full_name: row.name ?? undefined, avatar_url: row.avatar_url ?? undefined } },
     expiresAt: row.expires_at,
+    isDevAdmin: row.email.toLowerCase() === developer,
   };
 }
 export async function revokeSession(request: Request, db: D1Database): Promise<void> {

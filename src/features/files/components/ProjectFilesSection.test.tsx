@@ -84,7 +84,7 @@ describe('ProjectFilesSection (PORTAL-REQ-001 / INV-009)', () => {
     renderFilesSection();
 
     expect(
-      await screen.findByText('External Files, Google Drive & Client Portal')
+      await screen.findByText('Files and share links')
     ).toBeInTheDocument();
     expect(screen.getByText('High-Res Photo Gallery (Google Drive)')).toBeInTheDocument();
     expect(screen.getByText('Google Drive')).toBeInTheDocument();

@@ -7,6 +7,7 @@ export interface AuthUser {
 export interface AuthSession {
   user: AuthUser;
   expiresAt: string;
+  isDevAdmin?: boolean;
 }
 
 export type AuthStatus = 'initializing' | 'authenticated' | 'unauthenticated' | 'error';

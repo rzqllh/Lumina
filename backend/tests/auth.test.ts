@@ -9,28 +9,42 @@ import { domainOperationNames } from '../../src/lib/domain-operation-names.ts';
 import { isOperationName, isPublicOperation } from '../src/domain/operation-registry.ts';
 
 const origin = 'https://lumina.example';
-const envFor = (db: Env['DB']): Env => ({ DB: db, APP_ORIGIN: origin, GOOGLE_CLIENT_ID: 'fixture-client', GOOGLE_CLIENT_SECRET: 'fixture-secret' });
+const envFor = (db: Env['DB']): Env => ({ DB: db, APP_ORIGIN: origin, GOOGLE_CLIENT_ID: 'fixture-client', GOOGLE_CLIENT_SECRET: 'fixture-secret', DEV_ADMIN_EMAIL:'fixture@example.invalid' });
 const get = (path: string, cookie?: string) => new Request(origin + path, { headers: cookie ? { cookie } : {} });
 const post = (path: string, data: unknown, cookie?: string, requestOrigin = origin) => new Request(origin + path, {
   method: 'POST', headers: { origin: requestOrigin, 'content-type': 'application/json', ...(cookie ? { cookie } : {}) }, body: JSON.stringify(data),
 });
 type FixtureD1 = ReturnType<typeof createTestD1>;
-async function seedUser(db: FixtureD1, name = 'Fixture') {
+async function seedUser(db: FixtureD1, name = 'Fixture', admitted = true, email?: string) {
   const id = crypto.randomUUID();
-  await db.prepare('INSERT INTO users(id,google_sub,email,name) VALUES(?,?,?,?)').bind(id, id, id+'@example.invalid', name).run();
+  const address = email ?? id+'@example.invalid';
+  await db.prepare('INSERT INTO users(id,google_sub,email,name) VALUES(?,?,?,?)').bind(id, id, address, name).run();
+  if (admitted) await db.prepare('INSERT INTO auth_admissions(email,granted_at) VALUES(?,?)').bind(address,new Date().toISOString()).run();
   return id;
 }
 async function userCookie(db: FixtureD1, id: string) {
   return '__Host-lumina_session=' + await createSession(get('/'), db, id);
 }
 
-test('dispatch exposes exactly 104 named operations, with only three public token contracts', () => {
-  assert.equal(domainOperationNames.length, 104);
-  assert.equal(new Set(domainOperationNames).size, 104);
+test('dispatch exposes exactly 105 named operations, with only three public token contracts', () => {
+  assert.equal(domainOperationNames.length, 105);
+  assert.equal(new Set(domainOperationNames).size, 105);
   assert.ok(domainOperationNames.every(isOperationName));
   assert.deepEqual(domainOperationNames.filter(isPublicOperation).sort(), ['getPublicBriefIntakeRpc','getPublicProjectStatusRpc','submitPublicBriefRpc']);
   assert.equal(isOperationName('constructor'), false);
   assert.equal(isOperationName('from'), false);
+});
+
+test('public share and brief documents are non-indexable and suppress referrers', async () => {
+  const db=createTestD1();
+  try {
+    const env={...envFor(db),ASSETS:{fetch:async()=>new Response('<html>',{headers:{'content-type':'text/html'}})}};
+    for(const path of ['/share/fixture-token','/brief/fixture-token']){
+      const page=await handleRequest(get(path),env);
+      assert.equal(page.headers.get('x-robots-tag'),'noindex, nofollow');
+      assert.equal(page.headers.get('referrer-policy'),'no-referrer');
+    }
+  }finally{db.close();}
 });
 
 test('health reports ready only with the migrated schema', async () => {
@@ -42,6 +56,18 @@ test('health reports ready only with the migrated schema', async () => {
     assert.equal(ready.status, 200);
     assert.deepEqual(await ready.json(), { data: { status: 'ok' } });
   } finally { empty.close(); migrated.close(); }
+});
+
+test('unapproved and revoked accounts cannot use a stored private session', async () => {
+  const db = createTestD1();
+  try {
+    const id = await seedUser(db, 'Unapproved', false);
+    const cookie = await userCookie(db, id);
+    const env = { ...envFor(db), DEV_ADMIN_EMAIL: 'developer@example.invalid' };
+    const profile = await handleRequest(get('/api/auth/session', cookie), env);
+    assert.deepEqual(await profile.json(), { data: null });
+    assert.equal((await handleRequest(post('/api/auth/workspace', {}, cookie), env)).status, 401);
+  } finally { db.close(); }
 });
 
 test('Worker auth/session/tenant/CSRF boundaries with disposable D1', async () => {
@@ -81,6 +107,46 @@ test('Worker auth/session/tenant/CSRF boundaries with disposable D1', async () =
     assert.deepEqual(await (await handleRequest(get('/api/auth/session',cookieA),env)).json(),{data:null});
     assert.equal((await handleRequest(get('/api/auth/session'),{DB:db})).status,503);
   } finally { db.close(); }
+});
+
+test('developer manages only admissions; revoke prevents stale private sessions and preserves isolated workspaces', async () => {
+  const db=createTestD1();
+  try {
+    const env=envFor(db), developer=await seedUser(db,'Developer',false,'fixture@example.invalid');
+    const user=await seedUser(db,'Internal fixture',false,'staff@example.invalid');
+    const adminCookie=await userCookie(db,developer), deniedCookie=await userCookie(db,user);
+    const adminProfile=await (await handleRequest(get('/api/auth/session',adminCookie),env)).json() as {data:{isDevAdmin:boolean}};
+    assert.equal(adminProfile.data.isDevAdmin,true);
+    assert.equal((await handleRequest(get('/api/admin/admissions'),env)).status,401);
+    assert.equal((await handleRequest(get('/api/admin/admissions',deniedCookie),env)).status,401);
+    assert.equal((await handleRequest(post('/api/admin/admissions',{action:'grant',email:'staff@example.invalid'},adminCookie,'https://foreign.example.invalid'),env)).status,403);
+    assert.equal((await handleRequest(post('/api/admin/admissions',{action:'revoke',email:'fixture@example.invalid'},adminCookie),env)).status,400);
+    const grant=await handleRequest(post('/api/admin/admissions',{action:'grant',email:' Staff@Example.Invalid '},adminCookie),env);
+    assert.equal(grant.status,200);
+    const result=await grant.json() as {data:Array<Record<string,unknown>>};
+    assert.equal(result.data[0].email,'staff@example.invalid');
+    assert.deepEqual(Object.keys(result.data[0]).sort(),['email','granted_at','revoked_at']);
+    const cookie=await userCookie(db,user);
+    assert.equal((await handleRequest(get('/api/admin/admissions',cookie),env)).status,403);
+    assert.equal((await handleRequest(post('/api/admin/admissions',{action:'grant',email:'other@example.invalid'},cookie),env)).status,403);
+    const adminWs=await (await handleRequest(post('/api/auth/workspace',{},adminCookie),env)).json() as {data:{id:string}};
+    const userWs=await (await handleRequest(post('/api/auth/workspace',{},cookie),env)).json() as {data:{id:string}};
+    assert.notEqual(adminWs.data.id,userWs.data.id);
+    assert.equal((await handleRequest(post('/api/domain/createClient',{args:[{workspace_id:userWs.data.id,display_name:'Internal only'}]},cookie),env)).status,200);
+    const read=await handleRequest(post('/api/domain/fetchClients',{args:[userWs.data.id]},adminCookie),env);
+    assert.equal((await read.text()).includes('Internal only'),false);
+    assert.equal((await handleRequest(post('/api/domain/createClient',{args:[{workspace_id:userWs.data.id,display_name:'Forbidden'}]},adminCookie),env)).status,403);
+    const revoke=await handleRequest(post('/api/admin/admissions',{action:'revoke',email:'staff@example.invalid'},adminCookie),env);
+    assert.equal(revoke.status,200);
+    assert.deepEqual(await (await handleRequest(get('/api/auth/session',cookie),env)).json(),{data:null});
+    assert.equal((await handleRequest(post('/api/auth/workspace',{},cookie),env)).status,401);
+    assert.ok(await db.prepare('SELECT 1 FROM workspaces WHERE id=?').bind(userWs.data.id).first());
+    assert.equal((await handleRequest(post('/api/admin/admissions',{action:'grant',email:'staff@example.invalid'},adminCookie),env)).status,200);
+    assert.deepEqual(await (await handleRequest(get('/api/auth/session',cookie),env)).json(),{data:null});
+    const newCookie=await userCookie(db,user);
+    const recovered=await (await handleRequest(post('/api/auth/workspace',{},newCookie),env)).json() as {data:{id:string}};
+    assert.equal(recovered.data.id,userWs.data.id);
+  } finally {db.close();}
 });
 
 async function oidcFixture() {
@@ -145,6 +211,57 @@ test('real OIDC state/PKCE signature/nonce/session issuance flow with signed fix
     assert.equal(replay.headers.get('location'),'/login?error=auth_failed');
     assert.equal(exchanges,1);
   } finally { globalThis.fetch=original; db.close(); }
+});
+
+test('verified but unapproved Google identity creates no user, session or workspace', async () => {
+  const db=createTestD1(), env=envFor(db), fixture=await oidcFixture(), original=globalThis.fetch;
+  try {
+    const start=await handleRequest(get('/api/auth/google/start'),env);
+    const oauth=new URL(start.headers.get('location')!);
+    const state=oauth.searchParams.get('state')!,nonce=oauth.searchParams.get('nonce')!;
+    const cookie=start.headers.get('set-cookie')!.split(';')[0];
+    globalThis.fetch=async input=>{
+      if(String(input)==='https://oauth2.googleapis.com/token') return Response.json({id_token:await fixture.token(nonce,{email:'unapproved@example.invalid',sub:'unapproved-sub'})});
+      if(String(input)==='https://www.googleapis.com/oauth2/v3/certs') return Response.json({keys:[fixture.jwk]});
+      throw Error('Unexpected fixture request');
+    };
+    const callback=await handleRequest(get('/api/auth/google/callback?state='+state+'&code=fixture-code',cookie),env);
+    assert.equal(callback.headers.get('location'),'/login?error=auth_failed');
+    assert.equal(callback.headers.getSetCookie().some(value=>value.startsWith('__Host-lumina_session=')),false);
+    for (const table of ['users','auth_sessions','workspaces']) assert.equal((await db.prepare('SELECT count(*) AS count FROM '+table).first<{count:number}>())?.count,0);
+  } finally {globalThis.fetch=original;db.close();}
+});
+
+test('approved Google identity remains stable and an email cannot adopt a different subject', async () => {
+  const db=createTestD1(), env=envFor(db), fixture=await oidcFixture(), original=globalThis.fetch;
+  try {
+    await db.prepare('INSERT INTO auth_admissions(email,granted_at) VALUES(?,?)').bind('staff@example.invalid',new Date().toISOString()).run();
+    async function login(subject:string) {
+      const start=await handleRequest(get('/api/auth/google/start'),env);
+      const oauth=new URL(start.headers.get('location')!), state=oauth.searchParams.get('state')!, nonce=oauth.searchParams.get('nonce')!;
+      const cookie=start.headers.get('set-cookie')!.split(';')[0];
+      globalThis.fetch=async input=>{
+        if(String(input)==='https://oauth2.googleapis.com/token')return Response.json({id_token:await fixture.token(nonce,{email:'staff@example.invalid',sub:subject})});
+        if(String(input)==='https://www.googleapis.com/oauth2/v3/certs')return Response.json({keys:[fixture.jwk]});
+        throw Error('Unexpected fixture request');
+      };
+      return handleRequest(get('/api/auth/google/callback?state='+state+'&code=fixture-code',cookie),env);
+    }
+    const first=await login('stable-subject');
+    const cookie1=first.headers.getSetCookie().find(v=>v.startsWith('__Host-lumina_session='))!.split(';')[0];
+    const profile1=await (await handleRequest(get('/api/auth/session',cookie1),env)).json() as {data:{user:{id:string};isDevAdmin:boolean}};
+    assert.equal(profile1.data.isDevAdmin,false);
+    const ws1=await (await handleRequest(post('/api/auth/workspace',{},cookie1),env)).json() as {data:{id:string}};
+    const again=await login('stable-subject');
+    const cookie2=again.headers.getSetCookie().find(v=>v.startsWith('__Host-lumina_session='))!.split(';')[0];
+    const profile2=await (await handleRequest(get('/api/auth/session',cookie2),env)).json() as {data:{user:{id:string}}};
+    const ws2=await (await handleRequest(post('/api/auth/workspace',{},cookie2),env)).json() as {data:{id:string}};
+    assert.equal(profile1.data.user.id,profile2.data.user.id);assert.equal(ws1.data.id,ws2.data.id);
+    const different=await login('different-subject');
+    assert.equal(different.headers.get('location'),'/login?error=auth_failed');
+    assert.equal((await db.prepare('SELECT count(*) AS count FROM users').first<{count:number}>())?.count,1);
+    assert.equal((await db.prepare('SELECT count(*) AS count FROM workspaces').first<{count:number}>())?.count,1);
+  }finally{globalThis.fetch=original;db.close();}
 });
 
 test('OIDC verifier rejects wrong audience, nonce, expiry, unverified email and tampered signatures', async () => {

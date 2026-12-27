@@ -7,7 +7,7 @@ import {
   revokeProjectShareLinkRpc,
 } from '../api/files-api';
 import { fileKeys } from './use-files';
-import type { CreateFileReferenceInput, UpdateFileReferenceInput } from '../types';
+import type { CreateFileReferenceInput, UpdateFileReferenceInput, ShareItem, ShareExpiry } from '../types';
 
 export function useCreateFileReference(workspaceId: string, projectId: string) {
   const queryClient = useQueryClient();
@@ -50,8 +50,10 @@ export function useDeleteFileReference(workspaceId: string, projectId: string) {
 }
 
 export function useGenerateProjectStatusShareLink() {
+  const queryClient=useQueryClient();
   return useMutation({
-    mutationFn: (projectId: string) => generateProjectStatusShareLinkRpc(projectId),
+    mutationFn: ({projectId,items,expiresInDays,replaceLinkId}:{projectId:string;items:ShareItem[];expiresInDays:ShareExpiry;replaceLinkId?:string}) => generateProjectStatusShareLinkRpc(projectId,items,expiresInDays,replaceLinkId),
+    onSuccess:(_data,variables)=>queryClient.invalidateQueries({queryKey:fileKeys.shareLinks(variables.projectId)}),
   });
 }
 
@@ -61,9 +63,8 @@ export function useRevokeProjectShareLink(workspaceId: string, projectId: string
   return useMutation({
     mutationFn: (linkId: string) => revokeProjectShareLinkRpc(linkId),
     onSuccess: () => {
-      queryClient.invalidateQueries({
-        queryKey: fileKeys.list(workspaceId, projectId),
-      });
+      queryClient.invalidateQueries({queryKey:fileKeys.shareLinks(projectId)});
+      queryClient.invalidateQueries({queryKey:fileKeys.list(workspaceId,projectId)});
     },
   });
 }

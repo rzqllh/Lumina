@@ -3,7 +3,7 @@ import type {
   FileReference,
   CreateFileReferenceInput,
   UpdateFileReferenceInput,
-  PublicStatusPortalData,
+  PublicStatusPortalData, ShareItem, ShareExpiry, SelectedShare, GeneratedShare,
 } from "../../../../src/features/files/types";
 import type { TrustedDataClient } from "../../db/repository";
 
@@ -38,7 +38,7 @@ export function createFilesApi(repository: TrustedDataClient) {
         url_or_path: input.url_or_path,
         mime_type: input.mime_type || null,
         size_bytes: input.size_bytes || null,
-        is_client_visible: input.is_client_visible ?? true,
+        is_client_visible: input.is_client_visible ?? false,
         notes: input.notes || null,
       })
       .select('*')
@@ -85,15 +85,22 @@ export function createFilesApi(repository: TrustedDataClient) {
   // ── RPC Procedures ───────────────────────────────────────────────────────────
 
   async function generateProjectStatusShareLinkRpc(
-    projectId: string
-  ): Promise<{ link_id: string; raw_token?: string; is_existing: boolean; expires_at: string }> {
-    apiArguments.generateProjectStatusShareLinkRpc.parse([projectId]);
+    projectId: string, items: ShareItem[], expiresInDays: ShareExpiry, replaceLinkId?: string
+  ): Promise<GeneratedShare> {
+    apiArguments.generateProjectStatusShareLinkRpc.parse([projectId, items, expiresInDays, replaceLinkId]);
     const { data, error } = await repository.rpc('generate_project_status_share_link', {
-      p_project_id: projectId,
+      p_project_id: projectId, p_items: items, p_expires_in_days: expiresInDays,
+      ...(replaceLinkId ? {p_replace_link_id:replaceLinkId} : {}),
     });
-
     if (error) throw error;
-    return data;
+    return data as GeneratedShare;
+  }
+
+  async function listProjectStatusShareLinksRpc(projectId: string): Promise<SelectedShare[]> {
+    apiArguments.listProjectStatusShareLinksRpc.parse([projectId]);
+    const {data,error}=await repository.rpc('list_project_status_share_links',{p_project_id:projectId});
+    if(error) throw error;
+    return data as SelectedShare[];
   }
 
   async function revokeProjectShareLinkRpc(linkId: string): Promise<void> {
@@ -114,5 +121,5 @@ export function createFilesApi(repository: TrustedDataClient) {
     if (error) throw error;
     return data as PublicStatusPortalData;
   }
-  return { fetchProjectFileReferences, createFileReference, updateFileReference, deleteFileReference, generateProjectStatusShareLinkRpc, revokeProjectShareLinkRpc, getPublicProjectStatusRpc };
+  return { fetchProjectFileReferences, createFileReference, updateFileReference, deleteFileReference, generateProjectStatusShareLinkRpc, listProjectStatusShareLinksRpc, revokeProjectShareLinkRpc, getPublicProjectStatusRpc };
 }

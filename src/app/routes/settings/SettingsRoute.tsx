@@ -1,8 +1,9 @@
 import React from 'react';
 import { Link } from 'react-router';
-import { Aperture, Package, Workflow, Users, Calendar, BookOpen, ChevronRight } from 'lucide-react';
+import { Aperture, Package, Workflow, Users, Calendar, BookOpen, ChevronRight, ShieldCheck } from 'lucide-react';
 import { PageHeader } from '@/components/ui/page-header';
 import { StatusBadge } from '@/components/ui/status-badge';
+import { useAuth } from '@/lib/auth';
 
 /**
  * SET-001 — Page Header: canonical PageHeader
@@ -80,6 +81,8 @@ const settingSections: {
 ];
 
 export function SettingsRoute() {
+  const { session } = useAuth();
+  const sections = session?.isDevAdmin ? [...settingSections, {title:'Developer',items:[{title:'Access admissions',description:'Approve or revoke Google account access only.',icon:ShieldCheck,to:'/settings/access',active:true}]}] : settingSections;
   return (
     <div className="space-y-6">
       {/* SET-001 — Page Header */}
@@ -87,7 +90,7 @@ export function SettingsRoute() {
 
       {/* SET-002 — Settings Groups */}
       <div className="space-y-6">
-        {settingSections.map((section) => (
+        {sections.map((section) => (
           <div key={section.title}>
             {/* Section label — eyebrow style */}
             <h2 className="text-xs font-semibold text-text-muted mb-2 px-1">

@@ -70,7 +70,7 @@ describe('LoginRoute (AUTH-REQ-001 / AUTH-REQ-009)', () => {
     renderLoginRoute();
 
     expect(await screen.findByRole('heading', { name: 'Lumina', level: 1 })).toBeInTheDocument();
-    expect(screen.getByText('Projects, shoots and client work.')).toBeInTheDocument();
+    expect(screen.getByText('Private project tracking for approved accounts.')).toBeInTheDocument();
     expect(screen.getByTestId('google-signin-button')).toBeInTheDocument();
     expect(screen.getByText('Continue with Google')).toBeInTheDocument();
   });
@@ -105,7 +105,7 @@ describe('LoginRoute (AUTH-REQ-001 / AUTH-REQ-009)', () => {
 
     expect(await screen.findByTestId('login-error-alert')).toBeInTheDocument();
     expect(
-      screen.getByText('Authentication failed or was cancelled. Please try again.')
+      screen.getByText('Sign-in could not be completed. Use your approved Google account or request access from the developer.')
     ).toBeInTheDocument();
   });
 

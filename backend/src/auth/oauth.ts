@@ -2,6 +2,7 @@ import { ApiError } from '../db/context';
 import type { D1Database } from '../db/d1';
 import { safeReturnTo } from '../../../src/lib/safe-url';
 import { oauthConfig, type AuthEnv } from './auth-config';
+import { developerEmail, isAdmitted, normalizeAdmissionEmail } from './admissions';
 import { base64Url, randomToken, sha256, tokenHash, validToken } from './crypto';
 import { cookieToken, OAUTH_COOKIE, SESSION_COOKIE, secureCookie } from './cookies';
 import { exchangeGoogleCode } from './google-oidc';
@@ -17,6 +18,7 @@ function redirect(location: string, cookies: string[] = []) {
 
 export async function startGoogle(request: Request, db: D1Database, env: AuthEnv): Promise<Response> {
   const config = oauthConfig(request, env);
+  developerEmail(env);
   if (request.headers.get('sec-fetch-site') === 'cross-site') throw new ApiError(403, 'FORBIDDEN', 'Sign-in must begin in the application');
   const state = randomToken();
   const verifier = randomToken();
@@ -50,9 +52,12 @@ export async function finishGoogle(request: Request, db: D1Database, env: AuthEn
       .bind(await tokenHash(state), new Date().toISOString()).first<OAuthState>();
     if (!saved || !code || code.length > 2048 || params.getAll('code').length !== 1 || params.has('error')) throw authFailure();
     const identity = await exchangeGoogleCode(config, code, saved.code_verifier, saved.nonce);
+    const email = normalizeAdmissionEmail(identity.email);
+    const developer = developerEmail(env);
+    if (!await isAdmitted(db, email, env)) throw authFailure();
     const user = await db.prepare(
-      'INSERT INTO users(id,google_sub,email,name,avatar_url) VALUES(?,?,?,?,?) ON CONFLICT(google_sub) DO UPDATE SET email=excluded.email,name=excluded.name,avatar_url=excluded.avatar_url,updated_at=? RETURNING id'
-    ).bind(crypto.randomUUID(), identity.sub, identity.email, identity.name ?? null, identity.picture ?? null, new Date().toISOString()).first<{ id: string }>();
+      'INSERT INTO users(id,google_sub,email,name,avatar_url) SELECT ?,?,?,?,? WHERE (?=? OR EXISTS(SELECT 1 FROM auth_admissions WHERE email=? AND revoked_at IS NULL)) ON CONFLICT(google_sub) DO UPDATE SET email=excluded.email,name=excluded.name,avatar_url=excluded.avatar_url,updated_at=? RETURNING id'
+    ).bind(crypto.randomUUID(), identity.sub, email, identity.name ?? null, identity.picture ?? null, email, developer, email, new Date().toISOString()).first<{ id: string }>();
     if (!user) throw authFailure();
     const session = await createSession(request, db, user.id);
     const returnTo = safeReturnTo(saved.return_to) ?? '/';

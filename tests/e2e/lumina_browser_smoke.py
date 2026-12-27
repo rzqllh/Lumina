@@ -23,6 +23,7 @@ WORKSPACE_ID = '00000000-0000-4000-8000-000000000002'
 CLIENT_ID = '00000000-0000-4000-8000-000000000003'
 PROJECT_ID = '00000000-0000-4000-8000-000000000004'
 SECOND_PROJECT_ID = '00000000-0000-4000-8000-000000000005'
+SHARE_TOKEN = '0123456789abcdef0123456789abcdef'
 # Exercise a device-local calendar day that differs from the UTC day.
 DEVICE_TIMEZONE = 'Asia/Jakarta'
 NOW = datetime(2026, 12, 26, 17, 30, tzinfo=timezone.utc)
@@ -32,7 +33,7 @@ assert NOW.date().isoformat() == '2026-12-26' and DATE == '2026-12-27'
 STAMP = NOW.isoformat().replace('+00:00', 'Z')
 SESSION = {'user': {'id': USER_ID, 'email': 'fixture@example.invalid',
                     'user_metadata': {'full_name': 'Fixture owner'}},
-           'expiresAt': (NOW + timedelta(hours=2)).isoformat().replace('+00:00', 'Z')}
+           'expiresAt': (NOW + timedelta(hours=2)).isoformat().replace('+00:00', 'Z'), 'isDevAdmin': True}
 WORKSPACE = {'id': WORKSPACE_ID, 'name': 'Sample Editorial Studio', 'role': 'owner'}
 CLIENT = {'id': CLIENT_ID, 'display_name': 'Sample Creative Collective',
           'client_type': 'business', 'email': None, 'phone': None}
@@ -83,6 +84,7 @@ class SpaHandler(SimpleHTTPRequestHandler):
 
 
 def setup_fixture(context, origin, authenticated, unexpected):
+    admissions = []
     def handle(route):
         u = urlparse(route.request.url)
         if f'{u.scheme}://{u.netloc}' != origin:
@@ -96,6 +98,20 @@ def setup_fixture(context, origin, authenticated, unexpected):
             data = SESSION if authenticated else None
         elif authenticated and u.path == '/api/auth/workspace' and route.request.method == 'POST':
             data = WORKSPACE
+        elif not authenticated and u.path == '/api/domain/getPublicProjectStatusRpc' and route.request.method == 'POST':
+            assert route.request.post_data_json['args'] == [SHARE_TOKEN]
+            data = {'items': [{'kind': 'file', 'id': 'file-fixture', 'label': 'Raw photo gallery', 'href': 'https://example.test/raw-gallery'}, {'kind': 'stage', 'id': 'stage-fixture', 'label': 'Editing', 'status': 'active'}]}
+        elif authenticated and u.path == '/api/admin/admissions' and route.request.method == 'GET':
+            data = admissions
+        elif authenticated and u.path == '/api/admin/admissions' and route.request.method == 'POST':
+            payload = route.request.post_data_json
+            assert payload in [{'action': 'grant', 'email': 'staff@example.test'}, {'action': 'revoke', 'email': 'staff@example.test'}]
+            if payload['action'] == 'grant':
+                admissions[:] = [{'email': payload['email'], 'granted_at': STAMP, 'revoked_at': None}]
+            else:
+                assert len(admissions) == 1 and admissions[0]['email'] == payload['email']
+                admissions[0]['revoked_at'] = STAMP
+            data = admissions
         elif authenticated and u.path == '/api/domain/fetchWorkspaceDashboardData' and route.request.method == 'POST':
             assert route.request.post_data_json['args'] == [WORKSPACE_ID, DATE], 'Dashboard must send the exact workspace and device-local date (not the UTC day)'
             data = DASHBOARD
@@ -149,6 +165,19 @@ def verify_screens(browser, browser_name, origin, output, width, height, reduced
         if is_touch:
             check_tap_target(page.get_by_role('button', name='Continue with Google'), 'Google sign-in')
         capture(page, output, name + '-login')
+        page.goto(origin + '/share/' + SHARE_TOKEN, wait_until='domcontentloaded')
+        expect(page.get_by_role('heading', name='Shared items', exact=True)).to_be_visible()
+        expect(page.get_by_text('Raw photo gallery', exact=True)).to_be_visible()
+        expect(page.get_by_text('Editing', exact=True)).to_be_visible()
+        file_link = page.get_by_test_id('public-file-download-file-fixture')
+        expect(file_link).to_have_attribute('href', 'https://example.test/raw-gallery')
+        expect(file_link).to_have_attribute('rel', 'noopener noreferrer')
+        expect(page.get_by_text(PROJECTS[0]['title'], exact=True)).to_have_count(0)
+        expect(page.get_by_text(CLIENT['display_name'], exact=True)).to_have_count(0)
+        expect(page.locator('meta[name=robots]')).to_have_attribute('content', 'noindex,nofollow')
+        expect(page.locator('meta[name=referrer]')).to_have_attribute('content', 'no-referrer')
+        check_fit(page, name + ' selected share')
+        capture(page, output, name + '-selected-share')
     finally:
         context.close()
 
@@ -227,6 +256,19 @@ def verify_screens(browser, browser_name, origin, output, width, height, reduced
             page.evaluate("window.scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'})")
             card_box, dock_box = card.bounding_box(), dock.bounding_box()
             assert card_box and dock_box and card_box['y'] + card_box['height'] <= dock_box['y'] + 1, 'Bottom dock overlaps final project card'
+        nav.get_by_role('link', name='Settings').click()
+        page.get_by_test_id('settings-card-access-admissions').click()
+        expect(page.get_by_role('heading', name='Access admissions', exact=True)).to_be_visible()
+        expect(page.get_by_text('No accounts approved yet.', exact=False)).to_be_visible()
+        page.get_by_label('Google account email').fill('staff@example.test')
+        page.get_by_role('button', name='Approve access').click()
+        expect(page.get_by_text('staff@example.test', exact=True)).to_be_visible()
+        page.get_by_role('button', name='Revoke access').click()
+        expect(page.get_by_role('button', name='Confirm revoke')).to_be_visible()
+        page.get_by_role('button', name='Confirm revoke').click()
+        expect(page.get_by_role('button', name='Restore access')).to_be_visible()
+        check_fit(page, name + ' admissions')
+        capture(page, output, name + '-admissions')
     except Exception:
         capture(page, output, name + '-failure')
         raise
@@ -234,7 +276,7 @@ def verify_screens(browser, browser_name, origin, output, width, height, reduced
         context.close()
     assert not errors, f'{name}: browser errors {errors}'
     assert not unexpected, f'{name}: unmodeled requests {unexpected}'
-    print(f'PASS {name}: login, overview, projects, layout, navigation, keyboard, filters, touch/reduced-motion as applicable', flush=True)
+    print(f'PASS {name}: login, overview, projects, layout, navigation, keyboard, filters, admissions, touch/reduced-motion as applicable', flush=True)
 
 
 def main():

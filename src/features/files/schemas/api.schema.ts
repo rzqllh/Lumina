@@ -33,7 +33,13 @@ export const apiArguments = {
   createFileReference: z.tuple([createFileReferenceInputSchema]),
   updateFileReference: z.tuple([requestIdSchema, updateFileReferenceInputSchema]),
   deleteFileReference: z.tuple([requestIdSchema]),
-  generateProjectStatusShareLinkRpc: z.tuple([requestIdSchema]),
+  generateProjectStatusShareLinkRpc: z.tuple([
+    requestIdSchema,
+    z.array(z.strictObject({kind:z.enum(['file','stage','session','deliverable']),id:requestIdSchema})).min(1).max(100),
+    z.union([z.literal(1),z.literal(7),z.literal(30),z.null()]),
+    requestIdSchema.optional(),
+  ]),
+  listProjectStatusShareLinksRpc: z.tuple([requestIdSchema]),
   revokeProjectShareLinkRpc: z.tuple([requestIdSchema]),
   getPublicProjectStatusRpc: z.tuple([publicProjectStatusTokenSchema]),
 } as const;

@@ -8,7 +8,11 @@ import { FileText, CheckCircle2, AlertCircle, ClipboardList, Send, Loader2 } fro
 
 export function PublicBriefIntakeRoute() {
   const { token } = useParams<{ token: string }>();
-  const { data: intakeData, isLoading, error } = usePublicBriefIntake(token);
+  return <PublicBriefForm key={token || ''} token={token} />;
+}
+
+function PublicBriefForm({ token }: { token: string | undefined }) {
+  const { data: intakeData, isLoading, isFetching, error } = usePublicBriefIntake(token);
   const submitMutation = useSubmitPublicBrief(token || '');
 
   const [answers, setAnswers] = useState<Record<string, unknown>>({});
@@ -17,7 +21,7 @@ export function PublicBriefIntakeRoute() {
 
   // Initialize answers with initial default values
   React.useEffect(() => {
-    if (intakeData?.sections) {
+    if (!isFetching && !error && intakeData?.sections) {
       const initial: Record<string, unknown> = {};
       for (const sec of intakeData.sections) {
         for (const f of sec.fields) {
@@ -28,9 +32,9 @@ export function PublicBriefIntakeRoute() {
       }
       setAnswers((prev) => ({ ...initial, ...prev }));
     }
-  }, [intakeData]);
+  }, [intakeData, isFetching, error]);
 
-  if (isLoading) {
+  if (isLoading || isFetching) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background px-4">
         <div className="flex items-center gap-2 text-xs font-semibold text-text-muted">
@@ -84,8 +88,7 @@ export function PublicBriefIntakeRoute() {
           <div className="rounded-xl border border-border bg-surface-muted/50 p-4 text-xs text-text-muted text-left space-y-1">
             <span className="font-bold text-text-primary block">What happens next?</span>
             <p className="text-xs leading-relaxed">
-              The studio will review your moodboards and requirements to finalize the production
-              schedule and shot list.
+              The studio will review your responses. Sending another response creates a new submission; it does not change the previous one.
             </p>
           </div>
 
@@ -94,7 +97,7 @@ export function PublicBriefIntakeRoute() {
             onClick={() => setIsSubmitted(false)}
             className="text-xs font-semibold text-primary hover:underline cursor-pointer pt-2"
           >
-            Edit your responses
+            Send another response
           </button>
         </div>
       </div>
@@ -147,7 +150,7 @@ export function PublicBriefIntakeRoute() {
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2 text-xs font-semibold text-primary">
               <ClipboardList className="h-4 w-4" />
-              <span>Lumina Client Portal</span>
+              <span>Lumina · Brief intake</span>
             </div>
             <span className="rounded-full bg-surface-muted px-2.5 py-1 text-xs font-semibold text-text-muted">
               Project Questionnaire
@@ -227,7 +230,7 @@ export function PublicBriefIntakeRoute() {
           {/* Submit Button */}
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 rounded-3xl border border-border bg-surface p-6 shadow-sm">
             <p className="text-xs text-text-muted text-center sm:text-left">
-              You can re-open this link and submit updates whenever details change.
+              Your answers will be submitted for review. This link does not grant access to the project workspace.
             </p>
 
             <button

@@ -8,10 +8,11 @@ compatibility_date = "2026-08-14"
 directory = "./dist"
 binding = "ASSETS"
 not_found_handling = "single-page-application"
-run_worker_first = ["/api/*"]
+run_worker_first = ["/api/*", "/share/*", "/brief/*"]
 
 [vars]
 APP_ORIGIN = "http://127.0.0.1:8787"
+DEV_ADMIN_EMAIL = "developer@example.invalid"
 
 [[d1_databases]]
 binding = "DB"

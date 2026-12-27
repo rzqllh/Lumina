@@ -1,259 +1,35 @@
-import { ProjectStatusBadge } from '@/components/ui/status-badge';
-import { SafeExternalLink } from '@/components/ui/safe-external-link';
+import { useEffect } from 'react';
 import { useParams } from 'react-router';
+import { SafeExternalLink } from '@/components/ui/safe-external-link';
 import { usePublicProjectStatus } from '@/features/files';
-import { StatusPortalTimeline } from '@/features/files';
-import { formatDate } from '@/lib/utils';
-import {
-  ClipboardList,
-  Camera,
-  Calendar,
-  Clock,
-  MapPin,
-  FileBox,
-  HardDrive,
-  ExternalLink,
-  CheckCircle2,
-  Loader2,
-  Lock,
-} from 'lucide-react';
+import { ExternalLink, FolderOpen } from 'lucide-react';
 
 export function PublicProjectStatusRoute() {
-  const { token } = useParams<{ token: string }>();
-  const { data: portalData, isLoading, error } = usePublicProjectStatus(token);
-
-  if (isLoading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-background px-4">
-        <div className="flex items-center gap-2 text-xs font-semibold text-text-muted">
-          <Loader2 className="h-4 w-4 animate-spin text-primary" />
-          Loading project status portal...
-        </div>
-      </div>
-    );
-  }
-
-  if (error || !portalData) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-background px-4">
-        <div className="max-w-md w-full rounded-2xl border border-border bg-surface p-8 text-center shadow-xl space-y-4">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-destructive/10 text-destructive">
-            <Lock className="h-6 w-6" />
-          </div>
-          <div>
-            <h1 className="text-base font-bold text-text-primary">
-              Status Link Expired or Revoked
-            </h1>
-            <p className="text-xs text-text-muted mt-1 leading-relaxed">
-              This client status portal link is either invalid, has expired, or has been revoked by
-              the studio. Please contact your photographer/videographer for an updated link.
-            </p>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  const { project, client, stages, sessions, deliverables, general_files } = portalData;
-
-  return (
-    <div className="min-h-screen bg-background text-text-primary px-4 py-8 sm:py-12">
-      <div className="max-w-4xl mx-auto space-y-8">
-        {/* Top Header Card */}
-        <div className="rounded-xl border border-border bg-surface p-4 sm:p-6 shadow-subtle space-y-4">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2 text-sm font-medium text-text-secondary">
-              <ClipboardList className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
-              <span>Lumina Client Status Portal</span>
-            </div>
-            <ProjectStatusBadge status={project.status} />
-          </div>
-
-          <div className="space-y-1 border-t border-border pt-4">
-            <h1
-              data-testid="public-portal-project-title"
-              className="text-xl font-extrabold tracking-tight text-text-primary sm:text-2xl"
-            >
-              {project.title}
-            </h1>
-            <p className="text-xs text-text-muted">
-              Client: <strong className="text-text-secondary">{client.display_name}</strong>
-              {project.project_number && ` • Ref: ${project.project_number}`}
-            </p>
-          </div>
-        </div>
-
-        {/* Workflow Pipeline Timeline */}
-        {stages.length > 0 && <StatusPortalTimeline stages={stages} />}
-
-        {/* Production Sessions Card */}
-        {sessions.length > 0 && (
-          <div
-            data-testid="public-portal-sessions"
-            className="rounded-xl border border-border bg-surface p-4 sm:p-6 shadow-subtle space-y-5"
-          >
-            <div className="flex items-center justify-between border-b border-border pb-3">
-              <h2 className="text-base font-bold text-text-primary flex items-center gap-2">
-                <Camera className="h-4 w-4 text-primary" />
-                Production Sessions & Call Times
-              </h2>
-              <span className="text-xs text-text-muted">
-                {sessions.length} {sessions.length === 1 ? 'session' : 'sessions'}
-              </span>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {sessions.map((ses) => (
-                <div
-                  key={ses.id}
-                  data-testid={`public-session-card-${ses.id}`}
-                  className="rounded-2xl border border-border bg-surface-muted/30 p-4 space-y-2"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-semibold text-text-primary">{ses.title}</span>
-                    <span className="rounded-md bg-surface px-2 py-0.5 text-xs font-semibold text-text-secondary border border-border">
-                      {ses.custom_type_label || ses.type.replace('_', ' ').toUpperCase()}
-                    </span>
-                  </div>
-
-                  <div className="space-y-1 text-xs text-text-muted">
-                    <div className="flex items-center gap-1.5 font-semibold text-text-secondary">
-                      <Calendar className="h-3.5 w-3.5 text-text-muted" />
-                      <span>{formatDate(ses.date)}</span>
-                    </div>
-
-                    {(ses.start_time || ses.end_time) && (
-                      <div className="flex items-center gap-1.5 font-medium text-primary">
-                        <Clock className="h-3.5 w-3.5" />
-                        <span>
-                          {ses.start_time?.slice(0, 5)}
-                          {ses.end_time ? ` - ${ses.end_time.slice(0, 5)}` : ''}
-                        </span>
-                      </div>
-                    )}
-
-                    {ses.location && (
-                      <div className="flex items-center gap-1.5 text-text-muted">
-                        <MapPin className="h-3.5 w-3.5 shrink-0" />
-                        <span className="truncate">{ses.location}</span>
-                      </div>
-                    )}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* Deliverables & Media Galleries */}
-        <div
-          data-testid="public-portal-deliverables"
-          className="rounded-xl border border-border bg-surface p-4 sm:p-6 shadow-subtle space-y-5"
-        >
-          <div className="flex items-center justify-between border-b border-border pb-3">
-            <h2 className="text-base font-bold text-text-primary flex items-center gap-2">
-              <FileBox className="h-4 w-4 text-primary" />
-              Promised Deliverables & Shared Files
-            </h2>
-            <span className="text-xs text-text-muted">
-              {deliverables.length} {deliverables.length === 1 ? 'deliverable' : 'deliverables'}
-            </span>
-          </div>
-
-          {deliverables.length === 0 ? (
-            <p className="text-xs text-text-muted py-4 text-center">
-              No deliverables configured yet.
-            </p>
-          ) : (
-            <div className="space-y-3">
-              {deliverables.map((del) => (
-                <div
-                  key={del.id}
-                  data-testid={`public-deliverable-item-${del.id}`}
-                  className="rounded-2xl border border-border bg-surface p-4 space-y-3"
-                >
-                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <h3 className="text-xs font-semibold text-text-primary">{del.label}</h3>
-                        {del.type_label && (
-                          <span className="rounded-md bg-surface-muted px-1.5 py-0.5 text-xs font-semibold text-text-muted">
-                            {del.type_label}
-                          </span>
-                        )}
-                      </div>
-                      {del.deadline && (
-                        <p className="text-xs text-text-muted mt-0.5">
-                          Target Delivery: {formatDate(del.deadline)}
-                        </p>
-                      )}
-                    </div>
-
-                    <span
-                      className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold capitalize self-start sm:self-auto ${
-                        del.status === 'approved'
-                          ? 'bg-status-success-subtle text-status-success-text border border-status-success-border'
-                          : del.status === 'delivered'
-                            ? 'bg-status-info-subtle text-status-info-text border border-status-info-border'
-                            : 'bg-surface-muted text-text-secondary border border-border'
-                      }`}
-                    >
-                      {del.status === 'approved' && <CheckCircle2 className="h-3 w-3" />}
-                      {del.status.replace('_', ' ')}
-                    </span>
-                  </div>
-
-                  {/* Attached Media Links */}
-                  {del.files && del.files.length > 0 && (
-                    <div className="border-t border-border/80 pt-3 space-y-2">
-                      <span className="text-xs font-semibold text-text-muted block">
-                        Shared Files:
-                      </span>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                        {del.files.map((file) => (
-                          <SafeExternalLink
-                            key={file.id}
-                            href={file.url_or_path}
-                            data-testid={`public-file-download-${file.id}`}
-                            className="flex items-center justify-between gap-2 rounded-xl border border-primary/20 bg-primary/5 p-3 text-xs font-semibold text-primary hover:bg-primary/10 transition-colors shadow-2xs"
-                          >
-                            <div className="flex items-center gap-2 truncate">
-                              <HardDrive className="h-4 w-4 shrink-0 text-primary" />
-                              <span className="truncate">{file.display_name}</span>
-                            </div>
-                            <ExternalLink className="h-3.5 w-3.5 shrink-0" />
-                          </SafeExternalLink>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-                </div>
-              ))}
-            </div>
-          )}
-
-          {/* General Project Media Files */}
-          {general_files && general_files.length > 0 && (
-            <div className="border-t border-border pt-4 space-y-3">
-              <span className="text-xs font-semibold text-text-primary block">
-                Additional Project Files & Documents:
-              </span>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                {general_files.map((file) => (
-                  <SafeExternalLink
-                    key={file.id}
-                    href={file.url_or_path}
-                    className="flex items-center justify-between gap-2 rounded-xl border border-border bg-surface-muted/40 p-3 text-xs font-semibold text-text-primary hover:bg-surface-muted transition-colors shadow-2xs"
-                  >
-                    <span className="truncate">{file.display_name}</span>
-                    <ExternalLink className="h-3.5 w-3.5 shrink-0 text-text-muted" />
-                  </SafeExternalLink>
-                ))}
-              </div>
-            </div>
-          )}
-        </div>
-      </div>
+  const {token}=useParams<{token:string}>();
+  const {data,isLoading,error}=usePublicProjectStatus(token);
+  useEffect(()=>{
+    const robots=document.createElement('meta');robots.name='robots';robots.content='noindex,nofollow';document.head.append(robots);
+    const referrer=document.createElement('meta');referrer.name='referrer';referrer.content='no-referrer';document.head.append(referrer);
+    return ()=>{robots.remove();referrer.remove();};
+  },[]);
+  return <main className="min-h-dvh bg-background text-text-primary px-4 py-8 sm:px-6">
+    <div className="mx-auto max-w-2xl space-y-5">
+      <header className="border-b border-border pb-4 flex gap-3 items-center">
+        <span className="rounded-lg bg-surface border border-border p-3"><FolderOpen className="h-5 w-5"/></span>
+        <div><h1 className="text-xl font-semibold">Shared items</h1><p className="text-xs text-text-secondary">Read-only access to the items selected for this link.</p></div>
+      </header>
+      {isLoading?<p role="status" className="text-sm text-text-muted">Loading shared items…</p>:error||!data?<div role="alert" className="rounded-xl border border-border bg-surface p-5 space-y-2">
+        <h2 className="font-semibold">Link unavailable</h2><p className="text-sm text-text-secondary">This link may be invalid, expired or revoked. Ask the sender for a new link.</p>
+      </div>:<ul className="rounded-xl border border-border bg-surface divide-y divide-border">
+        {data.items.map(item=><li key={item.kind+':'+item.id} className="p-4 space-y-2">
+          <span className="text-xs text-text-muted capitalize">{item.kind==='stage'?'Milestone':item.kind}</span>
+          <h2 className="text-sm font-semibold break-words">{item.label}</h2>
+          {item.kind==='file'?<SafeExternalLink href={item.href} data-testid={'public-file-download-'+item.id} className="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-border text-sm font-semibold hover:bg-surface-muted">
+            Open file <ExternalLink className="h-4 w-4"/></SafeExternalLink>:<p className="text-xs text-text-secondary capitalize">{item.status.replaceAll('_',' ')}
+              {item.kind==='session'? ' · '+item.date+(item.start_time?' · '+item.start_time.slice(0,5)+(item.end_time?'–'+item.end_time.slice(0,5):''):''):null}
+              {item.kind==='deliverable'&&item.deadline?' · Due '+item.deadline:null}</p>}
+        </li>)}
+      </ul>}
     </div>
-  );
+  </main>;
 }

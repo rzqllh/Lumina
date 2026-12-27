@@ -44,6 +44,9 @@ export function usePublicBriefIntake(token: string | undefined) {
     queryKey: briefKeys.publicIntake(token || ''),
     queryFn: () => getPublicBriefIntakeRpc(token!),
     enabled: Boolean(token),
-    staleTime: 60_000,
+    staleTime: 0,
+    gcTime: 0,
+    refetchOnMount: 'always',
+    refetchOnWindowFocus: true,
   });
 }

@@ -5,6 +5,7 @@ export interface AuthEnv {
   APP_ORIGIN?: string;
   GOOGLE_CLIENT_ID?: string;
   GOOGLE_CLIENT_SECRET?: string;
+  DEV_ADMIN_EMAIL?: string;
 }
 
 const originSchema = z.string().url().refine(value => {

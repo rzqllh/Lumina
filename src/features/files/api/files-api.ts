@@ -1,6 +1,6 @@
 import { apiArguments } from '../schemas/api.schema';
 import { callDomain } from '@/lib/domain-client';
-import type { FileReference, CreateFileReferenceInput, UpdateFileReferenceInput, PublicStatusPortalData } from '../types';
+import type { FileReference, CreateFileReferenceInput, UpdateFileReferenceInput, PublicStatusPortalData, ShareItem, ShareExpiry, SelectedShare, GeneratedShare } from '../types';
 
 export async function fetchProjectFileReferences(
   workspaceId: string,
@@ -29,10 +29,15 @@ export async function deleteFileReference(fileId: string): Promise<void> {
 }
 
 export async function generateProjectStatusShareLinkRpc(
-  projectId: string
-): Promise<{ link_id: string; raw_token?: string; is_existing: boolean; expires_at: string }> {
-  const args = apiArguments.generateProjectStatusShareLinkRpc.parse([projectId]);
-  return callDomain<{ link_id: string; raw_token?: string; is_existing: boolean; expires_at: string }>("generateProjectStatusShareLinkRpc", args);
+  projectId: string, items: ShareItem[], expiresInDays: ShareExpiry, replaceLinkId?: string
+): Promise<GeneratedShare> {
+  const args = apiArguments.generateProjectStatusShareLinkRpc.parse([projectId, items, expiresInDays, replaceLinkId]);
+  return callDomain<GeneratedShare>("generateProjectStatusShareLinkRpc", args.slice(0,replaceLinkId ? 4 : 3));
+}
+
+export async function listProjectStatusShareLinksRpc(projectId: string): Promise<SelectedShare[]> {
+  const args = apiArguments.listProjectStatusShareLinksRpc.parse([projectId]);
+  return callDomain<SelectedShare[]>("listProjectStatusShareLinksRpc", args);
 }
 
 export async function revokeProjectShareLinkRpc(linkId: string): Promise<void> {

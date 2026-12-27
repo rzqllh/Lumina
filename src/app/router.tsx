@@ -169,6 +169,12 @@ export const router = createBrowserRouter([
         }),
       },
       {
+        path: 'settings/access',
+        lazy: async () => ({
+          Component: (await import('@/app/routes/settings/AccessAdmissionsRoute')).AccessAdmissionsRoute,
+        }),
+      },
+      {
         path: 'settings/guide',
         lazy: async () => ({
           Component: (await import('@/app/routes/settings/GuideRoute')).GuideRoute,

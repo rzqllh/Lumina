@@ -14,7 +14,7 @@ export function LoginRoute() {
   const displayError =
     localError ||
     (urlError === 'auth_failed'
-      ? 'Authentication failed or was cancelled. Please try again.'
+      ? 'Sign-in could not be completed. Use your approved Google account or request access from the developer.'
       : urlError
         ? urlError
         : authContextError?.message || null);
@@ -57,7 +57,7 @@ export function LoginRoute() {
           </div>
           <h1 className="mt-4 text-2xl font-semibold text-text-primary">Lumina</h1>
           <p className="mt-2 text-sm text-text-secondary">
-            Projects, shoots and client work.
+            Private project tracking for approved accounts.
           </p>
         </div>
 

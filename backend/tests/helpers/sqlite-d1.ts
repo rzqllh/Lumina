@@ -1,6 +1,6 @@
 /** Disposable, synchronous SQLite fixture behind the D1-shaped async interface. */
 import { DatabaseSync } from 'node:sqlite';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import type { D1Database, D1PreparedStatement, D1Result, SqlValue } from '../../src/db/d1.ts';
 
 type NativeValue = string | number | null | Uint8Array;
@@ -37,7 +37,9 @@ class SQLiteStatement implements D1PreparedStatement {
     return (column?row[column]:row) as T;
   }
 }
-export function createTestD1(sql=readFileSync(new URL('../../migrations/0001_initial.sql',import.meta.url),'utf8')):D1Database & {close():void}{
+const migrations = new URL('../../migrations/', import.meta.url);
+function fixtureSchema() { return readdirSync(migrations).filter(file => file.endsWith('.sql')).sort().map(file => readFileSync(new URL(file,migrations),'utf8')).join('\n'); }
+export function createTestD1(sql=fixtureSchema()):D1Database & {close():void}{
   const db=new DatabaseSync(':memory:');
   db.exec('PRAGMA foreign_keys=ON;');
   db.exec(sql);

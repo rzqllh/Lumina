@@ -73,6 +73,7 @@ export const domainOperationNames = [
   "forceCloseProjectRpc",
   "generateBriefShareLinkRpc",
   "generateProjectStatusShareLinkRpc",
+  "listProjectStatusShareLinksRpc",
   "getPublicBriefIntakeRpc",
   "getPublicProjectStatusRpc",
   "removeProjectService",

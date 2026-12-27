@@ -1,3 +1,4 @@
+import { createFilesApi } from '../src/domain/adapters/files-api.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createRepository } from '../src/db/repository.ts';
@@ -68,5 +69,16 @@ test('relation hydration is scoped; subtotal/database freeze and booleans preser
   const denied=await anon.from('clients').select();
   assert.equal(denied.error?.status,401);
   assert.throws(()=>a.from('auth_sessions'),ApiError);
+ }finally{db.close();}
+});
+
+
+test('new file references are not share eligible without explicit selection permission',async()=>{
+ const {db,a,wsA}=await fixture();
+ try {
+  const client=(await a.from('clients').insert({workspace_id:wsA,display_name:'Fixture'}).select().single()).data;
+  const project=(await a.from('projects').insert({workspace_id:wsA,client_id:client.id,title:'Fixture'}).select().single()).data;
+  const file=await createFilesApi(a).createFileReference({workspace_id:wsA,project_id:project.id,provider:'external_url',display_name:'Fixture',url_or_path:'https://example.test/file'});
+  assert.equal(file.is_client_visible,false);
  }finally{db.close();}
 });

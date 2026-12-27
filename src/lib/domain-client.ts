@@ -10,7 +10,7 @@ export class DomainApiError extends Error {
   }
 }
 
-async function requestJson<T>(path: string, init?: RequestInit): Promise<T> {
+export async function requestJson<T>(path: string, init?: RequestInit): Promise<T> {
   const response = await fetch(path, {
     credentials: 'same-origin',
     cache: 'no-store',
@@ -46,6 +46,7 @@ const AUTH_CHANGE = 'lumina:auth-change';
 const sessionSchema = z.object({
   user: z.object({ id: z.string().min(1), email: z.string().email(), user_metadata: z.object({ full_name: z.string().optional(), avatar_url: z.string().optional() }) }),
   expiresAt: z.iso.datetime(),
+  isDevAdmin: z.boolean().optional(),
 }).nullable();
 const workspaceSchema = z.object({ id: z.string().min(1), name: z.string().min(1), role: z.enum(['owner','admin','member']), isNew: z.boolean().optional() });
 export function googleSignInPath(returnTo?: string): string {

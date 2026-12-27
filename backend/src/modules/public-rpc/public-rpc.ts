@@ -1,4 +1,5 @@
 import { ApiError, assertWorkspaceMember, requireUser, type RpcContext, type RpcHandlers } from '../../db/context.ts';
+import { safeWebUrl } from '../../../../src/lib/safe-url.ts';
 // Keep the two public token purposes independent: one cannot authorize the other.
 type Purpose = 'brief_intake' | 'status_page';
 type Row = Record<string, unknown>;
@@ -125,32 +126,93 @@ async function publicBrief(ctx: RpcContext, args: Record<string, unknown>) {
   return {...data, sections:results[1].results.map(section=>({...section,fields:bySection.get(section.id)??[]}))};
 }
 
-async function publicStatus(ctx: RpcContext, args: Record<string, unknown>) {
-  const hash = await hashToken(args.p_token);
-  const now = new Date().toISOString();
-  const query = (sql:string) => ctx.db.prepare(scope+sql).bind(hash,'status_page',now);
-  const results = await ctx.db.batch<Row>([
-    query(' SELECT project_id AS id,title,project_number,status,currency,display_name FROM authorized'),
-    query(' SELECT s.id,s.label,s.position,s.status FROM authorized a JOIN project_workflow_stages s ON s.project_id=a.project_id AND s.workspace_id=a.workspace_id ORDER BY s.position,s.id'),
-    query(' SELECT s.id,s.type,s.custom_type_label,s.title,s.date,s.start_time,s.end_time,s.location,s.status FROM authorized a JOIN sessions s ON s.project_id=a.project_id AND s.workspace_id=a.workspace_id ORDER BY s.date,s.start_time NULLS LAST,s.id'),
-    query(' SELECT d.id,d.label,d.quantity,d.type_label,d.status,d.deadline FROM authorized a JOIN deliverables d ON d.project_id=a.project_id AND d.workspace_id=a.workspace_id ORDER BY d.created_at,d.id'),
-    query(' SELECT f.id,f.deliverable_id,f.provider,f.display_name,f.url_or_path FROM authorized a JOIN file_references f ON f.project_id=a.project_id AND f.workspace_id=a.workspace_id WHERE f.is_client_visible=1 AND (f.deliverable_id IS NULL OR EXISTS(SELECT 1 FROM deliverables d WHERE d.id=f.deliverable_id AND d.project_id=a.project_id AND d.workspace_id=a.workspace_id)) ORDER BY f.created_at,f.id'),
+type ShareKind = 'file' | 'stage' | 'session' | 'deliverable';
+type ShareItem = { kind: ShareKind; id: string };
+function selection(value: unknown): ShareItem[] {
+  if (!Array.isArray(value) || value.length < 1 || value.length > 100) throw bad('Select 1 to 100 items');
+  const items = value.map(item => {
+    if (!item || typeof item !== 'object' || Array.isArray(item) || Object.keys(item).length !== 2
+        || !['file','stage','session','deliverable'].includes(item.kind)) throw bad('Invalid share item');
+    return {kind: item.kind as ShareKind,id:id(item.id)};
+  });
+  if (new Set(items.map(item=>item.kind+':'+item.id)).size !== items.length) throw bad('Select each item only once');
+  return items;
+}
+
+async function generateSelectedShare(ctx:RpcContext,args:Record<string,unknown>) {
+  const project=await projectForMember(ctx,id(args.p_project_id));
+  const user=requireUser(ctx);
+  const items=selection(args.p_items);
+  const expiresInDays=args.p_expires_in_days;
+  if (expiresInDays !== null && expiresInDays !== 1 && expiresInDays !== 7 && expiresInDays !== 30) throw bad('Choose a valid expiry');
+  const replace=args.p_replace_link_id === undefined || args.p_replace_link_id === null ? null : id(args.p_replace_link_id);
+  const inventory=JSON.stringify(items), now=new Date().toISOString();
+  const expires=expiresInDays===null ? null : new Date(Date.now()+expiresInDays*86400000).toISOString();
+  const files=await ctx.db.prepare(`SELECT f.id,f.url_or_path FROM file_references f JOIN json_each(?) selected ON
+    json_extract(selected.value,'$.kind')='file' AND json_extract(selected.value,'$.id')=f.id
+    WHERE f.project_id=? AND f.workspace_id=? AND f.is_client_visible=1 AND f.provider IN ('google_drive','external_url')`)
+    .bind(inventory,project.id,project.workspace_id).all<{id:string;url_or_path:string}>();
+  if(files.results.length!==items.filter(item=>item.kind==='file').length || files.results.some(file=>!safeWebUrl(file.url_or_path))) throw bad('Select available shareable files');
+  const token=newToken(), hash=await hashToken(token), linkId=crypto.randomUUID();
+  const result=await ctx.db.batch([
+    ctx.db.prepare(`INSERT INTO public_share_links(id,workspace_id,project_id,token_hash,purpose,is_active,selection_json,expires_at,created_at)
+      SELECT ?,p.workspace_id,p.id,?,'status_page',1,?,?,? FROM projects p WHERE p.id=? AND p.workspace_id=?
+      AND EXISTS(SELECT 1 FROM workspace_members m WHERE m.workspace_id=p.workspace_id AND m.user_id=?)
+      AND NOT EXISTS(SELECT 1 FROM json_each(?) i WHERE NOT (
+        (json_extract(i.value,'$.kind')='file' AND EXISTS(SELECT 1 FROM file_references f WHERE f.id=json_extract(i.value,'$.id') AND f.project_id=p.id AND f.workspace_id=p.workspace_id AND f.is_client_visible=1 AND f.provider IN ('google_drive','external_url')))
+        OR (json_extract(i.value,'$.kind')='stage' AND EXISTS(SELECT 1 FROM project_workflow_stages s WHERE s.id=json_extract(i.value,'$.id') AND s.project_id=p.id AND s.workspace_id=p.workspace_id))
+        OR (json_extract(i.value,'$.kind')='session' AND EXISTS(SELECT 1 FROM sessions s WHERE s.id=json_extract(i.value,'$.id') AND s.project_id=p.id AND s.workspace_id=p.workspace_id))
+        OR (json_extract(i.value,'$.kind')='deliverable' AND EXISTS(SELECT 1 FROM deliverables d WHERE d.id=json_extract(i.value,'$.id') AND d.project_id=p.id AND d.workspace_id=p.workspace_id))
+      ))
+      AND (? IS NULL OR EXISTS(SELECT 1 FROM public_share_links l WHERE l.id=? AND l.project_id=p.id AND l.workspace_id=p.workspace_id AND l.purpose='status_page' AND l.is_active=1 AND (l.expires_at IS NULL OR l.expires_at>?)))`)
+      .bind(linkId,hash,inventory,expires,now,project.id,project.workspace_id,user,inventory,replace,replace,now),
+    ctx.db.prepare(`UPDATE public_share_links SET is_active=0,revoked_at=? WHERE id=? AND project_id=? AND workspace_id=? AND purpose='status_page' AND is_active=1
+       AND EXISTS(SELECT 1 FROM public_share_links new_link WHERE new_link.id=?)`)
+      .bind(now,replace,project.id,project.workspace_id,linkId),
   ]);
-  const data = results[0].results[0];
-  if (!data) throw missing();
-  const {display_name,...project} = data;
-  const group = new Map<unknown,Row[]>();
-  const general:Row[] = [];
-  for (const file of results[4].results) {
-    const {deliverable_id,...publicFile} = file;
-    if (deliverable_id===null) general.push(publicFile);
-    else {
-      const list = group.get(deliverable_id)??[];
-      list.push(publicFile);group.set(deliverable_id,list);
+  if(!result[0].meta?.changes) throw bad('Selected items or link no longer available');
+  return {link_id:linkId,raw_token:token,is_existing:false,expires_at:expires};
+}
+
+async function listSelectedShares(ctx:RpcContext,args:Record<string,unknown>) {
+  const project=await projectForMember(ctx,id(args.p_project_id));
+  const rows=await ctx.db.prepare(`SELECT id AS link_id,created_at,expires_at,selection_json FROM public_share_links
+    WHERE project_id=? AND workspace_id=? AND purpose='status_page' AND is_active=1 AND selection_json IS NOT NULL
+    AND (expires_at IS NULL OR expires_at>?) AND EXISTS(SELECT 1 FROM workspace_members m WHERE m.workspace_id=? AND m.user_id=?)
+    ORDER BY created_at DESC,id`).bind(project.id,project.workspace_id,new Date().toISOString(),project.workspace_id,requireUser(ctx))
+    .all<{link_id:string;created_at:string;expires_at:string|null;selection_json:string}>();
+  return rows.results.map(({selection_json,...link})=>({...link,items:selection(JSON.parse(selection_json))}));
+}
+
+async function publicStatus(ctx: RpcContext, args: Record<string, unknown>) {
+  const hash=await hashToken(args.p_token),now=new Date().toISOString();
+  const rows=await ctx.db.prepare(`WITH selected AS (
+    SELECT l.project_id,l.workspace_id,CAST(i.key AS INTEGER) AS position,json_extract(i.value,'$.kind') AS kind,json_extract(i.value,'$.id') AS item_id
+    FROM public_share_links l JOIN projects p ON p.id=l.project_id AND p.workspace_id=l.workspace_id JOIN json_each(l.selection_json) i
+    WHERE l.token_hash=? AND l.purpose='status_page' AND l.is_active=1 AND (l.expires_at IS NULL OR l.expires_at>?)
+  )
+  SELECT i.position,i.kind,f.id,f.display_name AS label,NULL AS status,NULL AS date,NULL AS start_time,NULL AS end_time,NULL AS deadline,f.url_or_path AS href
+    FROM selected i JOIN file_references f ON f.id=i.item_id AND f.project_id=i.project_id AND f.workspace_id=i.workspace_id
+    WHERE i.kind='file' AND f.is_client_visible=1 AND f.provider IN ('google_drive','external_url')
+  UNION ALL SELECT i.position,i.kind,s.id,s.label,s.status,NULL,NULL,NULL,NULL,NULL
+    FROM selected i JOIN project_workflow_stages s ON s.id=i.item_id AND s.project_id=i.project_id AND s.workspace_id=i.workspace_id WHERE i.kind='stage'
+  UNION ALL SELECT i.position,i.kind,s.id,s.title,s.status,s.date,s.start_time,s.end_time,NULL,NULL
+    FROM selected i JOIN sessions s ON s.id=i.item_id AND s.project_id=i.project_id AND s.workspace_id=i.workspace_id WHERE i.kind='session'
+  UNION ALL SELECT i.position,i.kind,d.id,d.label,d.status,NULL,NULL,NULL,d.deadline,NULL
+    FROM selected i JOIN deliverables d ON d.id=i.item_id AND d.project_id=i.project_id AND d.workspace_id=i.workspace_id WHERE i.kind='deliverable'
+  ORDER BY position`).bind(hash,now).all<Row>();
+  const items=rows.results.flatMap<Row>(row=>{
+    const item={kind:row.kind,id:row.id,label:row.label};
+    if(row.kind==='file') {
+      const href=safeWebUrl(row.href);
+      return href?[{...item,href}]:[];
     }
-  }
-  return {project,client:{display_name},stages:results[1].results,sessions:results[2].results,
-    deliverables:results[3].results.map(d=>({...d,files:group.get(d.id)??[]})),general_files:general};
+    if(row.kind==='session') return [{...item,status:row.status,date:row.date,start_time:row.start_time,end_time:row.end_time}];
+    if(row.kind==='deliverable') return [{...item,status:row.status,deadline:row.deadline}];
+    return [{...item,status:row.status}];
+  });
+  if(!items.length) throw missing();
+  return {items};
 }
 
 async function submitBrief(ctx: RpcContext, args: Record<string,unknown>) {
@@ -311,7 +373,8 @@ export const publicRpcHandlers:RpcHandlers={
   get_public_brief_intake:publicBrief,
   submit_public_brief:submitBrief,
   apply_brief_submission_review:reviewBrief,
-  generate_project_status_share_link:(ctx,args)=>generateLink(ctx,args,'status_page'),
+  generate_project_status_share_link:generateSelectedShare,
+  list_project_status_share_links:listSelectedShares,
   revoke_project_share_link:revokeLink,
   get_public_project_status:publicStatus,
 };

@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { MemoryRouter, Routes, Route } from 'react-router';
+import { MemoryRouter, Routes, Route, Link } from 'react-router';
 import { PublicBriefIntakeRoute } from '@/app/routes/briefs/PublicBriefIntakeRoute';
 import { supabase } from '@test/legacy-db-fixture';
 
@@ -69,13 +69,53 @@ describe('PublicBriefIntakeRoute (BRIEF-REQ-004 / INV-003 / INV-004)', () => {
     return render(
       <QueryClientProvider client={queryClient}>
         <MemoryRouter initialEntries={['/brief/valid-token-123']}>
+          <nav><Link to="/brief/valid-token-123">First brief</Link><Link to="/brief/other-token">Second brief</Link><Link to="/away">Leave brief</Link></nav>
           <Routes>
             <Route path="/brief/:token" element={<PublicBriefIntakeRoute />} />
+            <Route path="/away" element={<h1>Away</h1>} />
           </Routes>
         </MemoryRouter>
       </QueryClientProvider>
     );
   }
+
+  it('isolates answers and submission state when changing links in the same tab', async () => {
+    vi.mocked(supabase.rpc).mockImplementation((func: string, params: { p_token?: string }) => {
+      if (func === 'get_public_brief_intake') {
+        return Promise.resolve({ data: params.p_token === 'other-token' ? { ...mockIntakeData, project_title: 'Second wedding', client_name: 'Second client' } : mockIntakeData, error: null }) as never;
+      }
+      return Promise.resolve({ data: { success: true, submission_id: 'sub-1' }, error: null }) as never;
+    });
+    renderPublicIntake();
+    await screen.findByText('Bali Destination Wedding');
+    fireEvent.change(screen.getByTestId('brief-input-f-1'), { target: { value: 'First private answer' } });
+    fireEvent.click(screen.getByText('Second brief'));
+    await screen.findByText('Second wedding');
+    expect(screen.getByTestId('brief-input-f-1')).toHaveValue('');
+    fireEvent.change(screen.getByTestId('brief-input-f-1'), { target: { value: 'Second private answer' } });
+    fireEvent.click(screen.getByTestId('submit-public-intake-btn'));
+    await screen.findByTestId('brief-submission-success');
+    fireEvent.click(screen.getByText('First brief'));
+    await screen.findByText('Bali Destination Wedding');
+    expect(screen.queryByTestId('brief-submission-success')).not.toBeInTheDocument();
+    expect(screen.getByTestId('brief-input-f-1')).toHaveValue('');
+  });
+
+  it('does not display retained brief data when revisiting a revoked link', async () => {
+    let revoked = false;
+    vi.mocked(supabase.rpc).mockImplementation(() => Promise.resolve(revoked
+      ? { data: null, error: { message: 'Link revoked' } }
+      : { data: mockIntakeData, error: null }) as never);
+    renderPublicIntake();
+    await screen.findByText('Bali Destination Wedding');
+    fireEvent.click(screen.getByText('Leave brief'));
+    await screen.findByText('Away');
+    revoked = true;
+    fireEvent.click(screen.getByText('First brief'));
+    expect(screen.queryByText('Bali Destination Wedding')).not.toBeInTheDocument();
+    await screen.findByText('Invalid or Expired Link');
+    expect(screen.queryByTestId('brief-input-f-1')).not.toBeInTheDocument();
+  });
 
   it('renders projected client questionnaire fields and validates required input', async () => {
     vi.mocked(supabase.rpc).mockImplementation((func: string) => {

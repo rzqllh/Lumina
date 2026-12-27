@@ -19,68 +19,10 @@ vi.mock('@test/legacy-db-fixture', () => ({
 }));
 
 const mockPortalData: PublicStatusPortalData = {
-  project: {
-    id: 'proj-123',
-    title: 'Vogue Editorial Lookbook',
-    project_number: 'PRJ-2026-088',
-    status: 'in_progress',
-    currency: 'IDR',
-  },
-  client: {
-    display_name: 'Haute Couture Studio',
-  },
-  stages: [
-    {
-      id: 'stg-1',
-      label: 'Pre-Production & Moodboard',
-      position: 0,
-      status: 'completed',
-    },
-    {
-      id: 'stg-2',
-      label: 'Main Studio Shoot',
-      position: 1,
-      status: 'active',
-    },
-    {
-      id: 'stg-3',
-      label: 'Editorial Retouching',
-      position: 2,
-      status: 'not_started',
-    },
+  items: [
+    {kind:'file',id:'file-1',label:'Raw gallery',href:'https://example.test/shared/raw'},
+    {kind:'stage',id:'stage-1',label:'Editing',status:'active'},
   ],
-  sessions: [
-    {
-      id: 'ses-1',
-      type: 'shoot',
-      custom_type_label: null,
-      title: 'Studio Lighting & Stills Shoot',
-      date: '2026-08-20',
-      start_time: '09:00:00',
-      end_time: '17:00:00',
-      location: 'Studio 4, Jakarta Selatan',
-      status: 'scheduled',
-    },
-  ],
-  deliverables: [
-    {
-      id: 'del-1',
-      label: '25 Master Retouched Lookbook Images',
-      quantity: 25,
-      type_label: 'Photos',
-      status: 'approved',
-      deadline: '2026-08-28',
-      files: [
-        {
-          id: 'file-1',
-          provider: 'google_drive',
-          display_name: 'Download Lookbook RAW/JPEG Gallery',
-          url_or_path: 'https://drive.google.com/drive/folders/editorial-master',
-        },
-      ],
-    },
-  ],
-  general_files: [],
 };
 
 describe('PublicProjectStatusRoute (PORTAL-REQ-003 / INV-004)', () => {
@@ -107,39 +49,25 @@ describe('PublicProjectStatusRoute (PORTAL-REQ-003 / INV-004)', () => {
     );
   }
 
-  it('renders projected client portal with live timeline, sessions, media download links (and NO financial data)', async () => {
-    vi.mocked(supabase.rpc).mockResolvedValue({
-      data: mockPortalData,
-      error: null,
-    } as never);
-
+  it('shows only selected shared items with safe external navigation and no project metadata',async()=>{
+    vi.mocked(supabase.rpc).mockResolvedValue({data:mockPortalData,error:null} as never);
     renderStatusPortal();
+    expect(await screen.findByText('Raw gallery')).toBeInTheDocument();
+    expect(screen.getByText('Editing')).toBeInTheDocument();
+    const link=screen.getByTestId('public-file-download-file-1');
+    expect(link).toHaveAttribute('href','https://example.test/shared/raw');
+    expect(link).toHaveAttribute('rel','noopener noreferrer');
+    expect(screen.queryByText('Studio 4, Jakarta Selatan')).not.toBeInTheDocument();
+    expect(screen.queryByText(/Payment Milestone/i)).not.toBeInTheDocument();
+    expect(document.querySelector('meta[name="robots"]')).toHaveAttribute('content','noindex,nofollow');
+  });
 
-    expect(await screen.findByText('Vogue Editorial Lookbook')).toBeInTheDocument();
-    expect(screen.getByText(/Haute Couture Studio/i)).toBeInTheDocument();
-
-    // Workflow Pipeline
-    expect(screen.getByTestId('status-portal-timeline')).toBeInTheDocument();
-    expect(screen.getByText('Pre-Production & Moodboard')).toBeInTheDocument();
-    expect(screen.getByText('Main Studio Shoot')).toBeInTheDocument();
-
-    // Production Sessions
-    expect(screen.getByTestId('public-portal-sessions')).toBeInTheDocument();
-    expect(screen.getByText('Studio Lighting & Stills Shoot')).toBeInTheDocument();
-    expect(screen.getByText('Studio 4, Jakarta Selatan')).toBeInTheDocument();
-
-    // Deliverables & Google Drive Media Downloads
-    expect(screen.getByTestId('public-portal-deliverables')).toBeInTheDocument();
-    expect(screen.getByText('25 Master Retouched Lookbook Images')).toBeInTheDocument();
-    expect(screen.getByText('Download Lookbook RAW/JPEG Gallery')).toBeInTheDocument();
-    expect(screen.getByTestId('public-file-download-file-1')).toHaveAttribute(
-      'href',
-      'https://drive.google.com/drive/folders/editorial-master'
-    );
-
-    // Strict Security & Privacy Invariant (INV-004): No financial schedules or amounts in public portal
-    expect(screen.queryByTestId('public-portal-payments')).not.toBeInTheDocument();
-    expect(screen.queryByText(/Payment Milestone Invoices/i)).not.toBeInTheDocument();
+  it('does not navigate to an unsafe persisted URL',async()=>{
+    vi.mocked(supabase.rpc).mockResolvedValue({data:{items:[{kind:'file',id:'bad',label:'Rejected file',href:'javascript:void(0)'}]},error:null} as never);
+    renderStatusPortal();
+    expect(await screen.findByText('Rejected file')).toBeInTheDocument();
+    expect(screen.getByText('Open file').closest('span')).toHaveAttribute('aria-disabled','true');
+    expect(screen.queryByRole('link',{name:'Open file'})).not.toBeInTheDocument();
   });
 
   it('displays revoked/expired error screen when token is invalid or revoked', async () => {
@@ -150,6 +78,6 @@ describe('PublicProjectStatusRoute (PORTAL-REQ-003 / INV-004)', () => {
 
     renderStatusPortal();
 
-    expect(await screen.findByText('Status Link Expired or Revoked')).toBeInTheDocument();
+    expect(await screen.findByText('Link unavailable')).toBeInTheDocument();
   });
 });

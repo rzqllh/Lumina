@@ -5,7 +5,7 @@ import { createPublicFixture } from './helpers/public-fixture-d1.ts';
 import { publicRpcHandlers as handlers } from '../src/modules/public-rpc/public-rpc.ts';
 import type { RpcContext } from '../src/db/context.ts';
 
-const schema=readFileSync(new URL('../migrations/0001_initial.sql',import.meta.url),'utf8');
+const schema=readFileSync(new URL('../migrations/0001_initial.sql',import.meta.url),'utf8')+'\n'+readFileSync(new URL('../migrations/0003_selected_shares.sql',import.meta.url),'utf8');
 type Link={link_id:string;raw_token?:string;is_existing:boolean;expires_at:string|null};
 async function fixture() {
   const db=createPublicFixture(schema);
@@ -32,7 +32,7 @@ async function fixture() {
   const owner:RpcContext={db,userId:'owner-a'}, other:RpcContext={db,userId:'owner-b'}, anonymous:RpcContext={db,userId:null};
   const call=(name:string,ctx:RpcContext,args:Record<string,unknown>)=>handlers[name](ctx,args);
   const briefLink=async()=>await call('generate_brief_share_link',owner,{p_project_id:'pa'}) as Link;
-  const statusLink=async()=>await call('generate_project_status_share_link',owner,{p_project_id:'pa'}) as Link;
+  const statusLink=async(items: Array<{kind:string;id:string}>, expiresInDays:number|null=7, replaceLinkId?:string)=>await call('generate_project_status_share_link',owner,{p_project_id:'pa',p_items:items,p_expires_in_days:expiresInDays,p_replace_link_id:replaceLinkId}) as Link;
   return {db,raw,owner,other,anonymous,call,briefLink,statusLink,brief,otherBrief};
 }
 
@@ -96,23 +96,49 @@ test('public brief allowlist and immutable submission review deny forged and cro
   } finally{f.db.close();}
 });
 
-test('public status projection includes only client-visible media and excludes all commercial and private properties',async()=>{
+test('selected item links never expose unselected or unrelated project information',async()=>{
   const f=await fixture();
   try {
     await f.raw("INSERT INTO project_workflow_stages(id,workspace_id,project_id,label,status) VALUES('stage','wa','pa','Planning','active')");
     await f.raw("INSERT INTO sessions(id,workspace_id,project_id,title,date,notes,google_calendar_event_id) VALUES('session','wa','pa','Shoot','2026-12-25','secret session note','private event')");
     await f.raw("INSERT INTO deliverables(id,workspace_id,project_id,label,notes) VALUES('deliverable','wa','pa','Album','private notes')");
-    for(const [file,workspace,project,deliverable,visible] of [['visible','wa','pa','deliverable',1],['private','wa','pa','deliverable',0],['general','wa','pa',null,1],['foreign-file','wb','pb',null,1]] as const) {
-      await f.raw("INSERT INTO file_references(id,workspace_id,project_id,deliverable_id,provider,display_name,url_or_path,is_client_visible,notes) VALUES(?,?,?,?,?,?,?,?,?)",file,workspace,project,deliverable,'external_url',file,'https://example.test/'+file,visible,'hidden note');
+    for(const [file,workspace,project,deliverable,visible,url] of [['visible','wa','pa','deliverable',1,'https://example.test/raw'],['private','wa','pa','deliverable',0,'https://example.test/private'],['general','wa','pa',null,1,'https://example.test/general'],['foreign-file','wb','pb',null,1,'https://example.test/foreign']] as const) {
+      await f.raw("INSERT INTO file_references(id,workspace_id,project_id,deliverable_id,provider,display_name,url_or_path,is_client_visible,notes) VALUES(?,?,?,?,?,?,?,?,?)",file,workspace,project,deliverable,'external_url',file,url,visible,'hidden note');
     }
-    const link=await f.statusLink();
-    const view=await f.call('get_public_project_status',f.anonymous,{p_token:link.raw_token}) as {project:Record<string,unknown>;sessions:unknown[];deliverables:Array<{files:Array<{id:string}>}>;general_files:Array<{id:string}>};
-    assert.deepEqual(Object.keys(view).sort(),['client','deliverables','general_files','project','sessions','stages']);
-    assert.deepEqual(Object.keys(view.project).sort(),['currency','id','project_number','status','title']);
-    assert.deepEqual(view.deliverables[0].files.map(x=>x.id),['visible']);
-    assert.deepEqual(view.general_files.map(x=>x.id),['general']);
-    for(const word of ['private notes','private event','secret session note','hidden note','foreign-file','private@example.test','token_hash']) assert.equal(JSON.stringify(view).includes(word),false,word);
-    await assert.rejects(f.call('get_public_brief_intake',f.anonymous,{p_token:link.raw_token}),{status:404});
+    await f.raw("INSERT INTO file_references(id,workspace_id,project_id,provider,display_name,url_or_path,is_client_visible) VALUES('unsafe','wa','pa','external_url','Unsafe','javascript:void(0)',1)");
+    await f.raw("INSERT INTO file_references(id,workspace_id,project_id,provider,display_name,url_or_path,is_client_visible) VALUES('storage','wa','pa','app_storage','Storage only','raw/private.jpg',1)");
+    await assert.rejects(f.statusLink([]),{status:400});
+    await assert.rejects(f.call('generate_project_status_share_link',f.owner,{p_project_id:'pa'}),{status:400});
+    await assert.rejects(f.call('generate_project_status_share_link',f.other,{p_project_id:'pa',p_items:[{kind:'file',id:'visible'}],p_expires_in_days:7}),{status:403});
+    await assert.rejects(f.call('generate_project_status_share_link',f.anonymous,{p_project_id:'pa',p_items:[{kind:'file',id:'visible'}],p_expires_in_days:7}),{status:401});
+    for(const bad of ['private','foreign-file','missing','unsafe','storage']) await assert.rejects(f.statusLink([{kind:'file',id:bad}]),{status:400});
+    await assert.rejects(f.statusLink([{kind:'file',id:'visible'}],2),{status:400});
+    const link=await f.statusLink([{kind:'file',id:'visible'}]);
+    const view=await f.call('get_public_project_status',f.anonymous,{p_token:link.raw_token}) as {items:Array<Record<string,unknown>>};
+    assert.deepEqual(view,{items:[{kind:'file',id:'visible',label:'visible',href:'https://example.test/raw'}]});
+    for(const word of ['Project wa','Client wa','Album','Planning','Shoot','private notes','private event','secret session note','hidden note','foreign-file','private@example.test','general','token_hash']) assert.equal(JSON.stringify(view).includes(word),false,word);
+    assert.ok(link.expires_at);
+    const second=await f.statusLink([{kind:'stage',id:'stage'},{kind:'deliverable',id:'deliverable'},{kind:'session',id:'session'}],null);
+    assert.notEqual(second.link_id,link.link_id);
+    assert.equal(second.expires_at,null);
+    const selected=await f.call('get_public_project_status',f.anonymous,{p_token:second.raw_token}) as {items:Array<{id:string}>};
+    assert.deepEqual(selected.items.map(x=>x.id),['stage','deliverable','session']);
+    const list=await f.call('list_project_status_share_links',f.owner,{p_project_id:'pa'}) as Array<{link_id:string;raw_token?:string}>;
+    assert.equal(list.length,2);
+    assert.equal(list.every(x=>x.raw_token===undefined),true);
+    await assert.rejects(f.call('list_project_status_share_links',f.other,{p_project_id:'pa'}),{status:403});
+    await assert.rejects(f.call('list_project_status_share_links',f.anonymous,{p_project_id:'pa'}),{status:401});
+    const rotated=await f.statusLink([{kind:'file',id:'visible'}],1,link.link_id);
+    assert.notEqual(rotated.link_id,link.link_id);
+    await assert.rejects(f.call('get_public_project_status',f.anonymous,{p_token:link.raw_token}),{status:404});
+    assert.ok(await f.call('get_public_project_status',f.anonymous,{p_token:second.raw_token}));
+    await assert.rejects(f.call('get_public_brief_intake',f.anonymous,{p_token:rotated.raw_token}),{status:404});
+    await f.raw("UPDATE file_references SET is_client_visible=0 WHERE id='visible'");
+    await assert.rejects(f.call('get_public_project_status',f.anonymous,{p_token:rotated.raw_token}),{status:404});
+    await f.raw("UPDATE public_share_links SET expires_at='2000-01-01T00:00:00.000Z' WHERE id=?",second.link_id);
+    await assert.rejects(f.call('get_public_project_status',f.anonymous,{p_token:second.raw_token}),{status:404});
+    await f.call('revoke_project_share_link',f.owner,{p_link_id:second.link_id});
+    await assert.rejects(f.call('get_public_project_status',f.anonymous,{p_token:second.raw_token}),{status:404});
   } finally{f.db.close();}
 });
 
