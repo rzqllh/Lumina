@@ -1,5 +1,5 @@
 import React from 'react';
-import type { GuideCategory } from '../data/guideContent';
+import type { GuideCategory } from '../data/guide-content';
 
 interface GuideCategoryNavProps {
   categories: GuideCategory[];
@@ -38,7 +38,7 @@ export const GuideCategoryNav: React.FC<GuideCategoryNavProps> = ({
       {/* Desktop Sticky Table of Contents */}
       <aside className="hidden lg:block w-64 shrink-0 sticky top-20 self-start">
         <div className="rounded-2xl border border-border bg-surface p-4 shadow-xs space-y-3">
-          <h3 className="text-xs font-bold uppercase tracking-wider text-text-muted px-2">
+          <h3 className="text-xs font-semibold text-text-muted px-2">
             Categories
           </h3>
           <nav className="space-y-0.5" aria-label="Guide Categories">
@@ -56,7 +56,7 @@ export const GuideCategoryNav: React.FC<GuideCategoryNavProps> = ({
                   }`}
                 >
                   <span className="truncate">{cat.shortTitle}</span>
-                  <span className="text-[10px] text-text-muted tabular-nums">
+                  <span className="text-xs text-text-muted tabular-nums">
                     {cat.entries.length}
                   </span>
                 </button>

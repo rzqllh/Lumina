@@ -1,9 +1,10 @@
+import type { z } from 'zod';
 import React from 'react';
 import { useForm, useFieldArray } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Plus, Calculator } from 'lucide-react';
-import { packageFormSchema, type PackageFormValues } from '../schemas/catalogSchemas';
-import { useServices } from '../hooks/useServices';
+import { packageFormSchema, type PackageFormValues } from '../schemas/catalog.schema';
+import { useServices } from '../hooks/use-services';
 import { PackageItemRow } from './PackageItemRow';
 import { formatIDR } from '@/lib/money';
 
@@ -36,7 +37,7 @@ export const PackageForm: React.FC<PackageFormProps> = ({
     watch,
     setValue,
     formState: { errors },
-  } = useForm<PackageFormValues>({
+  } = useForm<z.input<typeof packageFormSchema>, unknown, PackageFormValues>({
     resolver: zodResolver(packageFormSchema),
     defaultValues: {
       name: initialValues?.name || '',
@@ -95,7 +96,7 @@ export const PackageForm: React.FC<PackageFormProps> = ({
         <div>
           <label
             htmlFor="name"
-            className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1.5"
+            className="block text-xs font-semibold text-text-muted mb-1.5"
           >
             Package Preset Name <span className="text-status-danger-text">*</span>
           </label>
@@ -116,7 +117,7 @@ export const PackageForm: React.FC<PackageFormProps> = ({
         <div>
           <label
             htmlFor="description"
-            className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1.5"
+            className="block text-xs font-semibold text-text-muted mb-1.5"
           >
             Package Description
           </label>
@@ -153,7 +154,7 @@ export const PackageForm: React.FC<PackageFormProps> = ({
       <div className="space-y-4 pt-4 border-t border-border-subtle">
         <div className="flex items-center justify-between">
           <div>
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-text-muted">
+            <h2 className="text-xs font-semibold text-text-muted">
               Package Line Items ({fields.length})
             </h2>
             <p className="text-xs text-text-secondary">
@@ -199,7 +200,7 @@ export const PackageForm: React.FC<PackageFormProps> = ({
             <Calculator className="h-5 w-5" strokeWidth={1.75} />
           </div>
           <div>
-            <span className="text-xs font-semibold uppercase tracking-wider text-text-secondary block">
+            <span className="text-xs font-semibold text-text-secondary block">
               Calculated Catalog Preset Total
             </span>
             <span className="text-xs text-text-muted tabular-nums">

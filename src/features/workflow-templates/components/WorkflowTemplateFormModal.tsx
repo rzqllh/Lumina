@@ -1,4 +1,5 @@
 import { useModalFocus } from '@/components/ui/use-modal-focus';
+import type { z } from 'zod';
 import React from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -6,9 +7,9 @@ import { X, Loader2 } from 'lucide-react';
 import {
   workflowTemplateFormSchema,
   type WorkflowTemplateFormData,
-} from '../schemas/workflowTemplateSchemas';
+} from '../schemas/workflow-template.schema';
 import { WorkflowTemplateStagesEditor } from './WorkflowTemplateStagesEditor';
-import type { WorkflowTemplateWithStages } from '../types/workflowTemplateTypes';
+import type { WorkflowTemplateWithStages } from '../types/workflow-template-types';
 
 interface WorkflowTemplateFormModalProps {
   isOpen: boolean;
@@ -36,7 +37,7 @@ export const WorkflowTemplateFormModal: React.FC<WorkflowTemplateFormModalProps>
     setValue,
     reset,
     formState: { errors },
-  } = useForm<WorkflowTemplateFormData>({
+  } = useForm<z.input<typeof workflowTemplateFormSchema>, unknown, WorkflowTemplateFormData>({
     resolver: zodResolver(workflowTemplateFormSchema),
     defaultValues: {
       name: initialData?.name || '',
@@ -140,7 +141,7 @@ export const WorkflowTemplateFormModal: React.FC<WorkflowTemplateFormModalProps>
             <div>
               <label
                 htmlFor="template-name"
-                className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1"
+                className="block text-xs font-semibold text-text-muted mb-1"
               >
                 Template Name <span className="text-status-danger-text">*</span>
               </label>
@@ -159,7 +160,7 @@ export const WorkflowTemplateFormModal: React.FC<WorkflowTemplateFormModalProps>
             <div>
               <label
                 htmlFor="template-description"
-                className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1"
+                className="block text-xs font-semibold text-text-muted mb-1"
               >
                 Description <span className="text-xs font-normal text-text-muted">(optional)</span>
               </label>

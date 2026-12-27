@@ -37,6 +37,15 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2}'],
         cleanupOutdatedCaches: true,
         // Only application assets are cached; workspace data is network-only.
+        // Authenticated API responses must never persist in a service-worker cache.
+        navigateFallbackDenylist: [/^\/api\//],
+        importScripts: ['cleanup-legacy-api-cache.js'],
+        runtimeCaching: [
+          {
+            urlPattern: ({ url }) => url.pathname.startsWith('/api/'),
+            handler: 'NetworkOnly',
+          },
+        ],
       },
     }),
   ],

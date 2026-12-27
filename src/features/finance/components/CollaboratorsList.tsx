@@ -15,11 +15,11 @@ import {
   useCreateCollaborator,
   useUpdateCollaborator,
   useDeleteCollaborator,
-} from '../hooks/useFinanceMutations';
+} from '../hooks/use-finance-mutations';
 import { CollaboratorFormModal } from './CollaboratorFormModal';
 import { EmptyState } from '@/components/ui/empty-state';
 import type { Collaborator } from '../types';
-import type { CollaboratorFormValues } from '../schemas/financeSchemas';
+import type { CollaboratorFormValues } from '../schemas/finance.schema';
 
 interface CollaboratorsListProps {
   workspaceId: string;
@@ -123,7 +123,7 @@ export const CollaboratorsList: React.FC<CollaboratorsListProps> = ({ workspaceI
           <button
             type="button"
             onClick={() => setActionError(null)}
-            className="text-[11px] font-semibold underline cursor-pointer"
+            className="text-xs font-semibold underline cursor-pointer"
           >
             Dismiss
           </button>
@@ -221,7 +221,7 @@ export const CollaboratorsList: React.FC<CollaboratorsListProps> = ({ workspaceI
                     <div>
                       <h3 className="text-sm font-bold text-text-primary">{collab.name}</h3>
                       {collab.specialty && (
-                        <div className="mt-0.5 inline-flex items-center gap-1 rounded-md bg-surface-muted px-2 py-0.5 text-[11px] font-medium text-text-secondary border border-border-subtle">
+                        <div className="mt-0.5 inline-flex items-center gap-1 rounded-md bg-surface-muted px-2 py-0.5 text-xs font-medium text-text-secondary border border-border-subtle">
                           <Briefcase className="h-3 w-3" />
                           <span>{collab.specialty}</span>
                         </div>

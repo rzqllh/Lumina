@@ -147,7 +147,7 @@ export const FinancialSummaryCard: React.FC<FinancialSummaryCardProps> = ({
         <div className="h-2 w-full overflow-hidden rounded-full bg-surface-muted border border-border-subtle">
           <div
             data-testid="payment-progress-fill"
-            className="h-full rounded-full bg-status-success-text transition-all duration-300"
+            className="h-full rounded-full bg-status-success-text transition-[background-color,color,border-color,opacity,transform] duration-300"
             style={{ width: `${collectionPercent}%` }}
           />
         </div>

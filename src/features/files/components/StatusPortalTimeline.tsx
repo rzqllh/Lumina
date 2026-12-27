@@ -19,7 +19,7 @@ export const StatusPortalTimeline: React.FC<StatusPortalTimelineProps> = ({ stag
       className="rounded-3xl border border-border bg-surface p-6 sm:p-8 shadow-xs space-y-6"
     >
       <div className="flex items-center justify-between border-b border-border pb-3">
-        <h3 className="text-sm font-bold text-text-primary uppercase tracking-wider">
+        <h3 className="text-sm font-bold text-text-primary ">
           Production Pipeline
         </h3>
         <span className="text-xs text-text-muted">
@@ -50,7 +50,7 @@ export const StatusPortalTimeline: React.FC<StatusPortalTimelineProps> = ({ stag
 
               {/* Node Icon */}
               <div
-                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-all ${
+                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-[background-color,color,border-color,opacity,transform] ${
                   isCompleted
                     ? 'border-primary bg-primary text-primary-foreground shadow-xs'
                     : isActive
@@ -70,7 +70,7 @@ export const StatusPortalTimeline: React.FC<StatusPortalTimelineProps> = ({ stag
               {/* Stage Text */}
               <div className="space-y-0.5 sm:text-center">
                 <span
-                  className={`text-xs font-bold block truncate ${
+                  className={`text-xs font-semibold block truncate ${
                     isActive
                       ? 'text-primary'
                       : isCompleted
@@ -80,7 +80,7 @@ export const StatusPortalTimeline: React.FC<StatusPortalTimelineProps> = ({ stag
                 >
                   {stage.label}
                 </span>
-                <span className="text-[10px] capitalize font-medium text-text-muted">
+                <span className="text-xs capitalize font-medium text-text-muted">
                   {stage.status.replace('_', ' ')}
                 </span>
               </div>

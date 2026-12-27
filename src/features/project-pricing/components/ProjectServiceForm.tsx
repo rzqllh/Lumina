@@ -1,3 +1,4 @@
+import type { z } from 'zod';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { formatIDR } from '@/lib/money';
@@ -5,8 +6,8 @@ import {
   projectServiceFormSchema,
   type ProjectServiceFormValues,
   moneyFieldConfig,
-} from '../schemas/projectPricingSchemas';
-import type { ProjectService, ServicePickerItem } from '../types/projectPricingTypes';
+} from '../schemas/project-pricing.schema';
+import type { ProjectService, ServicePickerItem } from '../types/project-pricing-types';
 
 interface ProjectServiceFormProps {
   initial?: ProjectService;
@@ -38,7 +39,7 @@ export function ProjectServiceForm({
     watch,
     setValue,
     formState: { errors },
-  } = useForm<ProjectServiceFormValues>({
+  } = useForm<z.input<typeof projectServiceFormSchema>, unknown, ProjectServiceFormValues>({
     resolver: zodResolver(projectServiceFormSchema),
     defaultValues: initial
       ? {
@@ -73,9 +74,9 @@ export function ProjectServiceForm({
   const unitPrice = watch('unit_price');
   const adjustmentAmount = watch('adjustment_amount');
 
-  const safeQty = isNaN(quantity) ? 0 : quantity;
-  const safePrice = isNaN(unitPrice) ? 0 : unitPrice;
-  const safeAdj = isNaN(adjustmentAmount) ? 0 : adjustmentAmount;
+  const safeQty = Number.isFinite(Number(quantity)) ? Number(quantity) : 0;
+  const safePrice = Number.isFinite(Number(unitPrice)) ? Number(unitPrice) : 0;
+  const safeAdj = Number.isFinite(Number(adjustmentAmount)) ? Number(adjustmentAmount) : 0;
 
   const subtotal = safeQty * safePrice;
   const netLineTotal = subtotal + safeAdj;
@@ -118,7 +119,7 @@ export function ProjectServiceForm({
               </option>
             ))}
           </select>
-          <p className="mt-1 text-[11px] text-text-muted">
+          <p className="mt-1 text-xs text-text-muted">
             Selecting pre-fills label and price as a snapshot. You can edit them below.
           </p>
         </div>
@@ -146,7 +147,7 @@ export function ProjectServiceForm({
           className="w-full rounded-xl border border-border bg-surface px-3.5 py-2.5 text-xs text-text-primary placeholder:text-text-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         />
         {errors.label && (
-          <p id="ps-label-error" role="alert" className="mt-1 text-[11px] text-status-danger">
+          <p id="ps-label-error" role="alert" className="mt-1 text-xs text-status-danger">
             {errors.label.message}
           </p>
         )}
@@ -186,14 +187,14 @@ export function ProjectServiceForm({
             type="number"
             min="1"
             step="1"
-            {...register('quantity')}
+            {...register('quantity', { setValueAs: value => Number(value) })}
             aria-required="true"
             aria-invalid={Boolean(errors.quantity)}
             aria-describedby={errors.quantity ? 'ps-quantity-error' : undefined}
             className="w-full rounded-xl border border-border bg-surface px-3.5 py-2.5 text-xs text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           />
           {errors.quantity && (
-            <p id="ps-quantity-error" role="alert" className="mt-1 text-[11px] text-status-danger">
+            <p id="ps-quantity-error" role="alert" className="mt-1 text-xs text-status-danger">
               {errors.quantity.message}
             </p>
           )}
@@ -220,14 +221,14 @@ export function ProjectServiceForm({
             aria-describedby={errors.unit_price ? 'ps-unit-price-error' : 'ps-unit-price-hint'}
             className="w-full rounded-xl border border-border bg-surface px-3.5 py-2.5 text-xs text-text-primary placeholder:text-text-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           />
-          <p id="ps-unit-price-hint" className="mt-1 text-[11px] text-text-muted">
+          <p id="ps-unit-price-hint" className="mt-1 text-xs text-text-muted">
             Enter whole Rupiah (e.g. 2500000)
           </p>
           {errors.unit_price && (
             <p
               id="ps-unit-price-error"
               role="alert"
-              className="mt-1 text-[11px] text-status-danger"
+              className="mt-1 text-xs text-status-danger"
             >
               {errors.unit_price.message}
             </p>
@@ -262,14 +263,14 @@ export function ProjectServiceForm({
               id="ps-adjustment-amount"
               type="number"
               step="1"
-              {...register('adjustment_amount')}
+              {...register('adjustment_amount', { setValueAs: value => Number(value) })}
               placeholder="0 (negative = discount)"
               aria-label="Adjustment amount (IDR, use negative for discount)"
               className="w-full rounded-xl border border-border bg-surface px-3.5 py-2.5 text-xs text-text-primary placeholder:text-text-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             />
           </div>
         </div>
-        <p className="mt-1 text-[11px] text-text-muted">
+        <p className="mt-1 text-xs text-text-muted">
           Use a negative value (e.g. -500000) for a discount
         </p>
       </div>
@@ -295,7 +296,7 @@ export function ProjectServiceForm({
           </div>
         )}
         <div className="flex justify-between border-t border-primary/15 pt-1.5">
-          <span className="text-xs font-bold text-text-primary">Net Line Total</span>
+          <span className="text-xs font-semibold text-text-primary">Net Line Total</span>
           <span
             data-testid="ps-form-net-total-preview"
             className="text-sm font-bold tabular-nums text-primary"

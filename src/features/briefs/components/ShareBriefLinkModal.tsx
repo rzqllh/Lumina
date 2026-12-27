@@ -1,174 +1,69 @@
 import { useModalFocus } from '@/components/ui/use-modal-focus';
-import React, { useState } from 'react';
-import { useGenerateBriefShareLink } from '../hooks/useBriefMutations';
-import { X, Share2, Copy, Check, ExternalLink, ShieldCheck } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { useGenerateBriefShareLink } from '../hooks/use-brief-mutations';
+import { revokeProjectShareLinkRpc } from '@/features/files';
+import { X, Share2, ExternalLink } from 'lucide-react';
 
-interface ShareBriefLinkModalProps {
-  isOpen: boolean;
-  onClose: () => void;
-  projectId: string;
-}
+interface Props { isOpen:boolean; onClose:()=>void; projectId:string }
 
-export const ShareBriefLinkModal: React.FC<ShareBriefLinkModalProps> = ({
-  isOpen,
-  onClose,
-  projectId,
-}) => {
-  const generateLinkMutation = useGenerateBriefShareLink();
-  const [shareUrl, setShareUrl] = useState<string | null>(null);
-  const [hasCopied, setHasCopied] = useState(false);
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
-
-  const generateLinkRef = React.useRef(generateLinkMutation.mutateAsync);
-  generateLinkRef.current = generateLinkMutation.mutateAsync;
-
-  React.useEffect(() => {
-    if (isOpen && projectId) {
-      setShareUrl(null);
-      setHasCopied(false);
-      setErrorMessage(null);
-
-      generateLinkRef
-        .current(projectId)
-        .then((res) => {
-          if (res.raw_token) {
-            const fullUrl = `${window.location.origin}/brief/${res.raw_token}`;
-            setShareUrl(fullUrl);
-          } else {
-            // Existing link without exposed raw token, generate fresh share link or inform user
-            setShareUrl(`${window.location.origin}/brief/active-link`);
-          }
-        })
-        .catch((err) => {
-          setErrorMessage(err?.message || 'Failed to generate share link');
-        });
-    }
-  }, [isOpen, projectId]);
-
-  const modalRef = useModalFocus(isOpen, onClose);
-  if (!isOpen) return null;
-
-  async function handleCopy() {
-    if (shareUrl) {
-      await navigator.clipboard.writeText(shareUrl);
-      setHasCopied(true);
-      setTimeout(() => setHasCopied(false), 2000);
-    }
+export function ShareBriefLinkModal({isOpen,onClose,projectId}:Props) {
+  const generate=useGenerateBriefShareLink();
+  const [url,setUrl]=useState<string|null>(null);
+  const [linkId,setLinkId]=useState<string|null>(null);
+  const [error,setError]=useState<string|null>(null);
+  const [copied,setCopied]=useState(false);
+  const [revoking,setRevoking]=useState(false);
+  const generation=useRef(0);
+  const modalRef=useModalFocus(isOpen,onClose);
+  useEffect(()=>{
+    generation.current+=1;setUrl(null);setLinkId(null);setError(null);setCopied(false);
+  },[isOpen,projectId]);
+  if(!isOpen)return null;
+  const pending=generate.isPending||revoking;
+  async function create() {
+    const request=generation.current;
+    setError(null);
+    try{
+      const result=await generate.mutateAsync(projectId);
+      if(request!==generation.current)return;
+      setLinkId(result.link_id);
+      setUrl(result.raw_token?window.location.origin+'/brief/'+encodeURIComponent(result.raw_token):null);
+    }catch(err){if(request===generation.current)setError(err instanceof Error?err.message:'Could not create the brief link.');}
   }
-
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-xs animate-in fade-in">
-      <div
-        ref={modalRef}
-        tabIndex={-1}
-        role="dialog"
-        aria-modal="true"
-        aria-label="Client Intake Form Link"
-        data-testid="share-brief-link-modal"
-        className="w-full max-w-md rounded-xl border border-border bg-surface p-6 shadow-sheet space-y-5 animate-in fade-in zoom-in-95 duration-150 overflow-hidden"
-      >
-        <div className="flex items-center justify-between border-b border-border pb-3">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary-subtle text-primary-text border border-primary-border">
-              <Share2 className="h-4 w-4" strokeWidth={1.75} />
-            </div>
-            <div>
-              <h2 className="text-base font-semibold text-text-primary">Client Intake Form Link</h2>
-              <p className="text-xs text-text-secondary">
-                Send this private link to your client to fill out questionnaire questions
-              </p>
-            </div>
-          </div>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close modal"
-            className="rounded-lg p-1 text-text-muted hover:bg-surface-muted hover:text-text-primary transition-colors cursor-pointer"
-          >
-            <X className="h-4 w-4" strokeWidth={1.75} />
-          </button>
-        </div>
-
-        <div className="space-y-4">
-          <div className="rounded-lg border border-status-info-border bg-status-info-subtle p-3 text-xs text-status-info-text space-y-1">
-            <div className="flex items-center gap-1.5 font-semibold">
-              <ShieldCheck className="h-4 w-4 text-status-info-text shrink-0" strokeWidth={1.75} />
-              <span>Safe Client Projection</span>
-            </div>
-            <p className="text-xs text-status-info-text/90 leading-relaxed">
-              Clients will only see questions marked as Client View or Client Fill. Internal notes,
-              pricing, and crew costs are completely hidden.
-            </p>
-          </div>
-
-          {generateLinkMutation.isPending ? (
-            <div className="py-6 text-center text-xs text-text-muted">
-              Generating secure link...
-            </div>
-          ) : errorMessage ? (
-            <div className="rounded-lg border border-status-danger-border bg-status-danger-subtle p-3 text-xs text-status-danger-text">
-              {errorMessage}
-            </div>
-          ) : (
-            <div className="space-y-2">
-              <label className="block text-xs font-semibold uppercase tracking-wider text-text-muted">
-                Shareable Link
-              </label>
-              <div className="flex items-center gap-2">
-                <input
-                  type="text"
-                  readOnly
-                  data-testid="share-url-input"
-                  value={shareUrl || ''}
-                  className="w-full rounded-lg border border-border bg-surface-muted/50 px-3 py-2 text-xs font-mono text-text-primary select-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                />
-                <button
-                  type="button"
-                  data-testid="copy-link-btn"
-                  onClick={handleCopy}
-                  className="flex items-center gap-1.5 rounded-lg bg-primary px-3.5 py-2 text-xs font-semibold text-primary-foreground hover:bg-primary-hover shadow-subtle transition-colors cursor-pointer shrink-0"
-                >
-                  {hasCopied ? (
-                    <>
-                      <Check className="h-3.5 w-3.5" strokeWidth={2} />
-                      Copied
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="h-3.5 w-3.5" strokeWidth={1.75} />
-                      Copy
-                    </>
-                  )}
-                </button>
-              </div>
-
-              {shareUrl && (
-                <div className="pt-1">
-                  <a
-                    href={shareUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-primary-text hover:underline"
-                  >
-                    <ExternalLink className="h-3 w-3" strokeWidth={1.75} />
-                    Preview client intake form in new tab
-                  </a>
-                </div>
-              )}
-            </div>
-          )}
-        </div>
-
-        <div className="flex items-center justify-end pt-3 border-t border-border">
-          <button
-            type="button"
-            onClick={onClose}
-            className="rounded-lg border border-border bg-surface px-4 py-2 text-xs font-semibold text-text-secondary hover:bg-surface-muted transition-colors cursor-pointer"
-          >
-            Done
-          </button>
-        </div>
+  async function revoke(){
+    if(!linkId)return;
+    const request=generation.current;
+    setRevoking(true);setError(null);
+    try {await revokeProjectShareLinkRpc(linkId);if(request===generation.current){setLinkId(null);setUrl(null);setCopied(false);}}
+    catch(err){if(request===generation.current)setError(err instanceof Error?err.message:'Could not revoke the brief link.');}
+    finally{setRevoking(false);}
+  }
+  async function copy(){
+    if(!url)return;
+    try {await navigator.clipboard.writeText(url);setCopied(true);}
+    catch {setError('Copy failed. Select and copy the link manually.');}
+  }
+  return <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-xs">
+    <div ref={modalRef} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby="brief-share-title" data-testid="share-brief-link-modal"
+      className="w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-xl border border-border bg-surface p-5 shadow-sheet space-y-5">
+      <header className="flex justify-between items-start gap-3 border-b border-border pb-3">
+        <div><h2 id="brief-share-title" className="text-base font-semibold flex items-center gap-2"><Share2 className="h-4 w-4 text-primary-text"/>Share brief intake</h2>
+          <p className="mt-1 text-xs text-text-secondary">Create a separate link for this questionnaire. This is not a link to the project workspace.</p></div>
+        <button type="button" onClick={onClose} aria-label="Close modal" className="p-2 rounded-lg hover:bg-surface-muted"><X className="h-4 w-4"/></button>
+      </header>
+      <div className="space-y-2 text-sm">
+        <p className="font-semibold">What the recipient can do</p>
+        <p className="text-xs text-text-secondary">View questions marked for client access and submit answers for your review. Internal-only questions and project records remain private.</p>
       </div>
+      {!linkId?<button type="button" onClick={()=>void create()} disabled={pending} className="w-full rounded-lg bg-primary px-4 py-2.5 font-semibold text-sm text-primary-foreground disabled:opacity-50">{generate.isPending?'Checking…':'Create brief link'}</button>:null}
+      {url?<section className="space-y-2 rounded-lg border border-border p-3">
+        <p className="text-xs font-semibold">Copy this address now. The original link is not stored.</p>
+        <div className="flex gap-2"><input readOnly value={url} aria-label="Brief share link" data-testid="share-url-input" className="min-w-0 flex-1 rounded-lg border border-border bg-surface px-2 py-2 text-xs"/>
+          <button type="button" onClick={()=>void copy()} data-testid="copy-link-btn" className="rounded-lg bg-primary text-primary-foreground px-3 text-xs font-semibold">{copied?'Copied':'Copy'}</button></div>
+        <a href={url} target="_blank" rel="noopener noreferrer" className="text-xs text-primary-text inline-flex items-center gap-1"><ExternalLink className="w-3 h-3"/>Preview intake</a>
+      </section>:linkId?<p className="text-xs bg-surface-muted p-3 rounded-lg">A brief link is already active. Lumina does not keep its original address. Revoke it if you need to create a replacement.</p>:null}
+      {linkId?<button type="button" disabled={pending} onClick={()=>void revoke()} className="px-3 py-2 rounded-lg border border-status-danger-border text-status-danger-text text-xs font-semibold disabled:opacity-50">{revoking?'Revoking…':'Revoke brief link'}</button>:null}
+      {error?<p role="alert" className="text-xs text-status-danger-text bg-status-danger-subtle rounded-lg p-3">{error}</p>:null}
     </div>
-  );
-};
+  </div>;
+}

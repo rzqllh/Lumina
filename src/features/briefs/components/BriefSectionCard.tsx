@@ -28,7 +28,7 @@ export const BriefSectionCard: React.FC<BriefSectionCardProps> = ({
   return (
     <div
       data-testid={`brief-section-card-${section.id}`}
-      className="rounded-xl border border-border bg-surface shadow-2xs transition-all overflow-hidden"
+      className="rounded-xl border border-border bg-surface shadow-2xs transition-[background-color,color,border-color,opacity,transform] overflow-hidden"
     >
       {/* Section Header */}
       <div className="flex items-center justify-between border-b border-border bg-surface-muted/30 px-4 py-3 sm:px-5">

@@ -1,10 +1,11 @@
+import type { z } from 'zod';
 import React from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Link, useLocation } from 'react-router';
 import { useClients } from '@/features/clients';
-import { projectFormSchema, type ProjectFormValues } from '../schemas/projectSchemas';
-import type { ProjectStatus } from '../types/projectTypes';
+import { projectFormSchema, type ProjectFormValues } from '../schemas/project.schema';
+import type { ProjectStatus } from '../types/project-types';
 
 interface ProjectFormProps {
   initialValues?: Partial<ProjectFormValues>;
@@ -34,7 +35,7 @@ export const ProjectForm: React.FC<ProjectFormProps> = ({
     handleSubmit,
     setValue,
     formState: { errors },
-  } = useForm<ProjectFormValues>({
+  } = useForm<z.input<typeof projectFormSchema>, unknown, ProjectFormValues>({
     resolver: zodResolver(projectFormSchema),
     defaultValues: {
       title: initialValues?.title || '',
@@ -69,7 +70,7 @@ export const ProjectForm: React.FC<ProjectFormProps> = ({
         <div className="flex items-center justify-between mb-1.5">
           <label
             htmlFor="client_id"
-            className="block text-xs font-semibold uppercase tracking-wider text-text-muted"
+            className="block text-xs font-semibold text-text-muted"
           >
             Client <span className="text-status-danger-text">*</span>
           </label>
@@ -114,7 +115,7 @@ export const ProjectForm: React.FC<ProjectFormProps> = ({
       <div>
         <label
           htmlFor="title"
-          className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1.5"
+          className="block text-xs font-semibold text-text-muted mb-1.5"
         >
           Project Title <span className="text-status-danger-text">*</span>
         </label>
@@ -137,7 +138,7 @@ export const ProjectForm: React.FC<ProjectFormProps> = ({
         <div>
           <label
             htmlFor="project_number"
-            className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1.5"
+            className="block text-xs font-semibold text-text-muted mb-1.5"
           >
             Project Reference / Number
           </label>
@@ -153,7 +154,7 @@ export const ProjectForm: React.FC<ProjectFormProps> = ({
         <div>
           <label
             htmlFor="status"
-            className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1.5"
+            className="block text-xs font-semibold text-text-muted mb-1.5"
           >
             System Status
           </label>

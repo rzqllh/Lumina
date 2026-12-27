@@ -1,4 +1,5 @@
 import { useModalFocus } from '@/components/ui/use-modal-focus';
+import type { z } from 'zod';
 import React, { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -8,9 +9,9 @@ import {
   collaboratorEngagementFormSchema,
   type CollaboratorEngagementFormValues,
   type CollaboratorFormValues,
-} from '../schemas/financeSchemas';
+} from '../schemas/finance.schema';
 import { useWorkspaceCollaborators } from '../hooks';
-import { useCreateCollaborator } from '../hooks/useFinanceMutations';
+import { useCreateCollaborator } from '../hooks/use-finance-mutations';
 import { CollaboratorFormModal } from './CollaboratorFormModal';
 import type { Collaborator, CollaboratorEngagement } from '../types';
 
@@ -49,7 +50,7 @@ export const CollaboratorEngagementModal: React.FC<CollaboratorEngagementModalPr
     watch,
     setValue,
     formState: { errors },
-  } = useForm<CollaboratorEngagementFormValues>({
+  } = useForm<z.input<typeof collaboratorEngagementFormSchema>, unknown, CollaboratorEngagementFormValues>({
     resolver: zodResolver(collaboratorEngagementFormSchema),
     defaultValues: {
       collaborator_id: initialData?.collaborator_id || '',
@@ -156,7 +157,7 @@ export const CollaboratorEngagementModal: React.FC<CollaboratorEngagementModalPr
             <div className="flex items-center justify-between mb-1.5">
               <label
                 htmlFor="collaborator-select"
-                className="block text-xs font-semibold uppercase tracking-wider text-text-muted"
+                className="block text-xs font-semibold text-text-muted"
               >
                 Collaborator / Crew Member <span className="text-status-danger-text">*</span>
               </label>
@@ -214,7 +215,7 @@ export const CollaboratorEngagementModal: React.FC<CollaboratorEngagementModalPr
           <div>
             <label
               htmlFor="role-label"
-              className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1.5"
+              className="block text-xs font-semibold text-text-muted mb-1.5"
             >
               Assigned Role on Project <span className="text-status-danger-text">*</span>
             </label>
@@ -234,7 +235,7 @@ export const CollaboratorEngagementModal: React.FC<CollaboratorEngagementModalPr
           <div>
             <label
               htmlFor="agreed-fee"
-              className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1.5"
+              className="block text-xs font-semibold text-text-muted mb-1.5"
             >
               Agreed Fee ({currency}) <span className="text-status-danger-text">*</span>
             </label>
@@ -256,7 +257,7 @@ export const CollaboratorEngagementModal: React.FC<CollaboratorEngagementModalPr
             <div>
               <label
                 htmlFor="crew-payment-status"
-                className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1.5"
+                className="block text-xs font-semibold text-text-muted mb-1.5"
               >
                 Payout Status
               </label>
@@ -275,7 +276,7 @@ export const CollaboratorEngagementModal: React.FC<CollaboratorEngagementModalPr
               <div>
                 <label
                   htmlFor="crew-paid-amount"
-                  className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1.5"
+                  className="block text-xs font-semibold text-text-muted mb-1.5"
                 >
                   Paid Amount ({currency})
                 </label>
@@ -295,7 +296,7 @@ export const CollaboratorEngagementModal: React.FC<CollaboratorEngagementModalPr
           <div>
             <label
               htmlFor="crew-notes"
-              className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1.5"
+              className="block text-xs font-semibold text-text-muted mb-1.5"
             >
               Notes
             </label>

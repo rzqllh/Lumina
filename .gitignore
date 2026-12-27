@@ -53,3 +53,10 @@ docs/
 !README.md
 
 .vercel
+
+# Cloudflare local state and generated deployment configuration
+.wrangler/
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+wrangler.production.toml

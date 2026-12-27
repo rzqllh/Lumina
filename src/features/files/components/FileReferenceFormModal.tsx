@@ -1,8 +1,9 @@
 import { useModalFocus } from '@/components/ui/use-modal-focus';
+import type { z } from 'zod';
 import React from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { fileReferenceFormSchema, type FileReferenceFormValues } from '../schemas/fileSchemas';
+import { fileReferenceFormSchema, type FileReferenceFormValues } from '../schemas/file.schema';
 import type { Deliverable } from '@/features/deliverables';
 import { X, Link2 } from 'lucide-react';
 
@@ -29,14 +30,14 @@ export const FileReferenceFormModal: React.FC<FileReferenceFormModalProps> = ({
     formState: { errors },
     reset,
     watch,
-  } = useForm<FileReferenceFormValues>({
+  } = useForm<z.input<typeof fileReferenceFormSchema>, unknown, FileReferenceFormValues>({
     resolver: zodResolver(fileReferenceFormSchema),
     defaultValues: {
       provider: 'google_drive',
       display_name: '',
       url_or_path: '',
       deliverable_id: defaultDeliverableId,
-      is_client_visible: true,
+      is_client_visible: false,
       notes: '',
     },
   });
@@ -51,7 +52,7 @@ export const FileReferenceFormModal: React.FC<FileReferenceFormModalProps> = ({
         display_name: '',
         url_or_path: '',
         deliverable_id: defaultDeliverableId,
-        is_client_visible: true,
+        is_client_visible: false,
         notes: '',
       });
     }
@@ -96,7 +97,7 @@ export const FileReferenceFormModal: React.FC<FileReferenceFormModalProps> = ({
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1">
+              <label className="block text-xs font-semibold text-text-muted mb-1">
                 Storage Provider *
               </label>
               <div className="relative">
@@ -113,7 +114,7 @@ export const FileReferenceFormModal: React.FC<FileReferenceFormModalProps> = ({
             </div>
 
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1">
+              <label className="block text-xs font-semibold text-text-muted mb-1">
                 Link to Deliverable (Optional)
               </label>
               <select
@@ -132,7 +133,7 @@ export const FileReferenceFormModal: React.FC<FileReferenceFormModalProps> = ({
           </div>
 
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1">
+            <label className="block text-xs font-semibold text-text-muted mb-1">
               Display Name *
             </label>
             <input
@@ -148,7 +149,7 @@ export const FileReferenceFormModal: React.FC<FileReferenceFormModalProps> = ({
           </div>
 
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1">
+            <label className="block text-xs font-semibold text-text-muted mb-1">
               External URL / Link *
             </label>
             <div className="relative">
@@ -170,7 +171,7 @@ export const FileReferenceFormModal: React.FC<FileReferenceFormModalProps> = ({
           </div>
 
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1">
+            <label className="block text-xs font-semibold text-text-muted mb-1">
               Notes or Access Instructions (Optional)
             </label>
             <input
@@ -194,7 +195,7 @@ export const FileReferenceFormModal: React.FC<FileReferenceFormModalProps> = ({
               htmlFor="is_client_visible_chk"
               className="text-xs font-medium text-text-primary cursor-pointer"
             >
-              Make visible on Client Portal (`/share/:token`)
+              Allow this file to be selected for a public share
             </label>
           </div>
 

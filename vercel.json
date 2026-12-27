@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "git": {
+    "deploymentEnabled": {
+      "reconcile/workers-d1-review-20261227": false,
+      "master": false
+    }
+  }
+}
