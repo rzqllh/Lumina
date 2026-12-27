@@ -12,6 +12,7 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse
+from zoneinfo import ZoneInfo
 
 from playwright.sync_api import expect, sync_playwright
 
@@ -22,8 +23,12 @@ WORKSPACE_ID = '00000000-0000-4000-8000-000000000002'
 CLIENT_ID = '00000000-0000-4000-8000-000000000003'
 PROJECT_ID = '00000000-0000-4000-8000-000000000004'
 SECOND_PROJECT_ID = '00000000-0000-4000-8000-000000000005'
-NOW = datetime.now(timezone.utc)
-DATE = NOW.date().isoformat()
+# Exercise a device-local calendar day that differs from the UTC day.
+DEVICE_TIMEZONE = 'Asia/Jakarta'
+NOW = datetime(2026, 12, 26, 17, 30, tzinfo=timezone.utc)
+DEVICE_DATE = NOW.astimezone(ZoneInfo(DEVICE_TIMEZONE)).date()
+DATE = DEVICE_DATE.isoformat()
+assert NOW.date().isoformat() == '2026-12-26' and DATE == '2026-12-27'
 STAMP = NOW.isoformat().replace('+00:00', 'Z')
 SESSION = {'user': {'id': USER_ID, 'email': 'fixture@example.invalid',
                     'user_metadata': {'full_name': 'Fixture owner'}},
@@ -47,7 +52,7 @@ DASHBOARD = {
     'activeProjects': PROJECTS[:1],
     'attentionItems': [
         {'id': 'payment-fixture', 'type': 'overdue_payment', 'title': 'Second instalment',
-         'subtitle': 'Payment overdue', 'dueDate': (NOW.date() - timedelta(days=2)).isoformat(),
+         'subtitle': 'Payment overdue', 'dueDate': (DEVICE_DATE - timedelta(days=2)).isoformat(),
          'projectId': PROJECT_ID, 'projectTitle': PROJECTS[0]['title'], 'amount': 1750000, 'severity': 'high'},
         {'id': 'revision-fixture', 'type': 'revision_requested', 'title': 'Cover image selection',
          'subtitle': 'Awaiting revision', 'dueDate': DATE, 'projectId': PROJECT_ID,
@@ -92,7 +97,7 @@ def setup_fixture(context, origin, authenticated, unexpected):
         elif authenticated and u.path == '/api/auth/workspace' and route.request.method == 'POST':
             data = WORKSPACE
         elif authenticated and u.path == '/api/domain/fetchWorkspaceDashboardData' and route.request.method == 'POST':
-            assert route.request.post_data_json['args'] == [WORKSPACE_ID]
+            assert route.request.post_data_json['args'] == [WORKSPACE_ID, DATE], 'Dashboard must send the exact workspace and device-local date (not the UTC day)'
             data = DASHBOARD
         elif authenticated and u.path == '/api/domain/fetchProjects' and route.request.method == 'POST':
             args = route.request.post_data_json['args']
@@ -127,13 +132,15 @@ def verify_screens(browser, browser_name, origin, output, width, height, reduced
     is_touch = width <= 430
     common = {'viewport': {'width': width, 'height': height}, 'device_scale_factor': 1,
               'has_touch': is_touch, 'is_mobile': is_touch, 'service_workers': 'block',
-              'reduced_motion': 'reduce' if reduced else 'no-preference'}
+              'reduced_motion': 'reduce' if reduced else 'no-preference',
+              'timezone_id': DEVICE_TIMEZONE}
     errors = []
     unexpected = []
     context = browser.new_context(**common)
     try:
         setup_fixture(context, origin, False, unexpected)
         page = context.new_page()
+        page.clock.set_fixed_time(NOW)
         page.on('pageerror', lambda e: errors.append(str(e)))
         page.goto(origin + '/login', wait_until='domcontentloaded')
         expect(page.get_by_role('heading', name='Lumina', exact=True)).to_be_visible()
@@ -149,6 +156,7 @@ def verify_screens(browser, browser_name, origin, output, width, height, reduced
     try:
         setup_fixture(context, origin, True, unexpected)
         page = context.new_page()
+        page.clock.set_fixed_time(NOW)
         page.on('pageerror', lambda e: errors.append(str(e)))
         page.goto(origin + '/', wait_until='domcontentloaded')
         expect(page.get_by_role('heading', name='Overview', exact=True)).to_be_visible()
