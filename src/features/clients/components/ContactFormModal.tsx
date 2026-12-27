@@ -1,10 +1,11 @@
 import { useModalFocus } from '@/components/ui/use-modal-focus';
+import type { z } from 'zod';
 import React, { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { X } from 'lucide-react';
-import { contactFormSchema, type ContactFormValues } from '../schemas/clientSchemas';
-import type { ClientContact } from '../types/clientTypes';
+import { contactFormSchema, type ContactFormValues } from '../schemas/client.schema';
+import type { ClientContact } from '../types/client-types';
 
 interface ContactFormModalProps {
   isOpen: boolean;
@@ -28,7 +29,7 @@ export const ContactFormModal: React.FC<ContactFormModalProps> = ({
     handleSubmit,
     reset,
     formState: { errors },
-  } = useForm<ContactFormValues>({
+  } = useForm<z.input<typeof contactFormSchema>, unknown, ContactFormValues>({
     resolver: zodResolver(contactFormSchema),
     defaultValues: {
       name: '',
@@ -103,7 +104,7 @@ export const ContactFormModal: React.FC<ContactFormModalProps> = ({
           <div>
             <label
               htmlFor="contact_name"
-              className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1"
+              className="block text-xs font-semibold text-text-muted mb-1"
             >
               Full Name <span className="text-status-danger-text">*</span>
             </label>
@@ -125,7 +126,7 @@ export const ContactFormModal: React.FC<ContactFormModalProps> = ({
           <div>
             <label
               htmlFor="role_label"
-              className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1"
+              className="block text-xs font-semibold text-text-muted mb-1"
             >
               Role / Relationship
             </label>
@@ -143,7 +144,7 @@ export const ContactFormModal: React.FC<ContactFormModalProps> = ({
             <div>
               <label
                 htmlFor="contact_email"
-                className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1"
+                className="block text-xs font-semibold text-text-muted mb-1"
               >
                 Email
               </label>
@@ -164,7 +165,7 @@ export const ContactFormModal: React.FC<ContactFormModalProps> = ({
             <div>
               <label
                 htmlFor="contact_phone"
-                className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1"
+                className="block text-xs font-semibold text-text-muted mb-1"
               >
                 Phone
               </label>
@@ -182,7 +183,7 @@ export const ContactFormModal: React.FC<ContactFormModalProps> = ({
           <div>
             <label
               htmlFor="contact_notes"
-              className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1"
+              className="block text-xs font-semibold text-text-muted mb-1"
             >
               Contact Notes
             </label>

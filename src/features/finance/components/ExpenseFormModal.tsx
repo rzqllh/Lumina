@@ -1,10 +1,11 @@
 import { useModalFocus } from '@/components/ui/use-modal-focus';
 import { localCalendarDate } from '@/lib/calendar-date';
+import type { z } from 'zod';
 import React, { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { X, Receipt } from 'lucide-react';
-import { expenseFormSchema, type ExpenseFormValues } from '../schemas/financeSchemas';
+import { expenseFormSchema, type ExpenseFormValues } from '../schemas/finance.schema';
 import type { Expense } from '../types';
 
 interface ExpenseFormModalProps {
@@ -31,7 +32,7 @@ export const ExpenseFormModal: React.FC<ExpenseFormModalProps> = ({
     handleSubmit,
     reset,
     formState: { errors },
-  } = useForm<ExpenseFormValues>({
+  } = useForm<z.input<typeof expenseFormSchema>, unknown, ExpenseFormValues>({
     resolver: zodResolver(expenseFormSchema),
     defaultValues: {
       label: initialData?.label || '',
@@ -132,7 +133,7 @@ export const ExpenseFormModal: React.FC<ExpenseFormModalProps> = ({
           <div>
             <label
               htmlFor="expense-label"
-              className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1.5"
+              className="block text-xs font-semibold text-text-muted mb-1.5"
             >
               Expense Description <span className="text-status-danger-text">*</span>
             </label>
@@ -153,7 +154,7 @@ export const ExpenseFormModal: React.FC<ExpenseFormModalProps> = ({
             <div>
               <label
                 htmlFor="expense-amount"
-                className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1.5"
+                className="block text-xs font-semibold text-text-muted mb-1.5"
               >
                 Amount ({currency}) <span className="text-status-danger-text">*</span>
               </label>
@@ -173,7 +174,7 @@ export const ExpenseFormModal: React.FC<ExpenseFormModalProps> = ({
             <div>
               <label
                 htmlFor="expense-date"
-                className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1.5"
+                className="block text-xs font-semibold text-text-muted mb-1.5"
               >
                 Date <span className="text-status-danger-text">*</span>
               </label>
@@ -193,7 +194,7 @@ export const ExpenseFormModal: React.FC<ExpenseFormModalProps> = ({
           <div>
             <label
               htmlFor="expense-category"
-              className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1.5"
+              className="block text-xs font-semibold text-text-muted mb-1.5"
             >
               Category
             </label>
@@ -216,7 +217,7 @@ export const ExpenseFormModal: React.FC<ExpenseFormModalProps> = ({
           <div>
             <label
               htmlFor="expense-notes"
-              className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1.5"
+              className="block text-xs font-semibold text-text-muted mb-1.5"
             >
               Notes
             </label>

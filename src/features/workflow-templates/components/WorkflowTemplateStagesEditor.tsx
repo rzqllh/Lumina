@@ -6,14 +6,16 @@ import {
   type UseFormRegister,
   type UseFormSetValue,
 } from 'react-hook-form';
-import { Plus, Trash2, ArrowUp, ArrowDown, Sparkles } from 'lucide-react';
-import type { WorkflowTemplateFormData } from '../schemas/workflowTemplateSchemas';
+import { Plus, Trash2, ArrowUp, ArrowDown, ListChecks } from 'lucide-react';
+import type { z } from 'zod';
+import type { workflowTemplateFormSchema } from '../schemas/workflow-template.schema';
+type WorkflowTemplateFormInput = z.input<typeof workflowTemplateFormSchema>;
 
 interface WorkflowTemplateStagesEditorProps {
-  control: Control<WorkflowTemplateFormData>;
-  register: UseFormRegister<WorkflowTemplateFormData>;
-  errors: FieldErrors<WorkflowTemplateFormData>;
-  setValue: UseFormSetValue<WorkflowTemplateFormData>;
+  control: Control<WorkflowTemplateFormInput>;
+  register: UseFormRegister<WorkflowTemplateFormInput>;
+  errors: FieldErrors<WorkflowTemplateFormInput>;
+  setValue: UseFormSetValue<WorkflowTemplateFormInput>;
 }
 
 const COMMON_STAGE_PRESETS = [
@@ -58,7 +60,7 @@ export const WorkflowTemplateStagesEditor: React.FC<WorkflowTemplateStagesEditor
     <div className="space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wider text-text-muted">
+          <label className="block text-xs font-semibold text-text-muted">
             Workflow Stages <span className="text-status-danger-text">*</span>
           </label>
           <p className="text-xs text-text-secondary">
@@ -70,7 +72,7 @@ export const WorkflowTemplateStagesEditor: React.FC<WorkflowTemplateStagesEditor
           onClick={handleApplyPresetGroup}
           className="inline-flex cursor-pointer items-center gap-1.5 px-2.5 py-1 text-xs font-medium text-primary-text bg-primary-subtle hover:bg-primary-subtle/80 border border-primary-border rounded-md transition-colors self-start sm:self-auto"
         >
-          <Sparkles className="w-3.5 h-3.5" strokeWidth={1.75} />
+          <ListChecks className="w-3.5 h-3.5" strokeWidth={1.75} />
           Load Standard Preset
         </button>
       </div>

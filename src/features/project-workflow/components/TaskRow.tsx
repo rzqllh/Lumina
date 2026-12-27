@@ -40,7 +40,7 @@ export const TaskRow: React.FC<TaskRowProps> = ({
 
   return (
     <div
-      className={`group flex items-start gap-3 p-3.5 bg-surface hover:bg-surface-muted/50 border border-border rounded-xl transition-all ${
+      className={`group flex items-start gap-3 p-3.5 bg-surface hover:bg-surface-muted/50 border border-border rounded-xl transition-[background-color,color,border-color,opacity,transform] ${
         isDone ? 'opacity-70' : ''
       }`}
     >
@@ -52,7 +52,7 @@ export const TaskRow: React.FC<TaskRowProps> = ({
         role="checkbox"
         aria-checked={isDone}
         aria-label={`Mark task ${task.title} as ${isDone ? 'open' : 'done'}`}
-        className={`w-6 h-6 rounded-md flex items-center justify-center border transition-all mt-0.5 shrink-0 ${
+        className={`w-6 h-6 rounded-md flex items-center justify-center border transition-[background-color,color,border-color,opacity,transform] mt-0.5 shrink-0 ${
           isDone
             ? 'bg-status-success border-status-success text-white shadow-2xs'
             : 'bg-surface border-border hover:border-primary text-transparent'
@@ -78,7 +78,7 @@ export const TaskRow: React.FC<TaskRowProps> = ({
 
           {/* Stage Pill */}
           {task.stage && (
-            <span className="inline-flex items-center px-2 py-0.5 text-[10px] font-medium text-text-secondary bg-surface-muted border border-border-subtle rounded-md shrink-0">
+            <span className="inline-flex items-center px-2 py-0.5 text-xs font-medium text-text-secondary bg-surface-muted border border-border-subtle rounded-md shrink-0">
               {task.stage.label}
             </span>
           )}

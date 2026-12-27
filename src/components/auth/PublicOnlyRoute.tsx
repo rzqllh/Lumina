@@ -1,6 +1,7 @@
 import React from 'react';
 import { Navigate, useSearchParams, Outlet } from 'react-router';
 import { useAuth } from '@/lib/auth';
+import { safeReturnTo } from '@/lib/safe-url';
 
 export interface PublicOnlyRouteProps {
   children?: React.ReactNode;
@@ -28,11 +29,7 @@ export function PublicOnlyRoute({ children }: PublicOnlyRouteProps) {
   }
 
   if (status === 'authenticated') {
-    const rawReturnTo = searchParams.get('returnTo');
-    const safeDestination =
-      rawReturnTo && rawReturnTo.startsWith('/') && !rawReturnTo.startsWith('//')
-        ? rawReturnTo
-        : '/';
+    const safeDestination = safeReturnTo(searchParams.get('returnTo')) ?? '/';
 
     return <Navigate to={safeDestination} replace />;
   }

@@ -1,7 +1,8 @@
+import type { z } from 'zod';
 import React from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { serviceFormSchema, type ServiceFormValues } from '../schemas/catalogSchemas';
+import { serviceFormSchema, type ServiceFormValues } from '../schemas/catalog.schema';
 import { formatIDR, parseMoneyInput } from '@/lib/money';
 
 interface ServiceFormProps {
@@ -28,7 +29,7 @@ export const ServiceForm: React.FC<ServiceFormProps> = ({
     handleSubmit,
     watch,
     formState: { errors },
-  } = useForm<ServiceFormValues>({
+  } = useForm<z.input<typeof serviceFormSchema>, unknown, ServiceFormValues>({
     resolver: zodResolver(serviceFormSchema),
     defaultValues: {
       label: initialValues?.label || '',
@@ -56,7 +57,7 @@ export const ServiceForm: React.FC<ServiceFormProps> = ({
       <div>
         <label
           htmlFor="label"
-          className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1.5"
+          className="block text-xs font-semibold text-text-muted mb-1.5"
         >
           Service Name <span className="text-status-danger-text">*</span>
         </label>
@@ -79,7 +80,7 @@ export const ServiceForm: React.FC<ServiceFormProps> = ({
         <div className="flex items-center justify-between mb-1.5">
           <label
             htmlFor="default_unit_price"
-            className="block text-xs font-semibold uppercase tracking-wider text-text-muted"
+            className="block text-xs font-semibold text-text-muted"
           >
             Default Unit Price (IDR)
           </label>
@@ -111,7 +112,7 @@ export const ServiceForm: React.FC<ServiceFormProps> = ({
       <div>
         <label
           htmlFor="description"
-          className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1.5"
+          className="block text-xs font-semibold text-text-muted mb-1.5"
         >
           Description / Scope
         </label>

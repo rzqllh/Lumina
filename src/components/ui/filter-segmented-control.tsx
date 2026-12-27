@@ -66,7 +66,7 @@ export const FilterSegmentedControl: React.FC<FilterSegmentedControlProps> = ({
               {opt.count !== undefined && (
                 <span
                   className={cn(
-                    'rounded-full px-1.5 py-px text-[10px] font-semibold tabular-nums',
+                    'rounded-full px-1.5 py-px text-xs font-semibold tabular-nums',
                     isActive
                       ? 'bg-primary-subtle text-primary-text'
                       : 'bg-surface-muted text-text-muted'
@@ -115,7 +115,7 @@ export const FilterSegmentedControl: React.FC<FilterSegmentedControlProps> = ({
             {opt.count !== undefined && (
               <span
                 className={cn(
-                  'rounded-full px-1.5 py-px text-[10px] font-semibold tabular-nums',
+                  'rounded-full px-1.5 py-px text-xs font-semibold tabular-nums',
                   isActive
                     ? 'bg-primary-subtle text-primary-text'
                     : 'bg-surface-muted text-text-muted'

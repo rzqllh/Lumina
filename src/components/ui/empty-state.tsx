@@ -38,13 +38,13 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
         )}
       >
         {Icon && (
-          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary-subtle text-primary mb-3.5 border border-primary-border/60 shadow-xs">
-            <Icon className="h-6 w-6" strokeWidth={1.75} />
+          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-surface-muted text-text-secondary mb-4">
+            <Icon className="h-6 w-6" strokeWidth={1.5} />
           </div>
         )}
-        <h3 className="text-base font-semibold text-text-primary tracking-tight">{title}</h3>
+        <h3 className="text-base font-semibold text-text-primary">{title}</h3>
         {description && (
-          <p className="mt-1.5 max-w-sm text-xs leading-relaxed text-text-secondary">
+          <p className="mt-2 max-w-sm text-xs leading-relaxed text-text-secondary">
             {description}
           </p>
         )}
@@ -63,14 +63,14 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
       )}
     >
       {Icon && (
-        <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-surface text-text-muted shrink-0 border border-border-subtle shadow-xs">
-          <Icon className="h-4.5 w-4.5" strokeWidth={1.75} />
+        <div className="flex h-9 w-9 items-center justify-center text-text-muted shrink-0">
+          <Icon className="h-[18px] w-[18px]" strokeWidth={1.5} />
         </div>
       )}
       <div className="min-w-0 flex-1 text-xs">
         <span className="font-semibold text-text-primary block">{title}</span>
         {description && <p className="text-text-secondary mt-0.5 text-xs">{description}</p>}
-        {action && <div className="mt-2.5">{action}</div>}
+        {action && <div className="mt-3">{action}</div>}
       </div>
     </div>
   );
